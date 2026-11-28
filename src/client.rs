@@ -192,6 +192,7 @@ impl Inner {
         let response = self
             .http
             .get(&url)
+            .headers(self.auth_headers())
             .send()
             .await
             .map_err(|err| network_error(err, &url))?;
@@ -211,6 +212,7 @@ impl Inner {
         let response = self
             .http
             .post(&url)
+            .headers(self.auth_headers())
             .json(body)
             .send()
             .await
@@ -219,6 +221,19 @@ impl Inner {
         serde_json::from_value(parsed.data).map_err(Error::from)
     }
 
+    /// 鉴权请求头。
+    ///
+    /// 自 2026-11 起官方规范把 `token` 声明为 **header**（`token: <令牌>`）；
+    /// 同时旧的 query 注入仍然被服务端接受，两者都发可兼容新旧入口。
+    fn auth_headers(&self) -> reqwest::header::HeaderMap {
+        let mut headers = reqwest::header::HeaderMap::new();
+        if let Some(token) = self.token() {
+            if let Ok(value) = reqwest::header::HeaderValue::from_str(&token) {
+                headers.insert("token", value);
+            }
+        }
+        headers
+    }
     /// 仅拼接根地址与路径（不附加任何查询参数）。
     fn build_url_plain(&self, path: &str) -> String {
         format!(

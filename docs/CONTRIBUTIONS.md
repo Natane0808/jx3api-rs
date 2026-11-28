@@ -9,8 +9,8 @@
 | 项目 | 结论 |
 | --- | --- |
 | 规范来源 | `https://www.jx3api.com/openapi`（HTTP）、`https://www.jx3api.com/openapi.socket.json`（WebSocket） |
-| 规范快照 | [`openapi/openapi.json`](../openapi/openapi.json) 82 条 GET 路径、[`openapi/openapi.socket.json`](../openapi/openapi.socket.json) 39 个 action |
-| 请求方式 | 82 条规范路径**全部 GET**，参数走 query string；唯一例外是 `POST /token/stats`（见 §0.1） |
+| 规范快照 | [`openapi/openapi.json`](../openapi/openapi.json) 85 条路径（多数同时支持 GET / POST）、[`openapi/openapi.socket.json`](../openapi/openapi.socket.json) 39 个 action |
+| 请求方式 | 每条路径多数同时支持 GET（query）与 POST（JSON body）；`/role/online/status` 仅 POST；`POST /token/stats` 见 §0.1 |
 | 基础地址 | `https://www.jx3api.com`，路径形如 `/active/calendar`（**没有** `/data` 前缀） |
 | 鉴权 | `token`（站点令牌）以 query 参数传递；部分接口另需 `ticket`（推栏 Ticket） |
 | 响应包络 | **两种并存**：旧 `{ "code": 200, "msg": "success", "data": ..., "time": ... }`；新（2026-11-20 起）`{ "status": 200, "detail": ... }`，失败时 `detail` 是错误描述字符串。见 §0.2 |
@@ -24,7 +24,7 @@
 
 ### 0.1 规范之外的接口：`POST /token/stats`
 
-规范快照只有 82 条 GET 路径，但站点的「令牌配额查询」是 `POST /token/stats`，用 JSON 请求体
+规范快照只有 85 条路径（多数同时支持 GET / POST），但站点的「令牌配额查询」是 `POST /token/stats`，用 JSON 请求体
 传令牌。它被单独封装在 [`src/api/token.rs`](../src/api/token.rs)（模型在
 [`src/models/token.rs`](../src/models/token.rs)），访问器是 `client.quota()`：
 
@@ -269,7 +269,7 @@ mod tests {
 
 [`src/endpoint.rs`](../src/endpoint.rs) 由 `scripts/gen_endpoints.py` 依据 OpenAPI 生成，
 每个 [`Endpoint`](../src/endpoint.rs) 变体提供 `path()` / `level()` / `summary()`，
-`Endpoint::ALL` 覆盖全部 82 条路径，可用于运行期自检与文档生成：
+`Endpoint::ALL` 覆盖全部 85 条路径，可用于运行期自检与文档生成：
 
 ```rust
 use jx3_api::{Endpoint, Level};
@@ -288,7 +288,7 @@ assert_eq!(Endpoint::from_path("/role/detail"), Some(Endpoint::RoleDetail));
 | `scripts/gen_endpoints.py` | 重新生成 `src/endpoint.rs` |
 | `scripts/probe_api.py` | 探测线上接口并刷新 `tests/fixtures/`（**消耗额度**，需 `JX3API_TOKEN`） |
 | `scripts/gen_coverage.py` | 消费 `cargo run --example probe -- --markdown` 的输出，生成 `docs/coverage.md` |
-| `scripts/verify_coverage.py` | 覆盖率自检：82 条路径 / 38 个域 / 夹具测试 / 残留桩 / Endpoint 表一致性；新增「每域成功夹具」与「字段级断言」启发式检查（默认 WARN，`--strict` 计入失败） |
+| `scripts/verify_coverage.py` | 覆盖率自检：85 条路径 / 39 个域 / 夹具测试 / 残留桩 / Endpoint 表一致性；新增「每域成功夹具」与「字段级断言」启发式检查（默认 WARN，`--strict` 计入失败） |
 
 提交前跑一遍：
 

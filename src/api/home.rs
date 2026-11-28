@@ -9,7 +9,7 @@ use serde::Serialize;
 
 use crate::client::{Client, Inner};
 use crate::error::Result;
-use crate::models::home::{HomeFlowerItem, HomeFurniture, HomeTravel};
+use crate::models::home::HomeFlowerItem;
 
 /// 家园鲜花查询参数。
 ///
@@ -76,8 +76,10 @@ impl HomeFlowerQuery {
 /// # use jx3_api::Client;
 /// # async fn demo() -> Result<(), Box<dyn std::error::Error>> {
 /// let client = Client::new()?;
-/// for item in client.home().furniture("龙门香梦").await? {
-///     println!("{} 品质 {}", item.name, item.quality);
+/// let query = jx3_api::api::home::HomeFlowerQuery::default().server("长安城");
+/// let flowers = client.home().flower(&query).await?;
+/// for (map, items) in flowers {
+///     println!("{map}：{} 种鲜花", items.len());
 /// }
 /// # Ok(())
 /// # }
@@ -123,65 +125,6 @@ impl HomeApi {
         query: &HomeFlowerQuery,
     ) -> Result<HashMap<String, Vec<HomeFlowerItem>>> {
         self.inner.get("/home/flower", query).await
-    }
-
-    /// 家园装饰（免费）。
-    ///
-    /// 按装饰名称查询家园装饰的属性（品质、风水、趣味等）与图标。
-    ///
-    /// # 参数
-    ///
-    /// * `name` —— 装饰名称，例如 `龙门香梦`。
-    ///
-    /// # Errors
-    ///
-    /// 网络异常或服务端返回错误码（例如装饰名称不存在）。
-    ///
-    /// # 示例
-    ///
-    /// ```no_run
-    /// # use jx3_api::Client;
-    /// # async fn demo() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Client::new()?;
-    /// for item in client.home().furniture("龙门香梦").await? {
-    ///     println!("{} 类型 {}", item.name, item.r#type);
-    /// }
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub async fn furniture(&self, name: impl AsRef<str>) -> Result<Vec<HomeFurniture>> {
-        let query = vec![("name", name.as_ref().to_owned())];
-        self.inner.get("/home/furniture", &query).await
-    }
-
-    /// 器物图谱（免费）。
-    ///
-    /// 按器物名称查询家园器物（`produce` 列）的属性与图标，结构同
-    /// [`HomeFurniture`]。
-    ///
-    /// # 参数
-    ///
-    /// * `name` —— 器物名称。
-    ///
-    /// # Errors
-    ///
-    /// 网络异常或服务端返回错误码（例如器物名称不存在）。
-    ///
-    /// # 示例
-    ///
-    /// ```no_run
-    /// # use jx3_api::Client;
-    /// # async fn demo() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Client::new()?;
-    /// for item in client.home().travel("龙门香梦").await? {
-    ///     println!("{} 产出 {:?}", item.name, item.produce);
-    /// }
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub async fn travel(&self, name: impl AsRef<str>) -> Result<Vec<HomeTravel>> {
-        let query = vec![("name", name.as_ref().to_owned())];
-        self.inner.get("/home/travel", &query).await
     }
 }
 

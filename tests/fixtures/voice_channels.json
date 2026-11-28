@@ -1,0 +1,43 @@
+{
+  "status": 200,
+  "detail": [
+    {
+      "data": [
+        {
+          "asid": 37613,
+          "campName": "浩气盟",
+          "esid": "37613",
+          "limit": 0,
+          "logo": 1,
+          "logoUrl": "",
+          "sid": 44240672,
+          "snick": "陈世美是海的女婿",
+          "users": 0
+        },
+        {
+          "asid": 95086,
+          "campName": "浩气盟",
+          "esid": "95086",
+          "limit": 0,
+          "logo": 0,
+          "logoUrl": "http://channellogo.bs2dl.yy.com/3MmFjAFJJEVD9OigjuNw1a.png",
+          "sid": 1458471772,
+          "snick": "念破浩气盟~散人群：694624413",
+          "users": 0
+        },
+        {
+          "asid": 96982,
+          "campName": "恶人谷",
+          "esid": "96982",
+          "limit": 0,
+          "logo": 0,
+          "logoUrl": "http://downhdlogo.yy.com/applogo/session/128/128/21/1450213645/s1450213645enqQFZT.png",
+          "sid": 1450213645,
+          "snick": "相濡以沫，不如相忘于江湖",
+          "users": 0
+        }
+      ],
+      "server": "破阵子"
+    }
+  ]
+}

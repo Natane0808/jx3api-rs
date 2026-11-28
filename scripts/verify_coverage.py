@@ -47,9 +47,10 @@ def load_openapi_paths() -> dict[str, dict]:
         spec = json.load(handle)
     result: dict[str, dict] = {}
     for path, methods in spec.get("paths", {}).items():
-        get = methods.get("get")
-        if get is not None:
-            result[path] = get
+        # 绝大多数路径同时支持 GET/POST；/role/online/status 是 POST-only。
+        operation = methods.get("get") or methods.get("post")
+        if operation is not None:
+            result[path] = operation
     return result
 
 

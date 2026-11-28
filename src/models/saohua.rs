@@ -5,18 +5,6 @@
 
 use serde::{Deserialize, Serialize};
 
-/// 答案之书。
-///
-/// 对应接口：`GET /saohua/answer`。
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct SaohuaAnswer {
-    /// 随机答案，例如 `那不值得纠结`。
-    pub answer: String,
-    /// 鼓励语，例如 `🌟阳光之下,人各有份🌟`。
-    pub hearten: String,
-}
-
 /// 舔狗日志。
 ///
 /// 对应接口：`GET /saohua/content`。
@@ -64,16 +52,6 @@ mod tests {
 
     fn parse<T: serde::de::DeserializeOwned>(raw: &str) -> ApiResponse<T> {
         serde_json::from_str(raw).expect("夹具应当能解析")
-    }
-
-    #[test]
-    fn parses_answer_fixture() {
-        let envelope: ApiResponse<SaohuaAnswer> =
-            parse(include_str!("../../tests/fixtures/saohua_answer.json"));
-        assert!(envelope.is_success());
-        let answer = envelope.data.expect("data 不应为空");
-        assert_eq!(answer.answer, "那不值得纠结");
-        assert!(answer.hearten.contains("阳光之下"));
     }
 
     #[test]

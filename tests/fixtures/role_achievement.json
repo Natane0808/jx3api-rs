@@ -1,1 +1,7186 @@
-{"code":400,"msg":"参数 [name] 不能为空","data":{},"time":1794107579}
+{
+  "status": 200,
+  "detail": {
+    "bodyId": 2,
+    "bodyName": "成女",
+    "campId": 1,
+    "campName": "浩气盟",
+    "data": {
+      "total": {
+        "杂闻": {
+          "未分类": {
+            "pieces": {
+              "total": 228,
+              "speed": 54
+            },
+            "seniority": {
+              "total": 18220,
+              "speed": 1810
+            }
+          },
+          "阅历": {
+            "pieces": {
+              "total": 17,
+              "speed": 17
+            },
+            "seniority": {
+              "total": 465,
+              "speed": 465
+            }
+          },
+          "经历": {
+            "pieces": {
+              "total": 10,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 205,
+              "speed": 140
+            }
+          },
+          "战斗": {
+            "pieces": {
+              "total": 7,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 105,
+              "speed": 105
+            }
+          },
+          "交流": {
+            "pieces": {
+              "total": 9,
+              "speed": 9
+            },
+            "seniority": {
+              "total": 165,
+              "speed": 165
+            }
+          },
+          "朋友": {
+            "pieces": {
+              "total": 18,
+              "speed": 18
+            },
+            "seniority": {
+              "total": 520,
+              "speed": 520
+            }
+          },
+          "师徒": {
+            "pieces": {
+              "total": 12,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 355,
+              "speed": 40
+            }
+          },
+          "金钱": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 150
+            }
+          },
+          "包裹": {
+            "pieces": {
+              "total": 13,
+              "speed": 13
+            },
+            "seniority": {
+              "total": 310,
+              "speed": 310
+            }
+          },
+          "称号": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 100,
+              "speed": 100
+            }
+          },
+          "科举": {
+            "pieces": {
+              "total": 12,
+              "speed": 9
+            },
+            "seniority": {
+              "total": 310,
+              "speed": 205
+            }
+          },
+          "易容": {
+            "pieces": {
+              "total": 31,
+              "speed": 19
+            },
+            "seniority": {
+              "total": 1175,
+              "speed": 700
+            }
+          },
+          "亲传": {
+            "pieces": {
+              "total": 8,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 225,
+              "speed": 225
+            }
+          },
+          "换装": {
+            "pieces": {
+              "total": 56,
+              "speed": 26
+            },
+            "seniority": {
+              "total": 1770,
+              "speed": 800
+            }
+          },
+          "跟宠": {
+            "pieces": {
+              "total": 208,
+              "speed": 54
+            },
+            "seniority": {
+              "total": 4300,
+              "speed": 1095
+            }
+          },
+          "外观收集": {
+            "pieces": {
+              "total": 27,
+              "speed": 21
+            },
+            "seniority": {
+              "total": 810,
+              "speed": 630
+            }
+          },
+          "红尘侠影": {
+            "pieces": {
+              "total": 134,
+              "speed": 64
+            },
+            "seniority": {
+              "total": 3565,
+              "speed": 1490
+            }
+          }
+        },
+        "武学": {
+          "未分类": {
+            "pieces": {
+              "total": 22,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 765,
+              "speed": 65
+            }
+          },
+          "天策招式": {
+            "pieces": {
+              "total": 5,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 0
+            }
+          },
+          "万花招式": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 0
+            }
+          },
+          "七秀招式": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 150
+            }
+          },
+          "少林招式": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 0
+            }
+          },
+          "纯阳招式": {
+            "pieces": {
+              "total": 7,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 175,
+              "speed": 0
+            }
+          },
+          "藏剑招式": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 0
+            }
+          },
+          "轻功学习": {
+            "pieces": {
+              "total": 3,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 60,
+              "speed": 60
+            }
+          },
+          "轻功试炼": {
+            "pieces": {
+              "total": 73,
+              "speed": 54
+            },
+            "seniority": {
+              "total": 1545,
+              "speed": 1165
+            }
+          },
+          "秘籍获取": {
+            "pieces": {
+              "total": 1,
+              "speed": 1
+            },
+            "seniority": {
+              "total": 15,
+              "speed": 15
+            }
+          },
+          "五毒招式": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 0
+            }
+          },
+          "唐门招式": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 0
+            }
+          },
+          "明教招式": {
+            "pieces": {
+              "total": 5,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 0
+            }
+          },
+          "丐帮招式": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 0
+            }
+          },
+          "苍云招式": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 0
+            }
+          },
+          "长歌招式": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 0
+            }
+          },
+          "霸刀招式": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 0
+            }
+          },
+          "蓬莱招式": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 0
+            }
+          },
+          "凌雪阁招式": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 0
+            }
+          },
+          "衍天宗招式": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 0
+            }
+          },
+          "北天药宗招式": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 0
+            }
+          },
+          "刀宗招式": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 0
+            }
+          },
+          "万灵山庄招式": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 0
+            }
+          },
+          "段氏招式": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 0
+            }
+          },
+          "无相楼招式": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 0
+            }
+          }
+        },
+        "修为": {
+          "气海丹田": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 160,
+              "speed": 160
+            }
+          },
+          "打通奇穴": {
+            "pieces": {
+              "total": 11,
+              "speed": 11
+            },
+            "seniority": {
+              "total": 120,
+              "speed": 120
+            }
+          },
+          "传功助人": {
+            "pieces": {
+              "total": 3,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 90,
+              "speed": 90
+            }
+          }
+        },
+        "装备": {
+          "装备品质": {
+            "pieces": {
+              "total": 40,
+              "speed": 39
+            },
+            "seniority": {
+              "total": 1375,
+              "speed": 1335
+            }
+          },
+          "门派装备": {
+            "pieces": {
+              "total": 20,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 300,
+              "speed": 75
+            }
+          },
+          "五行石": {
+            "pieces": {
+              "total": 10,
+              "speed": 9
+            },
+            "seniority": {
+              "total": 255,
+              "speed": 225
+            }
+          },
+          "挂件收集": {
+            "pieces": {
+              "total": 29,
+              "speed": 18
+            },
+            "seniority": {
+              "total": 1070,
+              "speed": 670
+            }
+          },
+          "五彩石": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 50,
+              "speed": 50
+            }
+          }
+        },
+        "技艺": {
+          "未分类": {
+            "pieces": {
+              "total": 8,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 305,
+              "speed": 105
+            }
+          },
+          "技艺神农": {
+            "pieces": {
+              "total": 33,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 860,
+              "speed": 125
+            }
+          },
+          "技艺采金": {
+            "pieces": {
+              "total": 31,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 810,
+              "speed": 125
+            }
+          },
+          "技艺庖丁": {
+            "pieces": {
+              "total": 30,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 770,
+              "speed": 165
+            }
+          },
+          "技艺医术": {
+            "pieces": {
+              "total": 30,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 800,
+              "speed": 105
+            }
+          },
+          "技艺铸造": {
+            "pieces": {
+              "total": 29,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 780,
+              "speed": 130
+            }
+          },
+          "技艺缝纫": {
+            "pieces": {
+              "total": 23,
+              "speed": 22
+            },
+            "seniority": {
+              "total": 645,
+              "speed": 620
+            }
+          },
+          "技艺烹饪": {
+            "pieces": {
+              "total": 32,
+              "speed": 9
+            },
+            "seniority": {
+              "total": 855,
+              "speed": 220
+            }
+          },
+          "江湖美味": {
+            "pieces": {
+              "total": 13,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 455,
+              "speed": 70
+            }
+          },
+          "饥不择食": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 125
+            }
+          },
+          "有难同当": {
+            "pieces": {
+              "total": 5,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 0
+            }
+          },
+          "使用物品": {
+            "pieces": {
+              "total": 14,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 350,
+              "speed": 105
+            }
+          },
+          "技艺驯马": {
+            "pieces": {
+              "total": 21,
+              "speed": 17
+            },
+            "seniority": {
+              "total": 565,
+              "speed": 435
+            }
+          },
+          "技艺寻宝": {
+            "pieces": {
+              "total": 11,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 315,
+              "speed": 150
+            }
+          },
+          "江湖身份": {
+            "pieces": {
+              "total": 39,
+              "speed": 12
+            },
+            "seniority": {
+              "total": 950,
+              "speed": 280
+            }
+          },
+          "技艺梓匠": {
+            "pieces": {
+              "total": 29,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 845,
+              "speed": 75
+            }
+          }
+        },
+        "阅读": {
+          "未分类": {
+            "pieces": {
+              "total": 2,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 85,
+              "speed": 0
+            }
+          },
+          "杂集": {
+            "pieces": {
+              "total": 26,
+              "speed": 16
+            },
+            "seniority": {
+              "total": 620,
+              "speed": 360
+            }
+          },
+          "道集": {
+            "pieces": {
+              "total": 6,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 130,
+              "speed": 105
+            }
+          },
+          "佛学": {
+            "pieces": {
+              "total": 11,
+              "speed": 10
+            },
+            "seniority": {
+              "total": 235,
+              "speed": 210
+            }
+          },
+          "杂集套书": {
+            "pieces": {
+              "total": 31,
+              "speed": 19
+            },
+            "seniority": {
+              "total": 930,
+              "speed": 570
+            }
+          },
+          "安史之乱！套书": {
+            "pieces": {
+              "total": 23,
+              "speed": 14
+            },
+            "seniority": {
+              "total": 700,
+              "speed": 420
+            }
+          },
+          "剑胆琴心！套书": {
+            "pieces": {
+              "total": 41,
+              "speed": 11
+            },
+            "seniority": {
+              "total": 1240,
+              "speed": 330
+            }
+          },
+          "世外蓬莱！套书": {
+            "pieces": {
+              "total": 13,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 400,
+              "speed": 90
+            }
+          },
+          "奉天证道！套书": {
+            "pieces": {
+              "total": 18,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 550,
+              "speed": 180
+            }
+          },
+          "横刀断浪！套书": {
+            "pieces": {
+              "total": 9,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 280,
+              "speed": 60
+            }
+          },
+          "丝路风语！套书": {
+            "pieces": {
+              "total": 7,
+              "speed": 1
+            },
+            "seniority": {
+              "total": 220,
+              "speed": 30
+            }
+          },
+          "苍生铸世！套书": {
+            "pieces": {
+              "total": 12,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 360,
+              "speed": 120
+            }
+          }
+        },
+        "任务": {
+          "未分类": {
+            "pieces": {
+              "total": 3,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 105,
+              "speed": 70
+            }
+          },
+          "任务基础": {
+            "pieces": {
+              "total": 10,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 365,
+              "speed": 265
+            }
+          },
+          "日常任务": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 105,
+              "speed": 105
+            }
+          },
+          "协助任务": {
+            "pieces": {
+              "total": 13,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 300,
+              "speed": 75
+            }
+          },
+          "阵营任务": {
+            "pieces": {
+              "total": 3,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 90,
+              "speed": 55
+            }
+          },
+          "稻香村·前尘任务": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 80,
+              "speed": 80
+            }
+          },
+          "长安任务": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 75,
+              "speed": 75
+            }
+          },
+          "洛阳任务": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 85,
+              "speed": 85
+            }
+          },
+          "扬州任务": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 80,
+              "speed": 80
+            }
+          },
+          "少林任务": {
+            "pieces": {
+              "total": 5,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 100,
+              "speed": 0
+            }
+          },
+          "纯阳任务": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 120,
+              "speed": 0
+            }
+          },
+          "万花任务": {
+            "pieces": {
+              "total": 5,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 100,
+              "speed": 0
+            }
+          },
+          "七秀任务": {
+            "pieces": {
+              "total": 5,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 100,
+              "speed": 80
+            }
+          },
+          "天策任务": {
+            "pieces": {
+              "total": 5,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 100,
+              "speed": 0
+            }
+          },
+          "藏剑任务": {
+            "pieces": {
+              "total": 4,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 75,
+              "speed": 0
+            }
+          },
+          "五毒任务": {
+            "pieces": {
+              "total": 7,
+              "speed": 1
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 25
+            }
+          },
+          "洛道任务": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 85,
+              "speed": 85
+            }
+          },
+          "寇岛任务": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 105,
+              "speed": 105
+            }
+          },
+          "枫华谷任务": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 105,
+              "speed": 105
+            }
+          },
+          "金水镇任务": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 105,
+              "speed": 105
+            }
+          },
+          "龙门荒漠任务": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 105,
+              "speed": 105
+            }
+          },
+          "巴陵县任务": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 105,
+              "speed": 105
+            }
+          },
+          "昆仑山任务": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 105,
+              "speed": 105
+            }
+          },
+          "南屏山任务": {
+            "pieces": {
+              "total": 5,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 130,
+              "speed": 0
+            }
+          },
+          "浩气盟任务": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 130,
+              "speed": 130
+            }
+          },
+          "恶人谷任务": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 100,
+              "speed": 100
+            }
+          },
+          "瞿塘峡任务": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 55,
+              "speed": 55
+            }
+          },
+          "成都任务": {
+            "pieces": {
+              "total": 7,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 150
+            }
+          },
+          "融天岭任务": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 135,
+              "speed": 135
+            }
+          },
+          "黑龙沼任务": {
+            "pieces": {
+              "total": 7,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 155,
+              "speed": 155
+            }
+          },
+          "白龙口任务": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 110,
+              "speed": 110
+            }
+          },
+          "无量山任务": {
+            "pieces": {
+              "total": 8,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 170,
+              "speed": 170
+            }
+          },
+          "公共任务": {
+            "pieces": {
+              "total": 10,
+              "speed": 9
+            },
+            "seniority": {
+              "total": 230,
+              "speed": 210
+            }
+          },
+          "唐门任务": {
+            "pieces": {
+              "total": 5,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 105,
+              "speed": 0
+            }
+          },
+          "苍山洱海任务": {
+            "pieces": {
+              "total": 5,
+              "speed": 1
+            },
+            "seniority": {
+              "total": 105,
+              "speed": 25
+            }
+          },
+          "明教任务": {
+            "pieces": {
+              "total": 7,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 0
+            }
+          },
+          "丐帮任务": {
+            "pieces": {
+              "total": 7,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 145,
+              "speed": 0
+            }
+          },
+          "劫后洛阳任务": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 140,
+              "speed": 140
+            }
+          },
+          "劫后长安任务": {
+            "pieces": {
+              "total": 6,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 140,
+              "speed": 115
+            }
+          },
+          "劫后天策任务": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 140,
+              "speed": 140
+            }
+          },
+          "劫后枫华谷任务": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 140,
+              "speed": 140
+            }
+          },
+          "马嵬驿任务": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 140,
+              "speed": 140
+            }
+          },
+          "长安城任务": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 90,
+              "speed": 90
+            }
+          },
+          "苍云任务": {
+            "pieces": {
+              "total": 8,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 165,
+              "speed": 0
+            }
+          },
+          "太原任务": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 90,
+              "speed": 90
+            }
+          },
+          "长歌任务": {
+            "pieces": {
+              "total": 5,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 100,
+              "speed": 0
+            }
+          },
+          "五台山任务": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 130,
+              "speed": 130
+            }
+          },
+          "千岛湖任务": {
+            "pieces": {
+              "total": 7,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 0
+            }
+          },
+          "黑戈壁任务": {
+            "pieces": {
+              "total": 7,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 150
+            }
+          },
+          "阴山大草原任务": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 130,
+              "speed": 130
+            }
+          },
+          "霸刀任务": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 120,
+              "speed": 0
+            }
+          },
+          "洛阳城任务": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 110,
+              "speed": 110
+            }
+          },
+          "侠客岛任务": {
+            "pieces": {
+              "total": 6,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 105
+            }
+          },
+          "蓬莱任务": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 120,
+              "speed": 0
+            }
+          },
+          "经首道源任务": {
+            "pieces": {
+              "total": 6,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 105
+            }
+          },
+          "洞天福地任务": {
+            "pieces": {
+              "total": 6,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 45
+            }
+          },
+          "龙泉府任务": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 105,
+              "speed": 105
+            }
+          },
+          "鲲鹏岛任务": {
+            "pieces": {
+              "total": 3,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 65,
+              "speed": 65
+            }
+          },
+          "凌雪阁任务": {
+            "pieces": {
+              "total": 7,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 140,
+              "speed": 0
+            }
+          },
+          "蔷薇列岛任务": {
+            "pieces": {
+              "total": 8,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 165,
+              "speed": 145
+            }
+          },
+          "衍天宗任务": {
+            "pieces": {
+              "total": 7,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 140,
+              "speed": 0
+            }
+          },
+          "万花·乱世任务": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 125
+            }
+          },
+          "七秀·乱世任务": {
+            "pieces": {
+              "total": 7,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 145,
+              "speed": 145
+            }
+          },
+          "少林·乱世任务": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 125
+            }
+          },
+          "藏剑·乱世任务": {
+            "pieces": {
+              "total": 9,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 185,
+              "speed": 165
+            }
+          },
+          "赤岬山城任务": {
+            "pieces": {
+              "total": 1,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 30,
+              "speed": 0
+            }
+          },
+          "北天药宗任务": {
+            "pieces": {
+              "total": 7,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 140,
+              "speed": 0
+            }
+          },
+          "黑山林海任务": {
+            "pieces": {
+              "total": 15,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 335,
+              "speed": 0
+            }
+          },
+          "河阳任务": {
+            "pieces": {
+              "total": 1,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 20,
+              "speed": 0
+            }
+          },
+          "刀宗任务": {
+            "pieces": {
+              "total": 7,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 140,
+              "speed": 0
+            }
+          },
+          "百溪任务": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 85,
+              "speed": 85
+            }
+          },
+          "烂柯山任务": {
+            "pieces": {
+              "total": 6,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 105
+            }
+          },
+          "楚州任务": {
+            "pieces": {
+              "total": 6,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 85
+            }
+          },
+          "晟江任务": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 85,
+              "speed": 85
+            }
+          },
+          "预热任务": {
+            "pieces": {
+              "total": 9,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 20
+            }
+          },
+          "万灵山庄任务": {
+            "pieces": {
+              "total": 7,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 140,
+              "speed": 0
+            }
+          },
+          "银霜口任务": {
+            "pieces": {
+              "total": 11,
+              "speed": 10
+            },
+            "seniority": {
+              "total": 225,
+              "speed": 205
+            }
+          },
+          "稻香村任务": {
+            "pieces": {
+              "total": 9,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 155,
+              "speed": 0
+            }
+          },
+          "南诏段氏任务": {
+            "pieces": {
+              "total": 7,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 140,
+              "speed": 0
+            }
+          },
+          "河西瀚漠任务": {
+            "pieces": {
+              "total": 21,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 410,
+              "speed": 145
+            }
+          },
+          "皇城任务": {
+            "pieces": {
+              "total": 3,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 60,
+              "speed": 60
+            }
+          },
+          "伊丽川任务": {
+            "pieces": {
+              "total": 30,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 620,
+              "speed": 165
+            }
+          },
+          "永宁湾任务": {
+            "pieces": {
+              "total": 7,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 145,
+              "speed": 0
+            }
+          },
+          "阆风悬城": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 40,
+              "speed": 40
+            }
+          },
+          "英雄志": {
+            "pieces": {
+              "total": 1,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 20,
+              "speed": 0
+            }
+          },
+          "洛阳城西": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 45,
+              "speed": 45
+            }
+          },
+          "过云岭": {
+            "pieces": {
+              "total": 3,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 65,
+              "speed": 0
+            }
+          },
+          "云州任务": {
+            "pieces": {
+              "total": 5,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 105,
+              "speed": 85
+            }
+          },
+          "渝州任务": {
+            "pieces": {
+              "total": 8,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 165,
+              "speed": 60
+            }
+          },
+          "陕州任务": {
+            "pieces": {
+              "total": 15,
+              "speed": 9
+            },
+            "seniority": {
+              "total": 305,
+              "speed": 175
+            }
+          }
+        },
+        "足迹": {
+          "未分类": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 170,
+              "speed": 170
+            }
+          },
+          "行走江湖": {
+            "pieces": {
+              "total": 85,
+              "speed": 84
+            },
+            "seniority": {
+              "total": 1405,
+              "speed": 1390
+            }
+          },
+          "行侠仗义": {
+            "pieces": {
+              "total": 96,
+              "speed": 81
+            },
+            "seniority": {
+              "total": 2295,
+              "speed": 1925
+            }
+          },
+          "江湖风云": {
+            "pieces": {
+              "total": 19,
+              "speed": 19
+            },
+            "seniority": {
+              "total": 550,
+              "speed": 550
+            }
+          },
+          "江湖知己": {
+            "pieces": {
+              "total": 40,
+              "speed": 34
+            },
+            "seniority": {
+              "total": 720,
+              "speed": 625
+            }
+          },
+          "江湖奇遇": {
+            "pieces": {
+              "total": 174,
+              "speed": 62
+            },
+            "seniority": {
+              "total": 4440,
+              "speed": 1615
+            }
+          }
+        },
+        "战斗": {
+          "未分类": {
+            "pieces": {
+              "total": 9,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 325,
+              "speed": 140
+            }
+          },
+          "切磋比武": {
+            "pieces": {
+              "total": 6,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 135,
+              "speed": 40
+            }
+          },
+          "洛阳擂台": {
+            "pieces": {
+              "total": 12,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 325,
+              "speed": 0
+            }
+          },
+          "扬州擂台": {
+            "pieces": {
+              "total": 10,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 305,
+              "speed": 0
+            }
+          },
+          "神农洇": {
+            "pieces": {
+              "total": 12,
+              "speed": 12
+            },
+            "seniority": {
+              "total": 305,
+              "speed": 305
+            }
+          },
+          "三国古战场": {
+            "pieces": {
+              "total": 10,
+              "speed": 10
+            },
+            "seniority": {
+              "total": 260,
+              "speed": 260
+            }
+          },
+          "云湖天池": {
+            "pieces": {
+              "total": 10,
+              "speed": 10
+            },
+            "seniority": {
+              "total": 240,
+              "speed": 240
+            }
+          },
+          "九宫棋谷": {
+            "pieces": {
+              "total": 10,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 265,
+              "speed": 180
+            }
+          },
+          "西风古道": {
+            "pieces": {
+              "total": 18,
+              "speed": 12
+            },
+            "seniority": {
+              "total": 455,
+              "speed": 300
+            }
+          },
+          "名剑大会": {
+            "pieces": {
+              "total": 9,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 285,
+              "speed": 185
+            }
+          },
+          "雪原争锋": {
+            "pieces": {
+              "total": 11,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 305,
+              "speed": 0
+            }
+          },
+          "狂意江湖": {
+            "pieces": {
+              "total": 4,
+              "speed": 1
+            },
+            "seniority": {
+              "total": 130,
+              "speed": 40
+            }
+          },
+          "群雄逐鹿": {
+            "pieces": {
+              "total": 3,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 75,
+              "speed": 0
+            }
+          },
+          "逐鹿中原": {
+            "pieces": {
+              "total": 16,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 395,
+              "speed": 140
+            }
+          },
+          "浮香丘": {
+            "pieces": {
+              "total": 7,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 175,
+              "speed": 175
+            }
+          },
+          "绝境": {
+            "pieces": {
+              "total": 20,
+              "speed": 15
+            },
+            "seniority": {
+              "total": 415,
+              "speed": 295
+            }
+          },
+          "李渡鬼域": {
+            "pieces": {
+              "total": 10,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 225,
+              "speed": 40
+            }
+          },
+          "飞火论锋": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 120,
+              "speed": 0
+            }
+          },
+          "列星虚境": {
+            "pieces": {
+              "total": 18,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 370,
+              "speed": 100
+            }
+          },
+          "千里伐逐": {
+            "pieces": {
+              "total": 8,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 225,
+              "speed": 225
+            }
+          },
+          "雪域关城": {
+            "pieces": {
+              "total": 11,
+              "speed": 9
+            },
+            "seniority": {
+              "total": 265,
+              "speed": 210
+            }
+          },
+          "扬刀大会·影": {
+            "pieces": {
+              "total": 14,
+              "speed": 12
+            },
+            "seniority": {
+              "total": 295,
+              "speed": 255
+            }
+          },
+          "阵营": {
+            "pieces": {
+              "total": 14,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 270,
+              "speed": 0
+            }
+          }
+        },
+        "声望": {
+          "未分类": {
+            "pieces": {
+              "total": 6,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 245,
+              "speed": 140
+            }
+          },
+          "城市声望": {
+            "pieces": {
+              "total": 6,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 195,
+              "speed": 160
+            }
+          },
+          "门派声望": {
+            "pieces": {
+              "total": 40,
+              "speed": 31
+            },
+            "seniority": {
+              "total": 1300,
+              "speed": 990
+            }
+          },
+          "势力声望": {
+            "pieces": {
+              "total": 274,
+              "speed": 148
+            },
+            "seniority": {
+              "total": 8800,
+              "speed": 4620
+            }
+          },
+          "阵营声望": {
+            "pieces": {
+              "total": 4,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 130,
+              "speed": 60
+            }
+          },
+          "名望": {
+            "pieces": {
+              "total": 28,
+              "speed": 22
+            },
+            "seniority": {
+              "total": 590,
+              "speed": 460
+            }
+          }
+        },
+        "秘境": {
+          "未分类": {
+            "pieces": {
+              "total": 13,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 580,
+              "speed": 340
+            }
+          },
+          "秘境总览": {
+            "pieces": {
+              "total": 68,
+              "speed": 43
+            },
+            "seniority": {
+              "total": 2315,
+              "speed": 1420
+            }
+          },
+          "秘境任务": {
+            "pieces": {
+              "total": 31,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 625,
+              "speed": 160
+            }
+          },
+          "风起稻香·五人秘境": {
+            "pieces": {
+              "total": 20,
+              "speed": 20
+            },
+            "seniority": {
+              "total": 455,
+              "speed": 455
+            }
+          },
+          "风起稻香·团队秘境": {
+            "pieces": {
+              "total": 12,
+              "speed": 12
+            },
+            "seniority": {
+              "total": 380,
+              "speed": 380
+            }
+          },
+          "风起稻香·五人传说": {
+            "pieces": {
+              "total": 17,
+              "speed": 16
+            },
+            "seniority": {
+              "total": 455,
+              "speed": 420
+            }
+          },
+          "风起稻香·团队传说": {
+            "pieces": {
+              "total": 15,
+              "speed": 15
+            },
+            "seniority": {
+              "total": 450,
+              "speed": 450
+            }
+          },
+          "巴蜀风云·五人秘境": {
+            "pieces": {
+              "total": 17,
+              "speed": 15
+            },
+            "seniority": {
+              "total": 415,
+              "speed": 360
+            }
+          },
+          "巴蜀风云·团队秘境": {
+            "pieces": {
+              "total": 45,
+              "speed": 42
+            },
+            "seniority": {
+              "total": 1420,
+              "speed": 1325
+            }
+          },
+          "巴蜀风云·五人传说": {
+            "pieces": {
+              "total": 112,
+              "speed": 84
+            },
+            "seniority": {
+              "total": 2745,
+              "speed": 2040
+            }
+          },
+          "巴蜀风云·团队传说": {
+            "pieces": {
+              "total": 292,
+              "speed": 262
+            },
+            "seniority": {
+              "total": 8275,
+              "speed": 7445
+            }
+          },
+          "安史之乱·五人秘境": {
+            "pieces": {
+              "total": 19,
+              "speed": 17
+            },
+            "seniority": {
+              "total": 445,
+              "speed": 395
+            }
+          },
+          "安史之乱·团队秘境": {
+            "pieces": {
+              "total": 84,
+              "speed": 79
+            },
+            "seniority": {
+              "total": 2360,
+              "speed": 2225
+            }
+          },
+          "安史之乱·五人传说": {
+            "pieces": {
+              "total": 69,
+              "speed": 52
+            },
+            "seniority": {
+              "total": 1625,
+              "speed": 1250
+            }
+          },
+          "安史之乱·团队传说": {
+            "pieces": {
+              "total": 212,
+              "speed": 176
+            },
+            "seniority": {
+              "total": 5840,
+              "speed": 4875
+            }
+          },
+          "剑胆琴心·五人秘境": {
+            "pieces": {
+              "total": 36,
+              "speed": 36
+            },
+            "seniority": {
+              "total": 870,
+              "speed": 870
+            }
+          },
+          "剑胆琴心·五人传说": {
+            "pieces": {
+              "total": 87,
+              "speed": 71
+            },
+            "seniority": {
+              "total": 2030,
+              "speed": 1655
+            }
+          },
+          "剑胆琴心·团队秘境": {
+            "pieces": {
+              "total": 120,
+              "speed": 115
+            },
+            "seniority": {
+              "total": 3270,
+              "speed": 3145
+            }
+          },
+          "剑胆琴心·团队传说": {
+            "pieces": {
+              "total": 256,
+              "speed": 211
+            },
+            "seniority": {
+              "total": 6640,
+              "speed": 5530
+            }
+          },
+          "世外蓬莱·五人秘境": {
+            "pieces": {
+              "total": 22,
+              "speed": 22
+            },
+            "seniority": {
+              "total": 525,
+              "speed": 525
+            }
+          },
+          "世外蓬莱·五人传说": {
+            "pieces": {
+              "total": 73,
+              "speed": 63
+            },
+            "seniority": {
+              "total": 1530,
+              "speed": 1310
+            }
+          },
+          "世外蓬莱·团队秘境": {
+            "pieces": {
+              "total": 92,
+              "speed": 88
+            },
+            "seniority": {
+              "total": 2550,
+              "speed": 2490
+            }
+          },
+          "世外蓬莱·团队传说": {
+            "pieces": {
+              "total": 340,
+              "speed": 321
+            },
+            "seniority": {
+              "total": 9710,
+              "speed": 9195
+            }
+          },
+          "奉天证道·五人秘境": {
+            "pieces": {
+              "total": 28,
+              "speed": 26
+            },
+            "seniority": {
+              "total": 660,
+              "speed": 615
+            }
+          },
+          "奉天证道·团队秘境": {
+            "pieces": {
+              "total": 84,
+              "speed": 73
+            },
+            "seniority": {
+              "total": 2380,
+              "speed": 2050
+            }
+          },
+          "奉天证道·团队传说": {
+            "pieces": {
+              "total": 232,
+              "speed": 209
+            },
+            "seniority": {
+              "total": 6595,
+              "speed": 5930
+            }
+          },
+          "奉天证道·五人传说": {
+            "pieces": {
+              "total": 61,
+              "speed": 49
+            },
+            "seniority": {
+              "total": 1370,
+              "speed": 1090
+            }
+          },
+          "横刀断浪·五人秘境": {
+            "pieces": {
+              "total": 24,
+              "speed": 12
+            },
+            "seniority": {
+              "total": 570,
+              "speed": 295
+            }
+          },
+          "横刀断浪·五人传说": {
+            "pieces": {
+              "total": 48,
+              "speed": 25
+            },
+            "seniority": {
+              "total": 1075,
+              "speed": 590
+            }
+          },
+          "横刀断浪·团队秘境": {
+            "pieces": {
+              "total": 81,
+              "speed": 79
+            },
+            "seniority": {
+              "total": 2295,
+              "speed": 2235
+            }
+          },
+          "横刀断浪·团队传说": {
+            "pieces": {
+              "total": 173,
+              "speed": 159
+            },
+            "seniority": {
+              "total": 5025,
+              "speed": 4615
+            }
+          },
+          "百战异闻录": {
+            "pieces": {
+              "total": 110,
+              "speed": 110
+            },
+            "seniority": {
+              "total": 2340,
+              "speed": 2340
+            }
+          },
+          "丝路风语·五人秘境": {
+            "pieces": {
+              "total": 18,
+              "speed": 10
+            },
+            "seniority": {
+              "total": 430,
+              "speed": 250
+            }
+          },
+          "丝路风语·团队秘境": {
+            "pieces": {
+              "total": 86,
+              "speed": 83
+            },
+            "seniority": {
+              "total": 2420,
+              "speed": 2330
+            }
+          },
+          "丝路风语·五人传说": {
+            "pieces": {
+              "total": 36,
+              "speed": 20
+            },
+            "seniority": {
+              "total": 820,
+              "speed": 500
+            }
+          },
+          "丝路风语·团队传说": {
+            "pieces": {
+              "total": 173,
+              "speed": 168
+            },
+            "seniority": {
+              "total": 5020,
+              "speed": 4875
+            }
+          },
+          "苍生铸世·团队秘境": {
+            "pieces": {
+              "total": 18,
+              "speed": 13
+            },
+            "seniority": {
+              "total": 510,
+              "speed": 360
+            }
+          },
+          "苍生铸世·五人秘境": {
+            "pieces": {
+              "total": 16,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 380,
+              "speed": 200
+            }
+          },
+          "苍生铸世·五人传说": {
+            "pieces": {
+              "total": 24,
+              "speed": 11
+            },
+            "seniority": {
+              "total": 540,
+              "speed": 275
+            }
+          },
+          "苍生铸世·团队传说": {
+            "pieces": {
+              "total": 43,
+              "speed": 42
+            },
+            "seniority": {
+              "total": 1265,
+              "speed": 1235
+            }
+          }
+        },
+        "帮会": {
+          "帮会贡献": {
+            "pieces": {
+              "total": 19,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 705,
+              "speed": 215
+            }
+          },
+          "帮会基础": {
+            "pieces": {
+              "total": 19,
+              "speed": 9
+            },
+            "seniority": {
+              "total": 425,
+              "speed": 200
+            }
+          },
+          "帮会钓鱼": {
+            "pieces": {
+              "total": 12,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 305,
+              "speed": 190
+            }
+          },
+          "帮会菜园": {
+            "pieces": {
+              "total": 9,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 220,
+              "speed": 145
+            }
+          },
+          "帮会食堂": {
+            "pieces": {
+              "total": 9,
+              "speed": 9
+            },
+            "seniority": {
+              "total": 225,
+              "speed": 225
+            }
+          }
+        },
+        "阵营": {
+          "阵营威望": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 140,
+              "speed": 140
+            }
+          },
+          "阵营击伤": {
+            "pieces": {
+              "total": 16,
+              "speed": 9
+            },
+            "seniority": {
+              "total": 485,
+              "speed": 240
+            }
+          },
+          "浩气盟首领": {
+            "pieces": {
+              "total": 13,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 465,
+              "speed": 175
+            }
+          },
+          "恶人谷首领": {
+            "pieces": {
+              "total": 13,
+              "speed": 11
+            },
+            "seniority": {
+              "total": 465,
+              "speed": 390
+            }
+          },
+          "战阶": {
+            "pieces": {
+              "total": 16,
+              "speed": 14
+            },
+            "seniority": {
+              "total": 425,
+              "speed": 390
+            }
+          }
+        },
+        "节日": {
+          "元旦": {
+            "pieces": {
+              "total": 4,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 100,
+              "speed": 50
+            }
+          },
+          "春节": {
+            "pieces": {
+              "total": 31,
+              "speed": 24
+            },
+            "seniority": {
+              "total": 880,
+              "speed": 535
+            }
+          },
+          "元宵节": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 120,
+              "speed": 120
+            }
+          },
+          "花朝节": {
+            "pieces": {
+              "total": 6,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 120,
+              "speed": 60
+            }
+          },
+          "清明节": {
+            "pieces": {
+              "total": 9,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 190,
+              "speed": 150
+            }
+          },
+          "端午节": {
+            "pieces": {
+              "total": 15,
+              "speed": 13
+            },
+            "seniority": {
+              "total": 335,
+              "speed": 280
+            }
+          },
+          "七夕": {
+            "pieces": {
+              "total": 10,
+              "speed": 10
+            },
+            "seniority": {
+              "total": 275,
+              "speed": 275
+            }
+          },
+          "中秋节": {
+            "pieces": {
+              "total": 22,
+              "speed": 21
+            },
+            "seniority": {
+              "total": 410,
+              "speed": 390
+            }
+          },
+          "冬至节": {
+            "pieces": {
+              "total": 47,
+              "speed": 26
+            },
+            "seniority": {
+              "total": 830,
+              "speed": 405
+            }
+          },
+          "重阳节": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 60,
+              "speed": 60
+            }
+          },
+          "中元节": {
+            "pieces": {
+              "total": 1,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 25,
+              "speed": 0
+            }
+          },
+          "腊八节": {
+            "pieces": {
+              "total": 3,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 45,
+              "speed": 0
+            }
+          },
+          "儿童节": {
+            "pieces": {
+              "total": 3,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 60,
+              "speed": 60
+            }
+          }
+        },
+        "活动": {
+          "美人图": {
+            "pieces": {
+              "total": 17,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 365,
+              "speed": 45
+            }
+          },
+          "茶馆任务": {
+            "pieces": {
+              "total": 42,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 920,
+              "speed": 185
+            }
+          },
+          "美人图潜入": {
+            "pieces": {
+              "total": 10,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 260,
+              "speed": 210
+            }
+          },
+          "游历瞿塘采仙草": {
+            "pieces": {
+              "total": 13,
+              "speed": 12
+            },
+            "seniority": {
+              "total": 250,
+              "speed": 225
+            }
+          },
+          "重归师门": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 120,
+              "speed": 120
+            }
+          },
+          "试炼之地": {
+            "pieces": {
+              "total": 17,
+              "speed": 11
+            },
+            "seniority": {
+              "total": 500,
+              "speed": 295
+            }
+          },
+          "门派事件": {
+            "pieces": {
+              "total": 39,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 780,
+              "speed": 40
+            }
+          },
+          "寻龙勘脉窥天机": {
+            "pieces": {
+              "total": 3,
+              "speed": 1
+            },
+            "seniority": {
+              "total": 55,
+              "speed": 10
+            }
+          },
+          "阴山大草原事件": {
+            "pieces": {
+              "total": 12,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 250,
+              "speed": 50
+            }
+          },
+          "千岛湖事件": {
+            "pieces": {
+              "total": 5,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 100,
+              "speed": 0
+            }
+          },
+          "五台山事件": {
+            "pieces": {
+              "total": 5,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 100,
+              "speed": 0
+            }
+          },
+          "黑戈壁事件": {
+            "pieces": {
+              "total": 6,
+              "speed": 1
+            },
+            "seniority": {
+              "total": 120,
+              "speed": 20
+            }
+          },
+          "洛阳·神兵迷踪": {
+            "pieces": {
+              "total": 5,
+              "speed": 1
+            },
+            "seniority": {
+              "total": 100,
+              "speed": 20
+            }
+          },
+          "梦回稻香": {
+            "pieces": {
+              "total": 26,
+              "speed": 17
+            },
+            "seniority": {
+              "total": 430,
+              "speed": 260
+            }
+          },
+          "洛阳城事件": {
+            "pieces": {
+              "total": 5,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 0
+            }
+          },
+          "龙泉府事件": {
+            "pieces": {
+              "total": 5,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 100,
+              "speed": 0
+            }
+          },
+          "洞天福地岛事件": {
+            "pieces": {
+              "total": 5,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 100,
+              "speed": 0
+            }
+          },
+          "经首道源岛事件": {
+            "pieces": {
+              "total": 4,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 80,
+              "speed": 0
+            }
+          },
+          "侠客岛事件": {
+            "pieces": {
+              "total": 3,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 60,
+              "speed": 0
+            }
+          },
+          "侠肝义胆": {
+            "pieces": {
+              "total": 7,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 115,
+              "speed": 115
+            }
+          },
+          "浪客行": {
+            "pieces": {
+              "total": 12,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 260,
+              "speed": 120
+            }
+          },
+          "镜花别院": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 85,
+              "speed": 85
+            }
+          },
+          "驰援任务": {
+            "pieces": {
+              "total": 2,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 45,
+              "speed": 0
+            }
+          },
+          "苗疆经略纪": {
+            "pieces": {
+              "total": 5,
+              "speed": 1
+            },
+            "seniority": {
+              "total": 90,
+              "speed": 15
+            }
+          },
+          "曼舞": {
+            "pieces": {
+              "total": 12,
+              "speed": 12
+            },
+            "seniority": {
+              "total": 220,
+              "speed": 220
+            }
+          },
+          "太原事件": {
+            "pieces": {
+              "total": 3,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 75,
+              "speed": 50
+            }
+          },
+          "八荒衡鉴": {
+            "pieces": {
+              "total": 11,
+              "speed": 11
+            },
+            "seniority": {
+              "total": 225,
+              "speed": 225
+            }
+          },
+          "苍生铸世·探索": {
+            "pieces": {
+              "total": 15,
+              "speed": 14
+            },
+            "seniority": {
+              "total": 300,
+              "speed": 280
+            }
+          }
+        },
+        "风雨江湖路": {
+          "第一幕": {
+            "pieces": {
+              "total": 1,
+              "speed": 1
+            },
+            "seniority": {
+              "total": 15,
+              "speed": 15
+            }
+          },
+          "第二幕": {
+            "pieces": {
+              "total": 20,
+              "speed": 1
+            },
+            "seniority": {
+              "total": 300,
+              "speed": 15
+            }
+          },
+          "第三幕": {
+            "pieces": {
+              "total": 3,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 45,
+              "speed": 45
+            }
+          },
+          "第四幕": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 40,
+              "speed": 40
+            }
+          },
+          "第五幕": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 40,
+              "speed": 40
+            }
+          },
+          "第六幕": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 45,
+              "speed": 45
+            }
+          },
+          "第七幕": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 50,
+              "speed": 50
+            }
+          },
+          "第八幕": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 50,
+              "speed": 50
+            }
+          },
+          "第九幕": {
+            "pieces": {
+              "total": 1,
+              "speed": 1
+            },
+            "seniority": {
+              "total": 25,
+              "speed": 25
+            }
+          },
+          "第十幕": {
+            "pieces": {
+              "total": 3,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 90,
+              "speed": 90
+            }
+          },
+          "第十一幕": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 60,
+              "speed": 60
+            }
+          },
+          "第十二幕": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 60,
+              "speed": 60
+            }
+          },
+          "第十三幕": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 60,
+              "speed": 60
+            }
+          },
+          "第十四幕": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 60,
+              "speed": 60
+            }
+          },
+          "第十五幕": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 60,
+              "speed": 60
+            }
+          },
+          "第十六幕": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 60,
+              "speed": 60
+            }
+          },
+          "第十七幕": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 60,
+              "speed": 60
+            }
+          },
+          "第十八幕": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 60,
+              "speed": 60
+            }
+          },
+          "第十九幕": {
+            "pieces": {
+              "total": 1,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 30,
+              "speed": 0
+            }
+          }
+        },
+        "家园": {
+          "家园总览": {
+            "pieces": {
+              "total": 24,
+              "speed": 24
+            },
+            "seniority": {
+              "total": 560,
+              "speed": 560
+            }
+          },
+          "家园生活": {
+            "pieces": {
+              "total": 41,
+              "speed": 31
+            },
+            "seniority": {
+              "total": 905,
+              "speed": 675
+            }
+          },
+          "麻将": {
+            "pieces": {
+              "total": 25,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 390,
+              "speed": 50
+            }
+          },
+          "庐园广记": {
+            "pieces": {
+              "total": 282,
+              "speed": 215
+            },
+            "seniority": {
+              "total": 6940,
+              "speed": 5360
+            }
+          },
+          "斗地主": {
+            "pieces": {
+              "total": 26,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 525,
+              "speed": 35
+            }
+          },
+          "结庐江湖": {
+            "pieces": {
+              "total": 23,
+              "speed": 23
+            },
+            "seniority": {
+              "total": 405,
+              "speed": 405
+            }
+          },
+          "垂钓客": {
+            "pieces": {
+              "total": 40,
+              "speed": 12
+            },
+            "seniority": {
+              "total": 835,
+              "speed": 245
+            }
+          },
+          "调香师": {
+            "pieces": {
+              "total": 27,
+              "speed": 23
+            },
+            "seniority": {
+              "total": 745,
+              "speed": 640
+            }
+          },
+          "大掌柜": {
+            "pieces": {
+              "total": 45,
+              "speed": 29
+            },
+            "seniority": {
+              "total": 940,
+              "speed": 575
+            }
+          },
+          "宠物出行": {
+            "pieces": {
+              "total": 67,
+              "speed": 9
+            },
+            "seniority": {
+              "total": 750,
+              "speed": 130
+            }
+          },
+          "家园管家": {
+            "pieces": {
+              "total": 25,
+              "speed": 18
+            },
+            "seniority": {
+              "total": 600,
+              "speed": 430
+            }
+          }
+        },
+        "剑侠录": {
+          "横刀断浪": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 100,
+              "speed": 100
+            }
+          },
+          "丝路风语": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 80,
+              "speed": 80
+            }
+          },
+          "苍生铸世": {
+            "pieces": {
+              "total": 4,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 80,
+              "speed": 60
+            }
+          }
+        }
+      },
+      "maps": {
+        "稻香村·前尘": {
+          "pieces": {
+            "total": 9,
+            "speed": 9
+          },
+          "seniority": {
+            "total": 150,
+            "speed": 150
+          }
+        },
+        "万花": {
+          "pieces": {
+            "total": 16,
+            "speed": 7
+          },
+          "seniority": {
+            "total": 330,
+            "speed": 155
+          }
+        },
+        "少林": {
+          "pieces": {
+            "total": 15,
+            "speed": 5
+          },
+          "seniority": {
+            "total": 310,
+            "speed": 120
+          }
+        },
+        "扬州": {
+          "pieces": {
+            "total": 22,
+            "speed": 10
+          },
+          "seniority": {
+            "total": 530,
+            "speed": 165
+          }
+        },
+        "纯阳": {
+          "pieces": {
+            "total": 17,
+            "speed": 4
+          },
+          "seniority": {
+            "total": 350,
+            "speed": 75
+          }
+        },
+        "洛阳": {
+          "pieces": {
+            "total": 21,
+            "speed": 11
+          },
+          "seniority": {
+            "total": 490,
+            "speed": 195
+          }
+        },
+        "洛道": {
+          "pieces": {
+            "total": 15,
+            "speed": 11
+          },
+          "seniority": {
+            "total": 345,
+            "speed": 230
+          }
+        },
+        "寇岛": {
+          "pieces": {
+            "total": 16,
+            "speed": 14
+          },
+          "seniority": {
+            "total": 425,
+            "speed": 360
+          }
+        },
+        "天策": {
+          "pieces": {
+            "total": 15,
+            "speed": 7
+          },
+          "seniority": {
+            "total": 325,
+            "speed": 160
+          }
+        },
+        "枫华谷": {
+          "pieces": {
+            "total": 7,
+            "speed": 7
+          },
+          "seniority": {
+            "total": 140,
+            "speed": 140
+          }
+        },
+        "金水镇": {
+          "pieces": {
+            "total": 11,
+            "speed": 10
+          },
+          "seniority": {
+            "total": 255,
+            "speed": 220
+          }
+        },
+        "长安": {
+          "pieces": {
+            "total": 10,
+            "speed": 8
+          },
+          "seniority": {
+            "total": 210,
+            "speed": 145
+          }
+        },
+        "七秀": {
+          "pieces": {
+            "total": 15,
+            "speed": 11
+          },
+          "seniority": {
+            "total": 310,
+            "speed": 230
+          }
+        },
+        "巴陵县": {
+          "pieces": {
+            "total": 8,
+            "speed": 8
+          },
+          "seniority": {
+            "total": 195,
+            "speed": 195
+          }
+        },
+        "南屏山": {
+          "pieces": {
+            "total": 9,
+            "speed": 4
+          },
+          "seniority": {
+            "total": 225,
+            "speed": 95
+          }
+        },
+        "龙门荒漠": {
+          "pieces": {
+            "total": 8,
+            "speed": 8
+          },
+          "seniority": {
+            "total": 195,
+            "speed": 195
+          }
+        },
+        "浩气盟": {
+          "pieces": {
+            "total": 22,
+            "speed": 13
+          },
+          "seniority": {
+            "total": 710,
+            "speed": 385
+          }
+        },
+        "恶人谷": {
+          "pieces": {
+            "total": 21,
+            "speed": 18
+          },
+          "seniority": {
+            "total": 680,
+            "speed": 570
+          }
+        },
+        "昆仑": {
+          "pieces": {
+            "total": 12,
+            "speed": 11
+          },
+          "seniority": {
+            "total": 280,
+            "speed": 260
+          }
+        },
+        "瞿塘峡": {
+          "pieces": {
+            "total": 49,
+            "speed": 29
+          },
+          "seniority": {
+            "total": 1100,
+            "speed": 645
+          }
+        },
+        "藏剑山庄": {
+          "pieces": {
+            "total": 16,
+            "speed": 5
+          },
+          "seniority": {
+            "total": 325,
+            "speed": 105
+          }
+        },
+        "帮会领地": {
+          "pieces": {
+            "total": 49,
+            "speed": 32
+          },
+          "seniority": {
+            "total": 1585,
+            "speed": 760
+          }
+        },
+        "白龙口": {
+          "pieces": {
+            "total": 9,
+            "speed": 8
+          },
+          "seniority": {
+            "total": 195,
+            "speed": 175
+          }
+        },
+        "无量山": {
+          "pieces": {
+            "total": 15,
+            "speed": 14
+          },
+          "seniority": {
+            "total": 345,
+            "speed": 310
+          }
+        },
+        "五毒": {
+          "pieces": {
+            "total": 20,
+            "speed": 7
+          },
+          "seniority": {
+            "total": 425,
+            "speed": 150
+          }
+        },
+        "融天岭": {
+          "pieces": {
+            "total": 10,
+            "speed": 10
+          },
+          "seniority": {
+            "total": 225,
+            "speed": 225
+          }
+        },
+        "黑龙沼": {
+          "pieces": {
+            "total": 10,
+            "speed": 10
+          },
+          "seniority": {
+            "total": 220,
+            "speed": 220
+          }
+        },
+        "苍山洱海": {
+          "pieces": {
+            "total": 10,
+            "speed": 4
+          },
+          "seniority": {
+            "total": 245,
+            "speed": 100
+          }
+        },
+        "成都": {
+          "pieces": {
+            "total": 12,
+            "speed": 12
+          },
+          "seniority": {
+            "total": 255,
+            "speed": 255
+          }
+        },
+        "唐门": {
+          "pieces": {
+            "total": 18,
+            "speed": 5
+          },
+          "seniority": {
+            "total": 370,
+            "speed": 100
+          }
+        },
+        "枫华谷·战乱": {
+          "pieces": {
+            "total": 13,
+            "speed": 10
+          },
+          "seniority": {
+            "total": 330,
+            "speed": 240
+          }
+        },
+        "明教": {
+          "pieces": {
+            "total": 20,
+            "speed": 6
+          },
+          "seniority": {
+            "total": 420,
+            "speed": 120
+          }
+        },
+        "洛阳·战乱": {
+          "pieces": {
+            "total": 21,
+            "speed": 12
+          },
+          "seniority": {
+            "total": 520,
+            "speed": 290
+          }
+        },
+        "马嵬驿": {
+          "pieces": {
+            "total": 16,
+            "speed": 15
+          },
+          "seniority": {
+            "total": 400,
+            "speed": 365
+          }
+        },
+        "长安·战乱": {
+          "pieces": {
+            "total": 13,
+            "speed": 11
+          },
+          "seniority": {
+            "total": 325,
+            "speed": 265
+          }
+        },
+        "天策·战乱": {
+          "pieces": {
+            "total": 15,
+            "speed": 12
+          },
+          "seniority": {
+            "total": 365,
+            "speed": 280
+          }
+        },
+        "丐帮": {
+          "pieces": {
+            "total": 22,
+            "speed": 8
+          },
+          "seniority": {
+            "total": 445,
+            "speed": 155
+          }
+        },
+        "长安城": {
+          "pieces": {
+            "total": 30,
+            "speed": 11
+          },
+          "seniority": {
+            "total": 765,
+            "speed": 250
+          }
+        },
+        "苍云": {
+          "pieces": {
+            "total": 24,
+            "speed": 6
+          },
+          "seniority": {
+            "total": 495,
+            "speed": 115
+          }
+        },
+        "太原": {
+          "pieces": {
+            "total": 23,
+            "speed": 15
+          },
+          "seniority": {
+            "total": 645,
+            "speed": 385
+          }
+        },
+        "长歌门": {
+          "pieces": {
+            "total": 19,
+            "speed": 9
+          },
+          "seniority": {
+            "total": 375,
+            "speed": 180
+          }
+        },
+        "五台山": {
+          "pieces": {
+            "total": 19,
+            "speed": 12
+          },
+          "seniority": {
+            "total": 455,
+            "speed": 285
+          }
+        },
+        "千岛湖": {
+          "pieces": {
+            "total": 21,
+            "speed": 6
+          },
+          "seniority": {
+            "total": 505,
+            "speed": 155
+          }
+        },
+        "阴山大草原": {
+          "pieces": {
+            "total": 29,
+            "speed": 15
+          },
+          "seniority": {
+            "total": 705,
+            "speed": 370
+          }
+        },
+        "黑戈壁": {
+          "pieces": {
+            "total": 25,
+            "speed": 15
+          },
+          "seniority": {
+            "total": 595,
+            "speed": 330
+          }
+        },
+        "洛阳城": {
+          "pieces": {
+            "total": 21,
+            "speed": 13
+          },
+          "seniority": {
+            "total": 560,
+            "speed": 330
+          }
+        },
+        "霸刀山庄": {
+          "pieces": {
+            "total": 21,
+            "speed": 9
+          },
+          "seniority": {
+            "total": 440,
+            "speed": 210
+          }
+        },
+        "洞天福地岛": {
+          "pieces": {
+            "total": 19,
+            "speed": 10
+          },
+          "seniority": {
+            "total": 440,
+            "speed": 260
+          }
+        },
+        "龙泉府": {
+          "pieces": {
+            "total": 18,
+            "speed": 13
+          },
+          "seniority": {
+            "total": 420,
+            "speed": 320
+          }
+        },
+        "九寨沟": {
+          "pieces": {
+            "total": 1,
+            "speed": 1
+          },
+          "seniority": {
+            "total": 20,
+            "speed": 20
+          }
+        },
+        "侠客岛": {
+          "pieces": {
+            "total": 29,
+            "speed": 20
+          },
+          "seniority": {
+            "total": 715,
+            "speed": 535
+          }
+        },
+        "蓬莱": {
+          "pieces": {
+            "total": 15,
+            "speed": 6
+          },
+          "seniority": {
+            "total": 305,
+            "speed": 135
+          }
+        },
+        "经首道源岛": {
+          "pieces": {
+            "total": 23,
+            "speed": 15
+          },
+          "seniority": {
+            "total": 540,
+            "speed": 355
+          }
+        },
+        "鲲鹏岛": {
+          "pieces": {
+            "total": 23,
+            "speed": 14
+          },
+          "seniority": {
+            "total": 570,
+            "speed": 350
+          }
+        },
+        "凌雪阁": {
+          "pieces": {
+            "total": 16,
+            "speed": 6
+          },
+          "seniority": {
+            "total": 325,
+            "speed": 135
+          }
+        },
+        "蔷薇列岛": {
+          "pieces": {
+            "total": 18,
+            "speed": 14
+          },
+          "seniority": {
+            "total": 425,
+            "speed": 320
+          }
+        },
+        "广陵邑": {
+          "pieces": {
+            "total": 18,
+            "speed": 18
+          },
+          "seniority": {
+            "total": 505,
+            "speed": 505
+          }
+        },
+        "九寨沟·镜海": {
+          "pieces": {
+            "total": 1,
+            "speed": 1
+          },
+          "seniority": {
+            "total": 15,
+            "speed": 15
+          }
+        },
+        "衍天宗": {
+          "pieces": {
+            "total": 16,
+            "speed": 6
+          },
+          "seniority": {
+            "total": 325,
+            "speed": 135
+          }
+        },
+        "万花·乱世": {
+          "pieces": {
+            "total": 13,
+            "speed": 12
+          },
+          "seniority": {
+            "total": 295,
+            "speed": 275
+          }
+        },
+        "七秀·乱世": {
+          "pieces": {
+            "total": 13,
+            "speed": 13
+          },
+          "seniority": {
+            "total": 295,
+            "speed": 295
+          }
+        },
+        "少林·乱世": {
+          "pieces": {
+            "total": 15,
+            "speed": 12
+          },
+          "seniority": {
+            "total": 335,
+            "speed": 275
+          }
+        },
+        "藏剑山庄·乱世": {
+          "pieces": {
+            "total": 19,
+            "speed": 16
+          },
+          "seniority": {
+            "total": 465,
+            "speed": 380
+          }
+        },
+        "赤岬山城": {
+          "pieces": {
+            "total": 1,
+            "speed": 0
+          },
+          "seniority": {
+            "total": 30,
+            "speed": 0
+          }
+        },
+        "黑山林海": {
+          "pieces": {
+            "total": 21,
+            "speed": 1
+          },
+          "seniority": {
+            "total": 490,
+            "speed": 15
+          }
+        },
+        "北天药宗": {
+          "pieces": {
+            "total": 16,
+            "speed": 3
+          },
+          "seniority": {
+            "total": 325,
+            "speed": 80
+          }
+        },
+        "私邸宅园": {
+          "pieces": {
+            "total": 34,
+            "speed": 15
+          },
+          "seniority": {
+            "total": 590,
+            "speed": 200
+          }
+        },
+        "河阳": {
+          "pieces": {
+            "total": 1,
+            "speed": 0
+          },
+          "seniority": {
+            "total": 20,
+            "speed": 0
+          }
+        },
+        "刀宗": {
+          "pieces": {
+            "total": 16,
+            "speed": 3
+          },
+          "seniority": {
+            "total": 325,
+            "speed": 80
+          }
+        },
+        "百溪": {
+          "pieces": {
+            "total": 8,
+            "speed": 7
+          },
+          "seniority": {
+            "total": 160,
+            "speed": 140
+          }
+        },
+        "烂柯山": {
+          "pieces": {
+            "total": 10,
+            "speed": 8
+          },
+          "seniority": {
+            "total": 200,
+            "speed": 160
+          }
+        },
+        "楚州": {
+          "pieces": {
+            "total": 10,
+            "speed": 7
+          },
+          "seniority": {
+            "total": 200,
+            "speed": 140
+          }
+        },
+        "晟江": {
+          "pieces": {
+            "total": 11,
+            "speed": 7
+          },
+          "seniority": {
+            "total": 220,
+            "speed": 140
+          }
+        },
+        "跨服·烂柯山": {
+          "pieces": {
+            "total": 4,
+            "speed": 2
+          },
+          "seniority": {
+            "total": 130,
+            "speed": 65
+          }
+        },
+        "万灵山庄": {
+          "pieces": {
+            "total": 16,
+            "speed": 3
+          },
+          "seniority": {
+            "total": 325,
+            "speed": 80
+          }
+        },
+        "银霜口": {
+          "pieces": {
+            "total": 20,
+            "speed": 17
+          },
+          "seniority": {
+            "total": 405,
+            "speed": 340
+          }
+        },
+        "稻香村": {
+          "pieces": {
+            "total": 11,
+            "speed": 1
+          },
+          "seniority": {
+            "total": 190,
+            "speed": 15
+          }
+        },
+        "南诏段氏": {
+          "pieces": {
+            "total": 16,
+            "speed": 3
+          },
+          "seniority": {
+            "total": 325,
+            "speed": 80
+          }
+        },
+        "河西瀚漠": {
+          "pieces": {
+            "total": 36,
+            "speed": 16
+          },
+          "seniority": {
+            "total": 715,
+            "speed": 330
+          }
+        },
+        "浣花水榭": {
+          "pieces": {
+            "total": 1,
+            "speed": 1
+          },
+          "seniority": {
+            "total": 15,
+            "speed": 15
+          }
+        },
+        "跨服·河西瀚漠": {
+          "pieces": {
+            "total": 12,
+            "speed": 10
+          },
+          "seniority": {
+            "total": 355,
+            "speed": 290
+          }
+        },
+        "皇城": {
+          "pieces": {
+            "total": 10,
+            "speed": 7
+          },
+          "seniority": {
+            "total": 195,
+            "speed": 135
+          }
+        },
+        "伊丽川": {
+          "pieces": {
+            "total": 37,
+            "speed": 13
+          },
+          "seniority": {
+            "total": 755,
+            "speed": 260
+          }
+        },
+        "永宁湾": {
+          "pieces": {
+            "total": 20,
+            "speed": 3
+          },
+          "seniority": {
+            "total": 465,
+            "speed": 80
+          }
+        },
+        "云州": {
+          "pieces": {
+            "total": 8,
+            "speed": 7
+          },
+          "seniority": {
+            "total": 160,
+            "speed": 140
+          }
+        },
+        "渝州": {
+          "pieces": {
+            "total": 17,
+            "speed": 7
+          },
+          "seniority": {
+            "total": 340,
+            "speed": 135
+          }
+        },
+        "陕州": {
+          "pieces": {
+            "total": 17,
+            "speed": 11
+          },
+          "seniority": {
+            "total": 340,
+            "speed": 210
+          }
+        },
+        "洛阳城西": {
+          "pieces": {
+            "total": 5,
+            "speed": 4
+          },
+          "seniority": {
+            "total": 100,
+            "speed": 80
+          }
+        },
+        "过云岭": {
+          "pieces": {
+            "total": 6,
+            "speed": 0
+          },
+          "seniority": {
+            "total": 120,
+            "speed": 0
+          }
+        }
+      },
+      "dungeons": {
+        "灵霄峡": {
+          "灵霄峡": {
+            "pieces": {
+              "total": 3,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 60,
+              "speed": 60
+            }
+          },
+          "英雄灵霄峡": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 120,
+              "speed": 120
+            }
+          }
+        },
+        "天工坊": {
+          "天工坊": {
+            "pieces": {
+              "total": 1,
+              "speed": 1
+            },
+            "seniority": {
+              "total": 20,
+              "speed": 20
+            }
+          },
+          "英雄天工坊": {
+            "pieces": {
+              "total": 3,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 90,
+              "speed": 90
+            }
+          }
+        },
+        "无盐岛": {
+          "无盐岛": {
+            "pieces": {
+              "total": 3,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 60,
+              "speed": 60
+            }
+          },
+          "英雄无盐岛": {
+            "pieces": {
+              "total": 3,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 90,
+              "speed": 90
+            }
+          }
+        },
+        "空雾峰": {
+          "空雾峰": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 40,
+              "speed": 40
+            }
+          },
+          "英雄空雾峰": {
+            "pieces": {
+              "total": 4,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 120,
+              "speed": 55
+            }
+          }
+        },
+        "天地三才阵": {
+          "天地三才阵": {
+            "pieces": {
+              "total": 1,
+              "speed": 1
+            },
+            "seniority": {
+              "total": 20,
+              "speed": 20
+            }
+          },
+          "英雄天地三才阵": {
+            "pieces": {
+              "total": 3,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 90,
+              "speed": 55
+            }
+          }
+        },
+        "荻花宫前山": {
+          "荻花宫前山": {
+            "pieces": {
+              "total": 3,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 60,
+              "speed": 60
+            }
+          },
+          "英雄荻花宫前山": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 100,
+              "speed": 100
+            }
+          }
+        },
+        "日轮山城": {
+          "日轮山城": {
+            "pieces": {
+              "total": 5,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 110,
+              "speed": 75
+            }
+          },
+          "英雄日轮山城": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 115,
+              "speed": 115
+            }
+          }
+        },
+        "战宝迦兰": {
+          "战宝迦兰": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 60,
+              "speed": 60
+            }
+          },
+          "英雄战宝迦兰": {
+            "pieces": {
+              "total": 3,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 95,
+              "speed": 70
+            }
+          }
+        },
+        "天子峰": {
+          "天子峰": {
+            "pieces": {
+              "total": 21,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 425,
+              "speed": 45
+            }
+          },
+          "英雄天子峰": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 95,
+              "speed": 95
+            }
+          }
+        },
+        "风雨稻香村": {
+          "风雨稻香村": {
+            "pieces": {
+              "total": 1,
+              "speed": 1
+            },
+            "seniority": {
+              "total": 20,
+              "speed": 20
+            }
+          },
+          "英雄风雨稻香村": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 55,
+              "speed": 55
+            }
+          }
+        },
+        "剑冢": {
+          "剑冢": {
+            "pieces": {
+              "total": 1,
+              "speed": 1
+            },
+            "seniority": {
+              "total": 20,
+              "speed": 20
+            }
+          },
+          "英雄剑冢": {
+            "pieces": {
+              "total": 3,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 90,
+              "speed": 55
+            }
+          }
+        },
+        "持国天王殿": {
+          "持国天王殿": {
+            "pieces": {
+              "total": 3,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 90,
+              "speed": 90
+            }
+          },
+          "25人普通持国天王殿": {
+            "pieces": {
+              "total": 3,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 90,
+              "speed": 90
+            }
+          },
+          "英雄持国天王殿": {
+            "pieces": {
+              "total": 3,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 95,
+              "speed": 95
+            }
+          }
+        },
+        "宫中神武遗迹": {
+          "宫中神武遗迹": {
+            "pieces": {
+              "total": 3,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 90,
+              "speed": 90
+            }
+          },
+          "英雄宫中神武遗迹": {
+            "pieces": {
+              "total": 3,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 95,
+              "speed": 95
+            }
+          },
+          "25人普通宫中神武遗迹": {
+            "pieces": {
+              "total": 3,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 90,
+              "speed": 90
+            }
+          }
+        },
+        "荻花宫后山": {
+          "荻花宫后山": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 60,
+              "speed": 60
+            }
+          },
+          "英雄荻花宫后山": {
+            "pieces": {
+              "total": 3,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 90,
+              "speed": 90
+            }
+          }
+        },
+        "荻花圣殿": {
+          "荻花圣殿": {
+            "pieces": {
+              "total": 30,
+              "speed": 27
+            },
+            "seniority": {
+              "total": 775,
+              "speed": 700
+            }
+          },
+          "10人英雄荻花圣殿": {
+            "pieces": {
+              "total": 28,
+              "speed": 28
+            },
+            "seniority": {
+              "total": 860,
+              "speed": 860
+            }
+          },
+          "25人普通荻花圣殿": {
+            "pieces": {
+              "total": 31,
+              "speed": 27
+            },
+            "seniority": {
+              "total": 940,
+              "speed": 820
+            }
+          },
+          "25人英雄荻花圣殿": {
+            "pieces": {
+              "total": 27,
+              "speed": 26
+            },
+            "seniority": {
+              "total": 830,
+              "speed": 800
+            }
+          }
+        },
+        "仙踪林": {
+          "仙踪林": {
+            "pieces": {
+              "total": 18,
+              "speed": 17
+            },
+            "seniority": {
+              "total": 405,
+              "speed": 385
+            }
+          },
+          "英雄仙踪林": {
+            "pieces": {
+              "total": 11,
+              "speed": 10
+            },
+            "seniority": {
+              "total": 290,
+              "speed": 255
+            }
+          }
+        },
+        "毒神殿": {
+          "毒神殿": {
+            "pieces": {
+              "total": 9,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 225,
+              "speed": 175
+            }
+          },
+          "英雄毒神殿": {
+            "pieces": {
+              "total": 9,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 225,
+              "speed": 150
+            }
+          }
+        },
+        "法王窟": {
+          "法王窟": {
+            "pieces": {
+              "total": 11,
+              "speed": 10
+            },
+            "seniority": {
+              "total": 275,
+              "speed": 250
+            }
+          },
+          "英雄法王窟": {
+            "pieces": {
+              "total": 11,
+              "speed": 10
+            },
+            "seniority": {
+              "total": 275,
+              "speed": 250
+            }
+          }
+        },
+        "无量宫": {
+          "无量宫": {
+            "pieces": {
+              "total": 8,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 200,
+              "speed": 175
+            }
+          },
+          "英雄无量宫": {
+            "pieces": {
+              "total": 7,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 175,
+              "speed": 150
+            }
+          }
+        },
+        "龙渊泽": {
+          "龙渊泽": {
+            "pieces": {
+              "total": 15,
+              "speed": 15
+            },
+            "seniority": {
+              "total": 380,
+              "speed": 380
+            }
+          },
+          "25人英雄龙渊泽": {
+            "pieces": {
+              "total": 15,
+              "speed": 15
+            },
+            "seniority": {
+              "total": 460,
+              "speed": 460
+            }
+          },
+          "25人普通龙渊泽": {
+            "pieces": {
+              "total": 15,
+              "speed": 15
+            },
+            "seniority": {
+              "total": 455,
+              "speed": 455
+            }
+          },
+          "10人英雄龙渊泽": {
+            "pieces": {
+              "total": 15,
+              "speed": 15
+            },
+            "seniority": {
+              "total": 455,
+              "speed": 455
+            }
+          }
+        },
+        "寂灭厅": {
+          "寂灭厅": {
+            "pieces": {
+              "total": 7,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 180,
+              "speed": 130
+            }
+          },
+          "英雄寂灭厅": {
+            "pieces": {
+              "total": 7,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 180,
+              "speed": 130
+            }
+          }
+        },
+        "荻花洞窟": {
+          "荻花洞窟": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 155,
+              "speed": 155
+            }
+          },
+          "英雄荻花洞窟": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 185,
+              "speed": 185
+            }
+          }
+        },
+        "唐门密室": {
+          "唐门密室": {
+            "pieces": {
+              "total": 20,
+              "speed": 11
+            },
+            "seniority": {
+              "total": 485,
+              "speed": 255
+            }
+          }
+        },
+        "持国天王回忆录": {
+          "持国天王回忆录": {
+            "pieces": {
+              "total": 15,
+              "speed": 12
+            },
+            "seniority": {
+              "total": 385,
+              "speed": 305
+            }
+          },
+          "英雄持国天王回忆录": {
+            "pieces": {
+              "total": 17,
+              "speed": 14
+            },
+            "seniority": {
+              "total": 510,
+              "speed": 420
+            }
+          }
+        },
+        "烛龙殿": {
+          "英雄烛龙殿": {
+            "pieces": {
+              "total": 20,
+              "speed": 19
+            },
+            "seniority": {
+              "total": 610,
+              "speed": 580
+            }
+          },
+          "烛龙殿": {
+            "pieces": {
+              "total": 19,
+              "speed": 19
+            },
+            "seniority": {
+              "total": 480,
+              "speed": 480
+            }
+          }
+        },
+        "会战唐门": {
+          "会战唐门": {
+            "pieces": {
+              "total": 14,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 360,
+              "speed": 0
+            }
+          },
+          "25人英雄会战唐门": {
+            "pieces": {
+              "total": 14,
+              "speed": 14
+            },
+            "seniority": {
+              "total": 425,
+              "speed": 425
+            }
+          }
+        },
+        "南诏皇宫": {
+          "南诏皇宫": {
+            "pieces": {
+              "total": 19,
+              "speed": 19
+            },
+            "seniority": {
+              "total": 485,
+              "speed": 485
+            }
+          },
+          "英雄南诏皇宫": {
+            "pieces": {
+              "total": 29,
+              "speed": 27
+            },
+            "seniority": {
+              "total": 865,
+              "speed": 805
+            }
+          }
+        },
+        "光明顶秘道": {
+          "光明顶秘道": {
+            "pieces": {
+              "total": 13,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 295,
+              "speed": 155
+            }
+          }
+        },
+        "一线天": {
+          "英雄一线天": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 150
+            }
+          },
+          "一线天": {
+            "pieces": {
+              "total": 2,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 50,
+              "speed": 50
+            }
+          }
+        },
+        "战宝军械库": {
+          "战宝军械库": {
+            "pieces": {
+              "total": 16,
+              "speed": 14
+            },
+            "seniority": {
+              "total": 415,
+              "speed": 355
+            }
+          },
+          "英雄战宝军械库": {
+            "pieces": {
+              "total": 16,
+              "speed": 13
+            },
+            "seniority": {
+              "total": 480,
+              "speed": 390
+            }
+          }
+        },
+        "华清宫": {
+          "华清宫": {
+            "pieces": {
+              "total": 8,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 200,
+              "speed": 200
+            }
+          },
+          "英雄华清宫": {
+            "pieces": {
+              "total": 8,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 200,
+              "speed": 200
+            }
+          }
+        },
+        "华清宫回忆录": {
+          "华清宫回忆录": {
+            "pieces": {
+              "total": 9,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 240,
+              "speed": 180
+            }
+          }
+        },
+        "大明宫": {
+          "大明宫": {
+            "pieces": {
+              "total": 25,
+              "speed": 18
+            },
+            "seniority": {
+              "total": 635,
+              "speed": 455
+            }
+          },
+          "英雄大明宫": {
+            "pieces": {
+              "total": 25,
+              "speed": 22
+            },
+            "seniority": {
+              "total": 750,
+              "speed": 660
+            }
+          }
+        },
+        "流离岛": {
+          "流离岛": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 100,
+              "speed": 100
+            }
+          },
+          "英雄流离岛": {
+            "pieces": {
+              "total": 5,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 100
+            }
+          }
+        },
+        "血战天策": {
+          "血战天策": {
+            "pieces": {
+              "total": 30,
+              "speed": 25
+            },
+            "seniority": {
+              "total": 755,
+              "speed": 630
+            }
+          },
+          "英雄血战天策": {
+            "pieces": {
+              "total": 31,
+              "speed": 31
+            },
+            "seniority": {
+              "total": 930,
+              "speed": 930
+            }
+          }
+        },
+        "风雪稻香村": {
+          "风雪稻香村": {
+            "pieces": {
+              "total": 21,
+              "speed": 9
+            },
+            "seniority": {
+              "total": 530,
+              "speed": 230
+            }
+          },
+          "英雄风雪稻香村": {
+            "pieces": {
+              "total": 13,
+              "speed": 13
+            },
+            "seniority": {
+              "total": 390,
+              "speed": 390
+            }
+          }
+        },
+        "直城门": {
+          "直城门": {
+            "pieces": {
+              "total": 10,
+              "speed": 1
+            },
+            "seniority": {
+              "total": 265,
+              "speed": 25
+            }
+          }
+        },
+        "秦皇陵": {
+          "秦皇陵": {
+            "pieces": {
+              "total": 14,
+              "speed": 13
+            },
+            "seniority": {
+              "total": 355,
+              "speed": 330
+            }
+          },
+          "英雄秦皇陵": {
+            "pieces": {
+              "total": 14,
+              "speed": 9
+            },
+            "seniority": {
+              "total": 420,
+              "speed": 270
+            }
+          }
+        },
+        "墨家秘殿": {
+          "墨家秘殿": {
+            "pieces": {
+              "total": 9,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 240,
+              "speed": 175
+            }
+          }
+        },
+        "春明门": {
+          "春明门": {
+            "pieces": {
+              "total": 9,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 240,
+              "speed": 175
+            }
+          }
+        },
+        "太原之战·夜守孤城": {
+          "太原之战·夜守孤城": {
+            "pieces": {
+              "total": 10,
+              "speed": 10
+            },
+            "seniority": {
+              "total": 255,
+              "speed": 255
+            }
+          },
+          "英雄太原之战·夜守孤城": {
+            "pieces": {
+              "total": 10,
+              "speed": 10
+            },
+            "seniority": {
+              "total": 300,
+              "speed": 300
+            }
+          },
+          "25人挑战太原之战·夜守孤城": {
+            "pieces": {
+              "total": 9,
+              "speed": 9
+            },
+            "seniority": {
+              "total": 270,
+              "speed": 270
+            }
+          },
+          "10人挑战太原之战·夜守孤城": {
+            "pieces": {
+              "total": 10,
+              "speed": 10
+            },
+            "seniority": {
+              "total": 255,
+              "speed": 255
+            }
+          }
+        },
+        "太原之战·逐虎驱狼": {
+          "太原之战·逐虎驱狼": {
+            "pieces": {
+              "total": 13,
+              "speed": 13
+            },
+            "seniority": {
+              "total": 330,
+              "speed": 330
+            }
+          },
+          "英雄太原之战·逐虎驱狼": {
+            "pieces": {
+              "total": 13,
+              "speed": 12
+            },
+            "seniority": {
+              "total": 390,
+              "speed": 360
+            }
+          },
+          "25人挑战太原之战·逐虎驱狼": {
+            "pieces": {
+              "total": 13,
+              "speed": 13
+            },
+            "seniority": {
+              "total": 410,
+              "speed": 410
+            }
+          },
+          "10人挑战太原之战·逐虎驱狼": {
+            "pieces": {
+              "total": 13,
+              "speed": 11
+            },
+            "seniority": {
+              "total": 330,
+              "speed": 280
+            }
+          }
+        },
+        "雁门关之役": {
+          "英雄雁门关之役": {
+            "pieces": {
+              "total": 7,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 175,
+              "speed": 125
+            }
+          },
+          "雁门关之役": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 125
+            }
+          }
+        },
+        "璨翠海厅": {
+          "璨翠海厅": {
+            "pieces": {
+              "total": 6,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 95,
+              "speed": 30
+            }
+          },
+          "挑战璨翠海厅": {
+            "pieces": {
+              "total": 6,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 40
+            }
+          }
+        },
+        "天泣林": {
+          "天泣林": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 80,
+              "speed": 80
+            }
+          },
+          "英雄天泣林": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 125
+            }
+          }
+        },
+        "阴山圣泉": {
+          "阴山圣泉": {
+            "pieces": {
+              "total": 4,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 80,
+              "speed": 60
+            }
+          },
+          "英雄阴山圣泉": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 125
+            }
+          }
+        },
+        "梵空禅院": {
+          "梵空禅院": {
+            "pieces": {
+              "total": 7,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 140,
+              "speed": 120
+            }
+          },
+          "英雄梵空禅院": {
+            "pieces": {
+              "total": 8,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 200,
+              "speed": 175
+            }
+          }
+        },
+        "引仙水榭": {
+          "引仙水榭": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 80,
+              "speed": 80
+            }
+          },
+          "英雄引仙水榭": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 125
+            }
+          }
+        },
+        "微山书院": {
+          "微山书院": {
+            "pieces": {
+              "total": 4,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 80,
+              "speed": 80
+            }
+          },
+          "英雄微山书院": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 125
+            }
+          }
+        },
+        "永王行宫·仙侣庭园": {
+          "永王行宫·仙侣庭园": {
+            "pieces": {
+              "total": 19,
+              "speed": 15
+            },
+            "seniority": {
+              "total": 475,
+              "speed": 375
+            }
+          },
+          "英雄永王行宫·仙侣庭园": {
+            "pieces": {
+              "total": 20,
+              "speed": 17
+            },
+            "seniority": {
+              "total": 600,
+              "speed": 510
+            }
+          },
+          "10人挑战永王行宫·仙侣庭园": {
+            "pieces": {
+              "total": 21,
+              "speed": 21
+            },
+            "seniority": {
+              "total": 525,
+              "speed": 525
+            }
+          },
+          "25人挑战永王行宫·仙侣庭园": {
+            "pieces": {
+              "total": 22,
+              "speed": 21
+            },
+            "seniority": {
+              "total": 660,
+              "speed": 630
+            }
+          }
+        },
+        "永王行宫·花月别院": {
+          "永王行宫·花月别院": {
+            "pieces": {
+              "total": 9,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 225,
+              "speed": 150
+            }
+          },
+          "英雄永王行宫·花月别院": {
+            "pieces": {
+              "total": 12,
+              "speed": 11
+            },
+            "seniority": {
+              "total": 360,
+              "speed": 330
+            }
+          },
+          "10人挑战永王行宫·花月别院": {
+            "pieces": {
+              "total": 11,
+              "speed": 11
+            },
+            "seniority": {
+              "total": 275,
+              "speed": 275
+            }
+          },
+          "25人挑战永王行宫·花月别院": {
+            "pieces": {
+              "total": 12,
+              "speed": 12
+            },
+            "seniority": {
+              "total": 360,
+              "speed": 360
+            }
+          }
+        },
+        "上阳宫·观风殿": {
+          "上阳宫·观风殿": {
+            "pieces": {
+              "total": 15,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 375,
+              "speed": 175
+            }
+          },
+          "英雄上阳宫·观风殿": {
+            "pieces": {
+              "total": 20,
+              "speed": 19
+            },
+            "seniority": {
+              "total": 600,
+              "speed": 570
+            }
+          }
+        },
+        "上阳宫·双曜亭": {
+          "上阳宫·双曜亭": {
+            "pieces": {
+              "total": 9,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 225,
+              "speed": 150
+            }
+          },
+          "英雄上阳宫·双曜亭": {
+            "pieces": {
+              "total": 13,
+              "speed": 12
+            },
+            "seniority": {
+              "total": 390,
+              "speed": 360
+            }
+          }
+        },
+        "白帝水宫": {
+          "白帝水宫": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 125
+            }
+          },
+          "挑战白帝水宫": {
+            "pieces": {
+              "total": 7,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 175,
+              "speed": 150
+            }
+          }
+        },
+        "夕颜阁": {
+          "夕颜阁": {
+            "pieces": {
+              "total": 4,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 80,
+              "speed": 40
+            }
+          },
+          "英雄夕颜阁": {
+            "pieces": {
+              "total": 5,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 75
+            }
+          },
+          "挑战夕颜阁": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 125
+            }
+          }
+        },
+        "刀轮海厅": {
+          "刀轮海厅": {
+            "pieces": {
+              "total": 11,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 280,
+              "speed": 175
+            }
+          },
+          "挑战刀轮海厅": {
+            "pieces": {
+              "total": 11,
+              "speed": 9
+            },
+            "seniority": {
+              "total": 275,
+              "speed": 225
+            }
+          }
+        },
+        "风雷刀谷·锻刀厅": {
+          "风雷刀谷·锻刀厅": {
+            "pieces": {
+              "total": 18,
+              "speed": 15
+            },
+            "seniority": {
+              "total": 450,
+              "speed": 375
+            }
+          },
+          "英雄风雷刀谷·锻刀厅": {
+            "pieces": {
+              "total": 16,
+              "speed": 13
+            },
+            "seniority": {
+              "total": 480,
+              "speed": 390
+            }
+          }
+        },
+        "风雷刀谷·千雷殿": {
+          "风雷刀谷·千雷殿": {
+            "pieces": {
+              "total": 7,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 175,
+              "speed": 175
+            }
+          },
+          "英雄风雷刀谷·千雷殿": {
+            "pieces": {
+              "total": 7,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 210,
+              "speed": 210
+            }
+          }
+        },
+        "狼牙堡·战兽山": {
+          "狼牙堡·战兽山": {
+            "pieces": {
+              "total": 19,
+              "speed": 16
+            },
+            "seniority": {
+              "total": 475,
+              "speed": 400
+            }
+          },
+          "英雄狼牙堡·战兽山": {
+            "pieces": {
+              "total": 20,
+              "speed": 19
+            },
+            "seniority": {
+              "total": 600,
+              "speed": 570
+            }
+          }
+        },
+        "狼牙堡·燕然峰": {
+          "狼牙堡·燕然峰": {
+            "pieces": {
+              "total": 8,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 200,
+              "speed": 200
+            }
+          },
+          "英雄狼牙堡·燕然峰": {
+            "pieces": {
+              "total": 10,
+              "speed": 10
+            },
+            "seniority": {
+              "total": 300,
+              "speed": 300
+            }
+          }
+        },
+        "银雾湖": {
+          "银雾湖": {
+            "pieces": {
+              "total": 7,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 160,
+              "speed": 140
+            }
+          },
+          "挑战银雾湖": {
+            "pieces": {
+              "total": 6,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 100
+            }
+          }
+        },
+        "稻香秘事": {
+          "英雄稻香秘事": {
+            "pieces": {
+              "total": 7,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 155,
+              "speed": 155
+            }
+          },
+          "挑战稻香秘事": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 150
+            }
+          }
+        },
+        "狼牙堡·辉天堑": {
+          "狼牙堡·辉天堑": {
+            "pieces": {
+              "total": 27,
+              "speed": 21
+            },
+            "seniority": {
+              "total": 625,
+              "speed": 525
+            }
+          },
+          "英雄狼牙堡·辉天堑": {
+            "pieces": {
+              "total": 26,
+              "speed": 26
+            },
+            "seniority": {
+              "total": 635,
+              "speed": 635
+            }
+          }
+        },
+        "狼牙堡·狼神殿": {
+          "狼牙堡·狼神殿": {
+            "pieces": {
+              "total": 18,
+              "speed": 12
+            },
+            "seniority": {
+              "total": 365,
+              "speed": 255
+            }
+          },
+          "英雄狼牙堡·狼神殿": {
+            "pieces": {
+              "total": 16,
+              "speed": 16
+            },
+            "seniority": {
+              "total": 310,
+              "speed": 310
+            }
+          }
+        },
+        "泥兰洞天": {
+          "泥兰洞天": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 100,
+              "speed": 100
+            }
+          },
+          "英雄泥兰洞天": {
+            "pieces": {
+              "total": 6,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 125
+            }
+          }
+        },
+        "大衍盘丝洞": {
+          "大衍盘丝洞": {
+            "pieces": {
+              "total": 5,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 100,
+              "speed": 80
+            }
+          },
+          "英雄大衍盘丝洞": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 150
+            }
+          }
+        },
+        "镜泊湖": {
+          "镜泊湖": {
+            "pieces": {
+              "total": 6,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 120,
+              "speed": 100
+            }
+          },
+          "英雄镜泊湖": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 150
+            }
+          }
+        },
+        "冰火岛·荒血路": {
+          "冰火岛·荒血路": {
+            "pieces": {
+              "total": 27,
+              "speed": 27
+            },
+            "seniority": {
+              "total": 685,
+              "speed": 685
+            }
+          },
+          "英雄冰火岛·荒血路": {
+            "pieces": {
+              "total": 32,
+              "speed": 32
+            },
+            "seniority": {
+              "total": 960,
+              "speed": 960
+            }
+          },
+          "挑战冰火岛·荒血路": {
+            "pieces": {
+              "total": 32,
+              "speed": 32
+            },
+            "seniority": {
+              "total": 960,
+              "speed": 960
+            }
+          }
+        },
+        "九辩馆": {
+          "九辩馆": {
+            "pieces": {
+              "total": 7,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 140,
+              "speed": 120
+            }
+          },
+          "英雄九辩馆": {
+            "pieces": {
+              "total": 8,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 200,
+              "speed": 175
+            }
+          }
+        },
+        "迷渊岛": {
+          "英雄迷渊岛": {
+            "pieces": {
+              "total": 11,
+              "speed": 11
+            },
+            "seniority": {
+              "total": 205,
+              "speed": 205
+            }
+          },
+          "迷渊岛": {
+            "pieces": {
+              "total": 10,
+              "speed": 9
+            },
+            "seniority": {
+              "total": 130,
+              "speed": 110
+            }
+          }
+        },
+        "冰火岛·青莲狱": {
+          "冰火岛·青莲狱": {
+            "pieces": {
+              "total": 7,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 175,
+              "speed": 175
+            }
+          },
+          "英雄冰火岛·青莲狱": {
+            "pieces": {
+              "total": 10,
+              "speed": 10
+            },
+            "seniority": {
+              "total": 300,
+              "speed": 300
+            }
+          },
+          "挑战冰火岛·青莲狱": {
+            "pieces": {
+              "total": 11,
+              "speed": 11
+            },
+            "seniority": {
+              "total": 330,
+              "speed": 330
+            }
+          }
+        },
+        "尘归海·巨冥湾": {
+          "尘归海·巨冥湾": {
+            "pieces": {
+              "total": 36,
+              "speed": 31
+            },
+            "seniority": {
+              "total": 900,
+              "speed": 775
+            }
+          },
+          "英雄尘归海·巨冥湾": {
+            "pieces": {
+              "total": 37,
+              "speed": 37
+            },
+            "seniority": {
+              "total": 1110,
+              "speed": 1110
+            }
+          },
+          "挑战尘归海·巨冥湾": {
+            "pieces": {
+              "total": 38,
+              "speed": 38
+            },
+            "seniority": {
+              "total": 1140,
+              "speed": 1140
+            }
+          }
+        },
+        "尘归海·饕餮洞": {
+          "尘归海·饕餮洞": {
+            "pieces": {
+              "total": 7,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 175,
+              "speed": 175
+            }
+          },
+          "英雄尘归海·饕餮洞": {
+            "pieces": {
+              "total": 8,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 240,
+              "speed": 240
+            }
+          },
+          "挑战尘归海·饕餮洞": {
+            "pieces": {
+              "total": 9,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 270,
+              "speed": 0
+            }
+          }
+        },
+        "周天屿": {
+          "英雄周天屿": {
+            "pieces": {
+              "total": 7,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 175,
+              "speed": 150
+            }
+          },
+          "挑战周天屿": {
+            "pieces": {
+              "total": 7,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 175,
+              "speed": 150
+            }
+          }
+        },
+        "敖龙岛": {
+          "敖龙岛": {
+            "pieces": {
+              "total": 28,
+              "speed": 28
+            },
+            "seniority": {
+              "total": 700,
+              "speed": 700
+            }
+          },
+          "25人普通敖龙岛": {
+            "pieces": {
+              "total": 32,
+              "speed": 30
+            },
+            "seniority": {
+              "total": 960,
+              "speed": 900
+            }
+          },
+          "25人英雄敖龙岛": {
+            "pieces": {
+              "total": 36,
+              "speed": 36
+            },
+            "seniority": {
+              "total": 1080,
+              "speed": 1080
+            }
+          }
+        },
+        "玄鹤别院": {
+          "玄鹤别院": {
+            "pieces": {
+              "total": 4,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 85,
+              "speed": 45
+            }
+          },
+          "英雄玄鹤别院": {
+            "pieces": {
+              "total": 7,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 175,
+              "speed": 175
+            }
+          }
+        },
+        "范阳夜变": {
+          "范阳夜变": {
+            "pieces": {
+              "total": 24,
+              "speed": 19
+            },
+            "seniority": {
+              "total": 595,
+              "speed": 475
+            }
+          },
+          "25人普通范阳夜变": {
+            "pieces": {
+              "total": 24,
+              "speed": 24
+            },
+            "seniority": {
+              "total": 720,
+              "speed": 720
+            }
+          },
+          "25英雄范阳夜变": {
+            "pieces": {
+              "total": 33,
+              "speed": 31
+            },
+            "seniority": {
+              "total": 930,
+              "speed": 930
+            }
+          }
+        },
+        "剑冢惊变": {
+          "剑冢惊变": {
+            "pieces": {
+              "total": 7,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 145,
+              "speed": 145
+            }
+          },
+          "英雄剑冢惊变": {
+            "pieces": {
+              "total": 6,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 125
+            }
+          }
+        },
+        "梦入集真岛": {
+          "梦入集真岛": {
+            "pieces": {
+              "total": 8,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 165,
+              "speed": 165
+            }
+          },
+          "英雄梦入集真岛": {
+            "pieces": {
+              "total": 8,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 200,
+              "speed": 200
+            }
+          }
+        },
+        "梧桐山庄": {
+          "梧桐山庄": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 125
+            }
+          },
+          "英雄梧桐山庄": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 150
+            }
+          }
+        },
+        "罗汉门": {
+          "罗汉门": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 125
+            }
+          },
+          "英雄罗汉门": {
+            "pieces": {
+              "total": 6,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 125
+            }
+          }
+        },
+        "达摩洞": {
+          "达摩洞": {
+            "pieces": {
+              "total": 20,
+              "speed": 19
+            },
+            "seniority": {
+              "total": 500,
+              "speed": 475
+            }
+          },
+          "25人普通达摩洞": {
+            "pieces": {
+              "total": 27,
+              "speed": 27
+            },
+            "seniority": {
+              "total": 805,
+              "speed": 805
+            }
+          },
+          "25人英雄达摩洞": {
+            "pieces": {
+              "total": 31,
+              "speed": 31
+            },
+            "seniority": {
+              "total": 925,
+              "speed": 925
+            }
+          }
+        },
+        "月落三星": {
+          "月落三星": {
+            "pieces": {
+              "total": 6,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 105
+            }
+          },
+          "英雄月落三星": {
+            "pieces": {
+              "total": 6,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 125
+            }
+          }
+        },
+        "白帝江关": {
+          "白帝江关": {
+            "pieces": {
+              "total": 27,
+              "speed": 25
+            },
+            "seniority": {
+              "total": 670,
+              "speed": 620
+            }
+          },
+          "25人普通白帝江关": {
+            "pieces": {
+              "total": 29,
+              "speed": 21
+            },
+            "seniority": {
+              "total": 870,
+              "speed": 630
+            }
+          },
+          "25人英雄白帝江关": {
+            "pieces": {
+              "total": 36,
+              "speed": 26
+            },
+            "seniority": {
+              "total": 1080,
+              "speed": 780
+            }
+          }
+        },
+        "漳水南路": {
+          "英雄漳水南路": {
+            "pieces": {
+              "total": 6,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 85
+            }
+          },
+          "挑战漳水南路": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 145,
+              "speed": 0
+            }
+          }
+        },
+        "雷域大泽": {
+          "雷域大泽": {
+            "pieces": {
+              "total": 26,
+              "speed": 26
+            },
+            "seniority": {
+              "total": 625,
+              "speed": 625
+            }
+          },
+          "25人普通雷域大泽": {
+            "pieces": {
+              "total": 25,
+              "speed": 21
+            },
+            "seniority": {
+              "total": 750,
+              "speed": 630
+            }
+          },
+          "25人英雄雷域大泽": {
+            "pieces": {
+              "total": 29,
+              "speed": 25
+            },
+            "seniority": {
+              "total": 870,
+              "speed": 750
+            }
+          }
+        },
+        "武氏别院": {
+          "武氏别院": {
+            "pieces": {
+              "total": 6,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 105
+            }
+          },
+          "英雄武氏别院": {
+            "pieces": {
+              "total": 6,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 125
+            }
+          }
+        },
+        "河阳之战": {
+          "河阳之战": {
+            "pieces": {
+              "total": 19,
+              "speed": 17
+            },
+            "seniority": {
+              "total": 475,
+              "speed": 425
+            }
+          },
+          "25人普通河阳之战": {
+            "pieces": {
+              "total": 20,
+              "speed": 20
+            },
+            "seniority": {
+              "total": 600,
+              "speed": 600
+            }
+          },
+          "25人英雄河阳之战": {
+            "pieces": {
+              "total": 26,
+              "speed": 23
+            },
+            "seniority": {
+              "total": 780,
+              "speed": 690
+            }
+          }
+        },
+        "西津渡": {
+          "西津渡": {
+            "pieces": {
+              "total": 15,
+              "speed": 15
+            },
+            "seniority": {
+              "total": 375,
+              "speed": 375
+            }
+          },
+          "25人普通西津渡": {
+            "pieces": {
+              "total": 20,
+              "speed": 17
+            },
+            "seniority": {
+              "total": 600,
+              "speed": 510
+            }
+          },
+          "25人英雄西津渡": {
+            "pieces": {
+              "total": 24,
+              "speed": 24
+            },
+            "seniority": {
+              "total": 720,
+              "speed": 720
+            }
+          }
+        },
+        "沃石院": {
+          "沃石院": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 0
+            }
+          },
+          "英雄沃石院": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 150
+            }
+          }
+        },
+        "镇海阁地井": {
+          "镇海阁地井": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 0
+            }
+          },
+          "英雄镇海阁地井": {
+            "pieces": {
+              "total": 6,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 125
+            }
+          }
+        },
+        "幽藤馆": {
+          "幽藤馆": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 0
+            }
+          },
+          "英雄幽藤馆": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 150
+            }
+          }
+        },
+        "江天夜宴": {
+          "江天夜宴": {
+            "pieces": {
+              "total": 6,
+              "speed": 3
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 60
+            }
+          },
+          "英雄江天夜宴": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 150
+            }
+          }
+        },
+        "武狱黑牢": {
+          "武狱黑牢": {
+            "pieces": {
+              "total": 17,
+              "speed": 16
+            },
+            "seniority": {
+              "total": 425,
+              "speed": 400
+            }
+          },
+          "25人普通武狱黑牢": {
+            "pieces": {
+              "total": 23,
+              "speed": 22
+            },
+            "seniority": {
+              "total": 690,
+              "speed": 660
+            }
+          },
+          "25人英雄武狱黑牢": {
+            "pieces": {
+              "total": 29,
+              "speed": 28
+            },
+            "seniority": {
+              "total": 870,
+              "speed": 840
+            }
+          }
+        },
+        "鹿桥驿": {
+          "英雄鹿桥驿": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 125
+            }
+          },
+          "挑战鹿桥驿": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 0
+            }
+          }
+        },
+        "九老洞": {
+          "九老洞": {
+            "pieces": {
+              "total": 16,
+              "speed": 15
+            },
+            "seniority": {
+              "total": 400,
+              "speed": 375
+            }
+          },
+          "25人普通九老洞": {
+            "pieces": {
+              "total": 23,
+              "speed": 22
+            },
+            "seniority": {
+              "total": 690,
+              "speed": 660
+            }
+          },
+          "25人英雄九老洞": {
+            "pieces": {
+              "total": 32,
+              "speed": 25
+            },
+            "seniority": {
+              "total": 960,
+              "speed": 750
+            }
+          }
+        },
+        "栖灵洞天·旧事": {
+          "栖灵洞天·旧事": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 0
+            }
+          },
+          "英雄栖灵洞天·旧事": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 125
+            }
+          }
+        },
+        "冷龙峰": {
+          "冷龙峰": {
+            "pieces": {
+              "total": 12,
+              "speed": 12
+            },
+            "seniority": {
+              "total": 300,
+              "speed": 300
+            }
+          },
+          "25人普通冷龙峰": {
+            "pieces": {
+              "total": 19,
+              "speed": 18
+            },
+            "seniority": {
+              "total": 570,
+              "speed": 540
+            }
+          },
+          "25人英雄冷龙峰": {
+            "pieces": {
+              "total": 24,
+              "speed": 24
+            },
+            "seniority": {
+              "total": 720,
+              "speed": 720
+            }
+          }
+        },
+        "天龙寺": {
+          "天龙寺": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 0
+            }
+          },
+          "英雄天龙寺": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 150
+            }
+          }
+        },
+        "冰川宫宝库": {
+          "冰川宫宝库": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 0
+            }
+          },
+          "英雄冰川宫宝库": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 150
+            }
+          }
+        },
+        "一之窟": {
+          "一之窟": {
+            "pieces": {
+              "total": 14,
+              "speed": 14
+            },
+            "seniority": {
+              "total": 350,
+              "speed": 350
+            }
+          },
+          "25人普通一之窟": {
+            "pieces": {
+              "total": 20,
+              "speed": 19
+            },
+            "seniority": {
+              "total": 600,
+              "speed": 570
+            }
+          },
+          "25人英雄一之窟": {
+            "pieces": {
+              "total": 29,
+              "speed": 29
+            },
+            "seniority": {
+              "total": 870,
+              "speed": 870
+            }
+          }
+        },
+        "风砂旧垒": {
+          "风砂旧垒": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 0
+            }
+          },
+          "英雄风砂旧垒": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 150
+            }
+          }
+        },
+        "不染窟": {
+          "不染窟": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 0
+            }
+          },
+          "英雄不染窟": {
+            "pieces": {
+              "total": 6,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 150
+            }
+          }
+        },
+        "太极宫": {
+          "太极宫": {
+            "pieces": {
+              "total": 13,
+              "speed": 13
+            },
+            "seniority": {
+              "total": 325,
+              "speed": 325
+            }
+          },
+          "25人普通太极宫": {
+            "pieces": {
+              "total": 19,
+              "speed": 19
+            },
+            "seniority": {
+              "total": 570,
+              "speed": 570
+            }
+          },
+          "25人英雄太极宫": {
+            "pieces": {
+              "total": 27,
+              "speed": 27
+            },
+            "seniority": {
+              "total": 810,
+              "speed": 810
+            }
+          }
+        },
+        "空城殿·上": {
+          "25人挑战空城殿·上": {
+            "pieces": {
+              "total": 4,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 120,
+              "speed": 60
+            }
+          }
+        },
+        "空城殿·下": {
+          "25人挑战空城殿·下": {
+            "pieces": {
+              "total": 1,
+              "speed": 1
+            },
+            "seniority": {
+              "total": 0,
+              "speed": 0
+            }
+          }
+        },
+        "缚罪之渊": {
+          "缚罪之渊": {
+            "pieces": {
+              "total": 5,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 150,
+              "speed": 120
+            }
+          }
+        },
+        "会战弓月城": {
+          "会战弓月城": {
+            "pieces": {
+              "total": 13,
+              "speed": 13
+            },
+            "seniority": {
+              "total": 340,
+              "speed": 340
+            }
+          },
+          "25人普通会战弓月城": {
+            "pieces": {
+              "total": 15,
+              "speed": 15
+            },
+            "seniority": {
+              "total": 450,
+              "speed": 450
+            }
+          },
+          "25人英雄会战弓月城": {
+            "pieces": {
+              "total": 22,
+              "speed": 22
+            },
+            "seniority": {
+              "total": 660,
+              "speed": 660
+            }
+          }
+        },
+        "獭山岛": {
+          "英雄獭山岛": {
+            "pieces": {
+              "total": 8,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 215,
+              "speed": 215
+            }
+          }
+        },
+        "阆风悬城": {
+          "阆风悬城": {
+            "pieces": {
+              "total": 17,
+              "speed": 16
+            },
+            "seniority": {
+              "total": 425,
+              "speed": 400
+            }
+          },
+          "25人普通阆风悬城": {
+            "pieces": {
+              "total": 24,
+              "speed": 24
+            },
+            "seniority": {
+              "total": 695,
+              "speed": 695
+            }
+          },
+          "25人英雄阆风悬城": {
+            "pieces": {
+              "total": 33,
+              "speed": 31
+            },
+            "seniority": {
+              "total": 995,
+              "speed": 935
+            }
+          }
+        },
+        "阆风悬城·元心殿": {
+          "阆风悬城·元心殿": {
+            "pieces": {
+              "total": 7,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 210,
+              "speed": 180
+            }
+          }
+        },
+        "昊渊极": {
+          "昊渊极": {
+            "pieces": {
+              "total": 5,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 105,
+              "speed": 0
+            }
+          },
+          "英雄昊渊极": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 125
+            }
+          }
+        },
+        "大阳津": {
+          "大阳津": {
+            "pieces": {
+              "total": 5,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 105,
+              "speed": 0
+            }
+          },
+          "英雄大阳津": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 125
+            }
+          }
+        },
+        "玄元观": {
+          "玄元观": {
+            "pieces": {
+              "total": 5,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 105,
+              "speed": 0
+            }
+          },
+          "英雄玄元观": {
+            "pieces": {
+              "total": 5,
+              "speed": 4
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 100
+            }
+          }
+        },
+        "洛阳之战": {
+          "洛阳之战": {
+            "pieces": {
+              "total": 11,
+              "speed": 11
+            },
+            "seniority": {
+              "total": 275,
+              "speed": 275
+            }
+          },
+          "25人普通洛阳之战": {
+            "pieces": {
+              "total": 21,
+              "speed": 20
+            },
+            "seniority": {
+              "total": 630,
+              "speed": 600
+            }
+          },
+          "25人英雄洛阳之战": {
+            "pieces": {
+              "total": 29,
+              "speed": 24
+            },
+            "seniority": {
+              "total": 870,
+              "speed": 720
+            }
+          }
+        },
+        "南山马场": {
+          "南山马场": {
+            "pieces": {
+              "total": 5,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 105,
+              "speed": 0
+            }
+          },
+          "英雄南山马场": {
+            "pieces": {
+              "total": 5,
+              "speed": 5
+            },
+            "seniority": {
+              "total": 125,
+              "speed": 125
+            }
+          }
+        },
+        "神农洇": {
+          "神农洇": {
+            "pieces": {
+              "total": 12,
+              "speed": 12
+            },
+            "seniority": {
+              "total": 315,
+              "speed": 315
+            }
+          }
+        },
+        "珍珑棋谷": {
+          "珍珑棋谷": {
+            "pieces": {
+              "total": 11,
+              "speed": 7
+            },
+            "seniority": {
+              "total": 300,
+              "speed": 180
+            }
+          }
+        },
+        "西风古道": {
+          "西风古道": {
+            "pieces": {
+              "total": 19,
+              "speed": 12
+            },
+            "seniority": {
+              "total": 490,
+              "speed": 300
+            }
+          }
+        },
+        "云湖天池": {
+          "云湖天池": {
+            "pieces": {
+              "total": 11,
+              "speed": 11
+            },
+            "seniority": {
+              "total": 275,
+              "speed": 275
+            }
+          }
+        },
+        "英雄神农洇": {
+          "英雄神农洇": {
+            "pieces": {
+              "total": 1,
+              "speed": 1
+            },
+            "seniority": {
+              "total": 25,
+              "speed": 25
+            }
+          }
+        },
+        "三国古战场": {
+          "三国古战场": {
+            "pieces": {
+              "total": 11,
+              "speed": 11
+            },
+            "seniority": {
+              "total": 295,
+              "speed": 295
+            }
+          }
+        },
+        "雪原争锋": {
+          "雪原争锋": {
+            "pieces": {
+              "total": 11,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 305,
+              "speed": 0
+            }
+          }
+        },
+        "浮香丘": {
+          "浮香丘": {
+            "pieces": {
+              "total": 8,
+              "speed": 8
+            },
+            "seniority": {
+              "total": 210,
+              "speed": 210
+            }
+          }
+        },
+        "李渡鬼域": {
+          "李渡鬼域": {
+            "pieces": {
+              "total": 10,
+              "speed": 2
+            },
+            "seniority": {
+              "total": 225,
+              "speed": 40
+            }
+          }
+        },
+        "列星岛": {
+          "列星岛": {
+            "pieces": {
+              "total": 18,
+              "speed": 6
+            },
+            "seniority": {
+              "total": 370,
+              "speed": 100
+            }
+          }
+        },
+        "野狸岛": {
+          "野狸岛": {
+            "pieces": {
+              "total": 6,
+              "speed": 0
+            },
+            "seniority": {
+              "total": 120,
+              "speed": 0
+            }
+          }
+        },
+        "百战异闻录": {
+          "百战异闻录": {
+            "pieces": {
+              "total": 110,
+              "speed": 110
+            },
+            "seniority": {
+              "total": 2340,
+              "speed": 2340
+            }
+          }
+        },
+        "雪域关城": {
+          "雪域关城": {
+            "pieces": {
+              "total": 12,
+              "speed": 9
+            },
+            "seniority": {
+              "total": 300,
+              "speed": 210
+            }
+          }
+        },
+        "扬刀大会·擎霄山": {
+          "扬刀大会·擎霄山": {
+            "pieces": {
+              "total": 14,
+              "speed": 12
+            },
+            "seniority": {
+              "total": 295,
+              "speed": 255
+            }
+          }
+        },
+        "八荒衡鉴·仙踪林": {
+          "八荒衡鉴·仙踪林": {
+            "pieces": {
+              "total": 11,
+              "speed": 11
+            },
+            "seniority": {
+              "total": 225,
+              "speed": 225
+            }
+          }
+        }
+      },
+      "score": 136660,
+      "totalScore": 229235
+    },
+    "forceId": 5,
+    "forceName": "七秀",
+    "globalId": "342273571693503757",
+    "roleId": "16299409",
+    "roleName": "人鱼陷落",
+    "serverName": "破阵子",
+    "tongId": 15873,
+    "tongName": "浅歌",
+    "zoneName": "双线区"
+  }
+}

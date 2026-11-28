@@ -9,10 +9,9 @@ pub mod auction;
 pub mod battle;
 pub mod calcd;
 pub mod card;
-pub mod castle;
 pub mod chat;
 pub mod chitu;
-pub mod duowan;
+pub mod choice;
 pub mod event;
 pub mod exam;
 pub mod firework;
@@ -32,6 +31,7 @@ pub mod sand;
 pub mod saohua;
 pub mod school;
 pub mod server;
+pub mod share;
 pub mod skill;
 pub mod sound;
 pub mod steed;
@@ -39,7 +39,8 @@ pub mod tieba;
 pub mod token;
 pub mod trade;
 pub mod trial;
-pub mod tuilan;
+pub mod voice;
+pub mod weibo;
 pub mod wicked;
 
 macro_rules! reexport {
@@ -51,7 +52,7 @@ macro_rules! reexport {
 }
 
 reexport!(
-    active, arena, auction, battle, calcd, card, castle, chat, chitu, duowan, event, exam,
-    firework, food, fraud, home, mech, mentor, monster, news, ranch, rank, recruit, reward, role,
-    sand, saohua, school, server, skill, sound, steed, tieba, token, trade, trial, tuilan, wicked,
+    active, arena, auction, battle, calcd, card, chat, choice, chitu, event, exam, firework, food,
+    fraud, home, mech, mentor, monster, news, ranch, rank, recruit, reward, role, sand, saohua,
+    school, server, share, skill, sound, steed, tieba, token, trade, trial, voice, weibo, wicked,
 );

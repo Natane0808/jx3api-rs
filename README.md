@@ -5,7 +5,7 @@
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](#license)
 
 [JX3API](https://www.jx3api.com)（剑网3 官方数据接口）的 Rust SDK：**异步**、**类型安全**，
-覆盖官方 OpenAPI 中的全部 **82 个 HTTP 接口**，并提供可选的 **WebSocket 实时事件**客户端。
+覆盖官方 OpenAPI 中的全部 **85 个 HTTP 接口**，并提供可选的 **WebSocket 实时事件**客户端。
 另外单独封装了 OpenAPI 快照之外的 **`POST /token/stats`**（查询令牌剩余次数）。
 
 ```rust
@@ -26,7 +26,7 @@ async fn main() -> jx3_api::Result<()> {
 
 ## 特性
 
-- **全量覆盖**：按官方 OpenAPI 规范实现全部 82 条 GET 路径，路径与档位与规范一致，
+- **全量覆盖**：按官方 OpenAPI 规范实现全部 85 条路径（多数同时支持 GET / POST），路径与档位与规范一致，
   参数名、默认值与取值范围也逐项对齐；额外提供 `client.quota()` 查询令牌剩余次数。
 - **按业务域拆分**：通过 `client.<域>()` 获取句柄（如 `client.active()`、`client.role()`），
   每个域一个 `XxxApi`，方法名与接口语义一致。
@@ -298,47 +298,48 @@ match client.quota().stats_of("jx3api::yyyyyyyy").await {
 
 > 本表由 [`scripts/gen_readme_table.py`](scripts/gen_readme_table.py) 依据 [`openapi/openapi.json`](openapi/openapi.json) 自动生成，请勿手工修改。
 >
-> 共 **82** 个 HTTP 接口（免费 **20** / VIP1 **31** / VIP2 **31**），按 **37** 个业务域分组。每个业务域通过 `Client` 上的同名访问器获取句柄，例如 `client.active()`；档位含义见上文「档位说明」。
+> 共 **85** 个 HTTP 接口（免费 **20** / VIP1 **36** / VIP2 **29**），按 **38** 个业务域分组。每个业务域通过 `Client` 上的同名访问器获取句柄，例如 `client.active()`；档位含义见上文「档位说明」。
 
 | 分组 | 业务域 | 调用入口 | 接口数 | 免费 | VIP1 | VIP2 |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
 | 活动情报 | `active` | `client.active()` | 2 | 2 | 0 | 0 |
-| 活动情报 | `castle` | `client.castle()` | 1 | 0 | 0 | 1 |
+| 活动情报 | `ranch` | `client.ranch()` | 2 | 0 | 1 | 1 |
 | 活动情报 | `chitu` | `client.chitu()` | 2 | 0 | 0 | 2 |
 | 活动情报 | `firework` | `client.firework()` | 1 | 0 | 0 | 1 |
-| 活动情报 | `ranch` | `client.ranch()` | 2 | 0 | 1 | 1 |
 | 排行榜单 | `arena` | `client.arena()` | 3 | 0 | 3 | 0 |
-| 排行榜单 | `rank` | `client.rank()` | 7 | 0 | 2 | 5 |
-| 排行榜单 | `tuilan` | `client.tuilan()` | 1 | 0 | 0 | 1 |
+| 排行榜单 | `rank` | `client.rank()` | 9 | 0 | 5 | 4 |
+| 排行榜单 | `role` | `client.role()` | 3 | 0 | 2 | 1 |
+| 物价交易 | `trade` | `client.trade()` | 6 | 0 | 4 | 2 |
 | 物价交易 | `auction` | `client.auction()` | 1 | 0 | 0 | 1 |
 | 物价交易 | `steed` | `client.steed()` | 1 | 0 | 0 | 1 |
-| 物价交易 | `trade` | `client.trade()` | 6 | 0 | 4 | 2 |
 | 阵营战场 | `battle` | `client.battle()` | 1 | 1 | 0 | 0 |
 | 阵营战场 | `sand` | `client.sand()` | 1 | 0 | 1 | 0 |
 | 阵营战场 | `wicked` | `client.wicked()` | 1 | 0 | 0 | 1 |
+| 角色查询 | `event` | `client.event()` | 5 | 0 | 5 | 0 |
+| 角色查询 | `school` | `client.school()` | 5 | 0 | 4 | 1 |
 | 角色查询 | `calcd` | `client.calcd()` | 3 | 0 | 0 | 3 |
 | 角色查询 | `card` | `client.card()` | 5 | 0 | 0 | 5 |
-| 角色查询 | `event` | `client.event()` | 6 | 0 | 6 | 0 |
 | 角色查询 | `monster` | `client.monster()` | 2 | 0 | 0 | 2 |
-| 角色查询 | `role` | `client.role()` | 2 | 0 | 1 | 1 |
-| 角色查询 | `school` | `client.school()` | 5 | 0 | 4 | 1 |
-| 游戏社区 | `chat` | `client.chat()` | 1 | 0 | 0 | 1 |
-| 游戏社区 | `duowan` | `client.duowan()` | 1 | 1 | 0 | 0 |
+| 角色查询 | `share` | `client.share()` | 1 | 0 | 0 | 1 |
+| 游戏社区 | `choice` | `client.choice()` | 3 | 3 | 0 | 0 |
 | 游戏社区 | `food` | `client.food()` | 1 | 1 | 0 | 0 |
-| 游戏社区 | `fraud` | `client.fraud()` | 1 | 0 | 1 | 0 |
-| 游戏社区 | `home` | `client.home()` | 3 | 3 | 0 | 0 |
-| 游戏社区 | `mentor` | `client.mentor()` | 1 | 0 | 1 | 0 |
+| 游戏社区 | `home` | `client.home()` | 1 | 1 | 0 | 0 |
 | 游戏社区 | `news` | `client.news()` | 2 | 2 | 0 | 0 |
+| 游戏社区 | `saohua` | `client.saohua()` | 4 | 3 | 0 | 1 |
+| 游戏社区 | `voice` | `client.voice()` | 1 | 1 | 0 | 0 |
+| 游戏社区 | `fraud` | `client.fraud()` | 1 | 0 | 1 | 0 |
+| 游戏社区 | `mentor` | `client.mentor()` | 1 | 0 | 1 | 0 |
 | 游戏社区 | `recruit` | `client.recruit()` | 1 | 0 | 1 | 0 |
-| 游戏社区 | `saohua` | `client.saohua()` | 7 | 6 | 0 | 1 |
-| 游戏社区 | `tieba` | `client.tieba()` | 2 | 0 | 2 | 0 |
+| 游戏社区 | `tieba` | `client.tieba()` | 3 | 0 | 3 | 0 |
+| 游戏社区 | `weibo` | `client.weibo()` | 1 | 0 | 1 | 0 |
+| 游戏社区 | `chat` | `client.chat()` | 1 | 0 | 0 | 1 |
 | 系统工具 | `exam` | `client.exam()` | 1 | 1 | 0 | 0 |
-| 系统工具 | `server` | `client.server()` | 1 | 1 | 0 | 0 |
+| 系统工具 | `server` | `client.server()` | 3 | 3 | 0 | 0 |
 | 系统工具 | `skill` | `client.skill()` | 2 | 1 | 0 | 1 |
 | 系统工具 | `sound` | `client.sound()` | 1 | 1 | 0 | 0 |
 | 副本秘境 | `mech` | `client.mech()` | 1 | 0 | 1 | 0 |
 | 副本秘境 | `reward` | `client.reward()` | 1 | 0 | 1 | 0 |
-| 试炼之地 | `trial` | `client.trial()` | 2 | 0 | 2 | 0 |
+| 副本秘境 | `trial` | `client.trial()` | 2 | 0 | 2 | 0 |
 
 ### 活动情报
 
@@ -349,11 +350,12 @@ match client.quota().stats_of("jx3api::yyyyyyyy").await {
 | `/active/calendar` | 免费 | 活动日历 |
 | `/active/celebs` | 免费 | 地图活动 |
 
-#### `castle` · 世界首领 —— 调用入口 `client.castle()`
+#### `ranch` · 马场查询 —— 调用入口 `client.ranch()`
 
 | 路径 | 档位 | 说明 |
 | --- | --- | --- |
-| `/castle/status` | VIP2 | 关隘首领 |
+| `/ranch/chat` | VIP2 | 马场预告 |
+| `/ranch/records` | VIP1 | 马场事件 |
 
 #### `chitu` · 赤兔查询 —— 调用入口 `client.chitu()`
 
@@ -367,13 +369,6 @@ match client.quota().stats_of("jx3api::yyyyyyyy").await {
 | 路径 | 档位 | 说明 |
 | --- | --- | --- |
 | `/firework/records` | VIP2 | 烟花记录 |
-
-#### `ranch` · 马场查询 —— 调用入口 `client.ranch()`
-
-| 路径 | 档位 | 说明 |
-| --- | --- | --- |
-| `/ranch/chat` | VIP2 | 马场预告 |
-| `/ranch/records` | VIP1 | 马场事件 |
 
 ### 排行榜单
 
@@ -389,21 +384,36 @@ match client.quota().stats_of("jx3api::yyyyyyyy").await {
 
 | 路径 | 档位 | 说明 |
 | --- | --- | --- |
-| `/rank/arena` | VIP2 | 跨服名剑 |
-| `/rank/championship` | VIP2 | 武林争霸 |
-| `/rank/constable` | VIP2 | 捕快荣誉 |
-| `/rank/outlaw` | VIP2 | 江湖浪客 |
-| `/rank/statistics` | VIP1 | 排行统计 |
+| `/rank/battle` | VIP1 | 绝境战场 |
+| `/rank/castle` | VIP1 | 据点贡献 |
+| `/rank/contest` | VIP2 | 武林争霸 |
+| `/rank/guild` | VIP1 | 帮会排行 |
+| `/rank/jianghu` | VIP2 | 江湖排行 |
+| `/rank/ladder` | VIP2 | 跨服名剑 |
+| `/rank/records` | VIP1 | 个人排行 |
 | `/rank/trials` | VIP1 | 试炼之地 |
 | `/rank/wanted` | VIP2 | 决斗挑战 |
 
-#### `tuilan` · 资历分布 —— 调用入口 `client.tuilan()`
+#### `role` · 资历分布 —— 调用入口 `client.role()`
 
 | 路径 | 档位 | 说明 |
 | --- | --- | --- |
-| `/tuilan/achievement` | VIP2 | 资历分布 |
+| `/role/achievement` | VIP2 | 资历分布 |
+| `/role/detail` | VIP1 | 角色详情 |
+| `/role/online/status` | VIP1 | 角色在线状态 |
 
 ### 物价交易
+
+#### `trade` · 物价交易 —— 调用入口 `client.trade()`
+
+| 路径 | 档位 | 说明 |
+| --- | --- | --- |
+| `/trade/demon` | VIP1 | 金价行情 |
+| `/trade/item/records` | VIP1 | 外观价格 |
+| `/trade/item/search` | VIP1 | 外观搜索 |
+| `/trade/manufacture` | VIP2 | 成本计算 |
+| `/trade/records` | VIP1 | 物品价格 |
+| `/trade/wanbaolou` | VIP2 | 编号搜索 |
 
 #### `auction` · 阵营竞拍 —— 调用入口 `client.auction()`
 
@@ -416,17 +426,6 @@ match client.quota().stats_of("jx3api::yyyyyyyy").await {
 | 路径 | 档位 | 说明 |
 | --- | --- | --- |
 | `/steed/records` | VIP2 | 的卢拍卖 |
-
-#### `trade` · 物价交易 —— 调用入口 `client.trade()`
-
-| 路径 | 档位 | 说明 |
-| --- | --- | --- |
-| `/trade/demon` | VIP1 | 金价行情 |
-| `/trade/item/records` | VIP1 | 外观价格 |
-| `/trade/item/search` | VIP1 | 外观搜索 |
-| `/trade/manufacture` | VIP2 | 成本计算 |
-| `/trade/records` | VIP1 | 物品价格 |
-| `/trade/wanbaolou` | VIP2 | 编号搜索 |
 
 ### 阵营战场
 
@@ -450,34 +449,43 @@ match client.quota().stats_of("jx3api::yyyyyyyy").await {
 
 ### 角色查询
 
+#### `event` · 角色奇遇 —— 调用入口 `client.event()`
+
+| 路径 | 档位 | 说明 |
+| --- | --- | --- |
+| `/event/collect` | VIP1 | 奇遇汇总 |
+| `/event/recent` | VIP1 | 近期奇遇 |
+| `/event/records` | VIP1 | 奇遇记录 |
+| `/event/statistics` | VIP1 | 奇遇统计 |
+| `/event/strategy` | VIP1 | 奇遇攻略 |
+
+#### `school` · 心法配装 —— 调用入口 `client.school()`
+
+| 路径 | 档位 | 说明 |
+| --- | --- | --- |
+| `/school/matrix` | VIP1 | 阵法列表 |
+| `/school/search` | VIP2 | 配装搜索 |
+| `/school/seniority` | VIP1 | 资历榜单 |
+| `/school/skills` | VIP1 | 技能列表 |
+| `/school/talent` | VIP1 | 奇穴列表 |
+
 #### `calcd` · 角色属性 —— 调用入口 `client.calcd()`
 
 | 路径 | 档位 | 说明 |
 | --- | --- | --- |
 | `/calcd/attribute` | VIP2 | 装备属性 |
 | `/calcd/detail` | VIP2 | 装备详情 |
-| `/calcd/records` | VIP2 | 装备记录 |
+| `/calcd/records` | VIP2 | 装备历史 |
 
 #### `card` · 角色名片 —— 调用入口 `client.card()`
 
 | 路径 | 档位 | 说明 |
 | --- | --- | --- |
 | `/card/cached` | VIP2 | 名片缓存 |
-| `/card/preset` | VIP2 | 名片预设 |
+| `/card/detail` | VIP2 | 名片详情 |
 | `/card/random` | VIP2 | 随机名片 |
 | `/card/record` | VIP2 | 名片记录 |
 | `/card/records` | VIP2 | 名片历史 |
-
-#### `event` · 奇遇相关 —— 调用入口 `client.event()`
-
-| 路径 | 档位 | 说明 |
-| --- | --- | --- |
-| `/event/collect` | VIP1 | 奇遇汇总 |
-| `/event/missing` | VIP1 | 未触发的 |
-| `/event/recent` | VIP1 | 近期奇遇 |
-| `/event/records` | VIP1 | 奇遇记录 |
-| `/event/statistics` | VIP1 | 奇遇统计 |
-| `/event/strategy` | VIP1 | 奇遇攻略 |
 
 #### `monster` · 百战记录 —— 调用入口 `client.monster()`
 
@@ -486,36 +494,21 @@ match client.quota().stats_of("jx3api::yyyyyyyy").await {
 | `/monster/records` | VIP2 | 角色百战 |
 | `/monster/weekly` | VIP2 | 百战首领 |
 
-#### `role` · 角色信息 —— 调用入口 `client.role()`
+#### `share` · 蹲宠查询 —— 调用入口 `client.share()`
 
 | 路径 | 档位 | 说明 |
 | --- | --- | --- |
-| `/role/achievement` | VIP2 | 成就查询 |
-| `/role/detail` | VIP1 | 角色详情 |
-
-#### `school` · 心法配装 —— 调用入口 `client.school()`
-
-| 路径 | 档位 | 说明 |
-| --- | --- | --- |
-| `/school/matrix` | VIP1 | 阵眼效果 |
-| `/school/search` | VIP2 | 配装搜索 |
-| `/school/seniority` | VIP1 | 资历榜单 |
-| `/school/skills` | VIP1 | 技能信息 |
-| `/school/talent` | VIP1 | 奇穴信息 |
+| `/share/stay` | VIP2 | 蹲宠查询 |
 
 ### 游戏社区
 
-#### `chat` · 聊天记录 —— 调用入口 `client.chat()`
+#### `choice` · 趣味选择 —— 调用入口 `client.choice()`
 
 | 路径 | 档位 | 说明 |
 | --- | --- | --- |
-| `/chat/records` | VIP2 | 角色聊天 |
-
-#### `duowan` · 多玩语音 —— 调用入口 `client.duowan()`
-
-| 路径 | 档位 | 说明 |
-| --- | --- | --- |
-| `/duowan/statistics` | 免费 | 统战歪歪 |
+| `/choice/answer` | 免费 | 答案之书 |
+| `/choice/drink` | 免费 | 喝什么 |
+| `/choice/food` | 免费 | 吃什么 |
 
 #### `food` · 小吃小药 —— 调用入口 `client.food()`
 
@@ -523,25 +516,11 @@ match client.quota().stats_of("jx3api::yyyyyyyy").await {
 | --- | --- | --- |
 | `/food/list` | 免费 | 小吃小药 |
 
-#### `fraud` · 骗子查询 —— 调用入口 `client.fraud()`
-
-| 路径 | 档位 | 说明 |
-| --- | --- | --- |
-| `/fraud/detail` | VIP1 | 骗子查询 |
-
 #### `home` · 家园相关 —— 调用入口 `client.home()`
 
 | 路径 | 档位 | 说明 |
 | --- | --- | --- |
 | `/home/flower` | 免费 | 家园鲜花 |
-| `/home/furniture` | 免费 | 家园装饰 |
-| `/home/travel` | 免费 | 器物图谱 |
-
-#### `mentor` · 师徒相关 —— 调用入口 `client.mentor()`
-
-| 路径 | 档位 | 说明 |
-| --- | --- | --- |
-| `/mentor/search` | VIP1 | 师徒列表 |
 
 #### `news` · 新闻公告 —— 调用入口 `client.news()`
 
@@ -550,30 +529,58 @@ match client.quota().stats_of("jx3api::yyyyyyyy").await {
 | `/news/announce` | 免费 | 维护公告 |
 | `/news/records` | 免费 | 新闻资讯 |
 
+#### `saohua` · 骚话语录 —— 调用入口 `client.saohua()`
+
+| 路径 | 档位 | 说明 |
+| --- | --- | --- |
+| `/saohua/content` | 免费 | 舔狗日志 |
+| `/saohua/context` | VIP2 | 分类语录 |
+| `/saohua/random` | 免费 | 随机骚话 |
+| `/saohua/zhanan` | 免费 | 渣男语录 |
+
+#### `voice` · 语音频道 —— 调用入口 `client.voice()`
+
+| 路径 | 档位 | 说明 |
+| --- | --- | --- |
+| `/voice/channels` | 免费 | 统战语音 |
+
+#### `fraud` · 骗子查询 —— 调用入口 `client.fraud()`
+
+| 路径 | 档位 | 说明 |
+| --- | --- | --- |
+| `/fraud/detail` | VIP1 | 骗子查询 |
+
+#### `mentor` · 师徒相关 —— 调用入口 `client.mentor()`
+
+| 路径 | 档位 | 说明 |
+| --- | --- | --- |
+| `/mentor/search` | VIP1 | 师徒列表 |
+
 #### `recruit` · 团队招募 —— 调用入口 `client.recruit()`
 
 | 路径 | 档位 | 说明 |
 | --- | --- | --- |
 | `/recruit/search` | VIP1 | 团队招募 |
 
-#### `saohua` · 骚话语录 —— 调用入口 `client.saohua()`
-
-| 路径 | 档位 | 说明 |
-| --- | --- | --- |
-| `/saohua/answer` | 免费 | 答案之书 |
-| `/saohua/content` | 免费 | 舔狗日志 |
-| `/saohua/context` | VIP2 | 分类语录 |
-| `/saohua/drink` | 免费 | 喝什么 |
-| `/saohua/eat` | 免费 | 吃什么 |
-| `/saohua/random` | 免费 | 随机骚话 |
-| `/saohua/zhanan` | 免费 | 渣男语录 |
-
 #### `tieba` · 百度贴吧 —— 调用入口 `client.tieba()`
 
 | 路径 | 档位 | 说明 |
 | --- | --- | --- |
 | `/tieba/item/records` | VIP1 | 外观记录 |
-| `/tieba/random` | VIP1 | 百度贴吧 |
+| `/tieba/item/sales` | VIP1 | 贴吧物价 |
+| `/tieba/random` | VIP1 | 随机帖子 |
+
+#### `weibo` · 新浪微博 —— 调用入口 `client.weibo()`
+
+| 路径 | 档位 | 说明 |
+| --- | --- | --- |
+| `/weibo/records` | VIP1 | 微博动态 |
+
+#### `chat` · 聊天记录 —— 调用入口 `client.chat()`
+
+| 路径 | 档位 | 说明 |
+| --- | --- | --- |
+| `/chat/records` | VIP2 | 角色聊天 |
 
 ### 系统工具
 
@@ -587,7 +594,9 @@ match client.quota().stats_of("jx3api::yyyyyyyy").await {
 
 | 路径 | 档位 | 说明 |
 | --- | --- | --- |
+| `/server/search` | 免费 | 服务器搜索 |
 | `/server/status/check` | 免费 | 大区状态 |
+| `/server/version/check` | 免费 | 版本号 |
 
 #### `skill` · 急速计算 —— 调用入口 `client.skill()`
 
@@ -615,8 +624,6 @@ match client.quota().stats_of("jx3api::yyyyyyyy").await {
 | 路径 | 档位 | 说明 |
 | --- | --- | --- |
 | `/reward/statistics` | VIP1 | 掉落统计 |
-
-### 试炼之地
 
 #### `trial` · 试炼之地 —— 调用入口 `client.trial()`
 
@@ -886,7 +893,7 @@ jx3-api/
 ├── CHANGELOG.md                # 版本变更记录
 ├── LICENSE
 ├── openapi/                    # 官方 OpenAPI 规范快照
-│   ├── openapi.json            # 82 个 HTTP 接口
+│   ├── openapi.json            # 85 个 HTTP 接口
 │   └── openapi.socket.json     # 39 个 WebSocket 事件
 ├── scripts/                    # 维护脚本（生成文档、刷新夹具、覆盖率校验）
 │   ├── gen_readme_table.py     # 生成本 README 的接口表
@@ -915,14 +922,14 @@ jx3-api/
     ├── response.rs             # ApiResponse<T> 包络 / Envelope 归一化
     ├── redact.rs               # 令牌与响应体脱敏
     ├── serde_util.rs           # 宽松反序列化工具
-    ├── api/                    # 38 个业务域，每个域一个文件
+    ├── api/                    # 39 个业务域，每个域一个文件
     ├── models/                 # 与 api/ 一一对应的数据模型
     └── socket/                 # WebSocket 客户端（feature = "websocket"）
 ```
 
 ## 已知问题
 
-接口的实测覆盖情况见 **[`docs/coverage.md`](docs/coverage.md)**（82 条路径逐条状态，
+接口的实测覆盖情况见 **[`docs/coverage.md`](docs/coverage.md)**（85 条路径逐条状态，
 2026-11-29 实测，可用 `cargo run --example probe` 刷新）。
 
 - **基址变迁**：`api.jx3api.com` 的 DNS 记录已**移除**（NXDOMAIN），服务只在
@@ -930,13 +937,18 @@ jx3-api/
   会得到 `Error::Network { message: "域名解析失败" }` —— 去掉该配置即可（默认值就是 www）。
 - **响应包络**：线上当前是 v1 `{ "status": 200, "detail": … }`；SDK 同时兼容历史 v2
   `{ "code", "msg", "data", "time" }`，两种形态解析结果一致（见 `tests/envelope_equivalence.rs`）。
-- **部分路由下线**（路由级 `404 Not Found`，注意业务错误会返回中文描述）：
-  `/duowan/statistics`、`/home/furniture`、`/home/travel`、
-  `/saohua/answer`、`/saohua/drink`、`/saohua/eat`。
-  SDK 暂时保留这些方法，以便服务端恢复后可直接使用；若确认永久下线，可移除对应
-  `src/api/*.rs` 方法、模型与 `src/endpoint.rs` 条目。
-- `/arena/*`、`/school/*` 需要推栏 ticket，`/sound/converter` 需要语音合成凭据。
-- `openapi/openapi.json` 仍是旧版快照，接口表按该快照生成。
+- **路径已按 2026-11 版规范迁移**（旧路径会返回路由级 `404 Not Found`）：
+  `/saohua/{answer,drink,eat}` → `/choice/{answer,drink,food}`、
+  `/duowan/statistics` → `/voice/channels`、`/card/preset` → `/card/detail`、
+  `/tuilan/achievement` → `/role/achievement`（语义改为「资历分布」）、
+  `/rank/arena` → `/rank/ladder`、`/rank/championship` → `/rank/contest`、
+  `/rank/statistics` → `/rank/records`、`/rank/{constable,outlaw}` → `/rank/jianghu`。
+- **已下线**（规范与实测一致，方法与模型均已移除）：`/castle/status`、`/event/missing`、
+  `/home/furniture`、`/home/travel`，以及「按成就名称查角色」。
+- **令牌位置**：规范声明为请求头 `token`；SDK 同时发送请求头与查询串，两种方式都被服务端接受。
+- `/arena/*`、`/school/*`、`/card/detail` 需要推栏 ticket；`/sound/converter` 需要语音合成凭据。
+- 部分接口（榜单、名片详情、资历分布、蹲宠等）上游返回结构未固化，SDK 以原始 JSON 返回。
+- `openapi/openapi.json` 已更新为 2026-11-29 的官方快照（85 条路径）。
 
 ## 更新日志
 

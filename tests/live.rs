@@ -154,20 +154,20 @@ async fn live_reward_statistics() {
     }
 }
 
-/// `/tuilan/achievement`：资历分布（VIP2，需要 token + 区服 + 角色，且账号需绑定角色）。
+/// `/role/achievement`：资历分布（VIP2，需要 token + 区服 + 角色，且账号需绑定角色）。
 #[tokio::test]
 #[ignore = "线上测试：需要真实令牌与已绑定的角色，会消耗接口额度"]
-async fn live_tuilan_achievement() {
+async fn live_role_achievement() {
     let (Some(client), Some(server), Some(role)) =
         (client(), var("JX3API_SERVER"), var("JX3API_ROLE"))
     else {
         skip!("缺少 JX3API_TOKEN / JX3API_SERVER / JX3API_ROLE");
     };
 
-    let query = jx3_api::api::tuilan::TuilanAchievementQuery::new()
+    let query = jx3_api::api::role::RoleAchievementQuery::new()
         .server(server)
         .name(role);
-    match client.tuilan().achievement(&query).await {
+    match client.role().achievement(&query).await {
         Ok(value) => {
             assert!(!value.is_null(), "data 不应为 null");
             // 真实响应是「角色名片 + data 分桶」的裸字典，这里只校验关键结构。
@@ -180,12 +180,12 @@ async fn live_tuilan_achievement() {
                 "roleName 不应为空"
             );
             eprintln!(
-                "/tuilan/achievement 解析成功（data 分桶 {} 个）",
+                "/role/achievement 解析成功（data 分桶 {} 个）",
                 value["data"].as_object().map_or(0, |buckets| buckets.len())
             );
         }
         Err(err) if skip_if_unavailable(&err) => skip!("账号未绑定角色或暂无资历数据：{err}"),
-        Err(err) => panic!("/tuilan/achievement 解析失败：{err}"),
+        Err(err) => panic!("/role/achievement 解析失败：{err}"),
     }
 }
 
@@ -252,7 +252,7 @@ async fn live_school_skills() {
     }
 
     let school = var("JX3API_SCHOOL").unwrap_or_else(|| "冰心诀".to_owned());
-    let query = jx3_api::api::school::SchoolSkillsQuery::new().name(school);
+    let query = jx3_api::api::school::SchoolSkillsQuery::new().kungfu(school);
     match client.school().skills(&query).await {
         Ok(items) => {
             eprintln!("/school/skills 返回 {} 条", items.len());

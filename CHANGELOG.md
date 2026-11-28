@@ -5,6 +5,55 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.5.0] - 2026-11-29
+
+对齐 **2026-11 版官方规范**（`openapi/openapi.json` 已更新：82 → 85 条路径）。上游这个周期
+既改了包络，也大规模重排了路径、参数与令牌位置。
+
+### Changed（破坏性）
+
+- **路径迁移**（旧路径均已下线，请求会得到 `404 Not Found`）：
+  | 旧路径 | 新路径 | 备注 |
+  | --- | --- | --- |
+  | `/saohua/answer` | `/choice/answer` | 新域名 `client.choice()` |
+  | `/saohua/drink` | `/choice/drink` | 返回 `Vec<String>` |
+  | `/saohua/eat` | `/choice/food` | 注意是 `food` 不是 `eat` |
+  | `/duowan/statistics` | `/voice/channels` | 新域名 `client.voice()`，返回原始 JSON |
+  | `/card/preset` | `/card/detail` | 需要推栏 ticket |
+  | `/tuilan/achievement` | `/role/achievement` | 语义改为「资历分布」 |
+  | `/rank/statistics` | `/rank/records` | 个人排行 |
+  | `/rank/arena` | `/rank/ladder` | 跨服名剑 |
+  | `/rank/championship` | `/rank/contest` | 武林争霸 |
+  | `/rank/constable`、`/rank/outlaw` | `/rank/jianghu` | 用 `name` 区分榜单 |
+- **参数改名**：`/school/{matrix,skills,talent}` 与 `/rank/trials` 的 `name` → `kungfu`；
+  同时去掉了 `/school/{matrix,skills,talent}` 的 `update` 参数与推栏 ticket 依赖。
+- `/trial/bosses` 去掉 `season`，只保留 `floor`。
+- `RankApi` 重新设计：`records` / `guild` / `castle` / `battle` / `jianghu` / `ladder` /
+  `contest` / `trials` / `wanted` 共用 `RankQuery`，统一返回原始 JSON（`RankData`）。
+
+### Removed
+
+- `/castle/status`、`/event/missing`、`/home/furniture`、`/home/travel` 及「按成就名称查角色」
+  已由上游下线，对应方法、模型与 `Endpoint` 变体一并移除
+  （`client.castle()`、`EventApi::missing`、`HomeApi::{furniture,travel}`、
+  `models::{HomeFurniture,HomeTravel,EventMissing,CastleStatus,SaohuaAnswer,DuowanStatistics}`）。
+
+### Added
+
+- 新域名与前缀：`/choice/*`（`client.choice()`）、`/voice/channels`（`client.voice()`）、
+  `/weibo/records`（`client.weibo()`）、`/share/stay`（`client.share()`）。
+- 新接口：`/server/search`、`/server/version/check`、`/role/online/status`（POST-only）、
+  `/rank/{guild,castle,battle}`、`/tieba/item/sales`、`/card/detail`。
+- `RoleApi::online_status(&serde_json::Value)`：库内第二个 POST 通道（请求体含 `ticket`）。
+- **令牌按规范注入请求头**：`token: <令牌>` 与查询串同时发送，两种方式服务端都接受。
+
+### 工程
+
+- `scripts/{gen_endpoints,verify_coverage,gen_readme_table}.py` 支持 POST-only 路径
+  （`/role/online/status`），此前会被跳过导致统计少一条。
+- `docs/coverage.md` 全量刷新：**0 条 404**（迁移后所有路径存活），47 个实测成功、
+  11 个因缺必填参数未探测。
+
 ## [0.4.0] - 2026-11-29
 
 以「对着当前真实接口整体梳理一遍」为目标的版本。上游在这个周期里换了包络、停了子域、
@@ -163,6 +212,7 @@
 
 - 初始版本：基于旧版 `/data` 前缀 + `POST` 请求的接口封装。
 
+[0.5.0]: https://github.com/Natane0808/jx3api-rs/releases/tag/v0.5.0
 [0.4.0]: https://github.com/Natane0808/jx3api-rs/releases/tag/v0.4.0
 [0.3.0]: https://github.com/Natane0808/jx3api-rs/releases/tag/v0.3.0
 [0.2.1]: https://github.com/Natane0808/jx3api-rs/releases/tag/v0.2.1

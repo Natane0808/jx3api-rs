@@ -91,7 +91,8 @@ def main() -> int:
     spec = json.loads(SPEC.read_text(encoding="utf-8"))
     rows = []
     for path, item in spec["paths"].items():
-        op = item.get("get")
+        # 绝大多数路径同时支持 GET/POST；/role/online/status 是 POST-only。
+        op = item.get("get") or item.get("post")
         if not op:
             continue
         rows.append((variant_name(path), path, int(op.get("x-level", 0)), op.get("summary", "")))

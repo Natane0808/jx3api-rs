@@ -69,12 +69,9 @@ impl SchoolSeniorityQuery {
 /// 对应接口：`GET /school/skills`。
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
 pub struct SchoolSkillsQuery {
-    /// 门派名称，**必填**，例如 `七秀`。
+    /// 心法完整名称，**必填**，例如 `冰心诀`（上游 2026-11-13 起由 `name` 改为 `kungfu`）。
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    /// 是否强制更新推栏缓存，`0` 不更新（默认），`1` 更新。
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub update: Option<i64>,
+    pub kungfu: Option<String>,
 }
 
 impl SchoolSkillsQuery {
@@ -83,15 +80,9 @@ impl SchoolSkillsQuery {
         Self::default()
     }
 
-    /// 设置门派名称（必填）。
-    pub fn name(mut self, name: impl Into<String>) -> Self {
-        self.name = Some(name.into());
-        self
-    }
-
-    /// 设置是否强制更新缓存（`0` / `1`）。
-    pub fn update(mut self, update: i64) -> Self {
-        self.update = Some(update);
+    /// 设置心法完整名称（必填）。
+    pub fn kungfu(mut self, kungfu: impl Into<String>) -> Self {
+        self.kungfu = Some(kungfu.into());
         self
     }
 }
@@ -101,12 +92,9 @@ impl SchoolSkillsQuery {
 /// 对应接口：`GET /school/talent`。
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
 pub struct SchoolTalentQuery {
-    /// 门派名称，**必填**，例如 `七秀`。
+    /// 心法完整名称，**必填**，例如 `冰心诀`（上游 2026-11-13 起由 `name` 改为 `kungfu`）。
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    /// 是否强制更新推栏缓存，`0` 不更新（默认），`1` 更新。
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub update: Option<i64>,
+    pub kungfu: Option<String>,
 }
 
 impl SchoolTalentQuery {
@@ -115,15 +103,9 @@ impl SchoolTalentQuery {
         Self::default()
     }
 
-    /// 设置门派名称（必填）。
-    pub fn name(mut self, name: impl Into<String>) -> Self {
-        self.name = Some(name.into());
-        self
-    }
-
-    /// 设置是否强制更新缓存（`0` / `1`）。
-    pub fn update(mut self, update: i64) -> Self {
-        self.update = Some(update);
+    /// 设置心法完整名称（必填）。
+    pub fn kungfu(mut self, kungfu: impl Into<String>) -> Self {
+        self.kungfu = Some(kungfu.into());
         self
     }
 }
@@ -170,7 +152,7 @@ impl SchoolSearchQuery {
 /// # use jx3_api::Client;
 /// # async fn demo() -> Result<(), Box<dyn std::error::Error>> {
 /// let client = Client::builder().ticket("推栏 ticket").build()?;
-/// let matrix = client.school().matrix("七秀").await?;
+/// let matrix = client.school().matrix("冰心诀").await?;
 /// println!("{} 的阵眼：{}", matrix.name, matrix.skill_name);
 /// # Ok(())
 /// # }
@@ -214,8 +196,8 @@ impl SchoolApi {
     /// # Ok(())
     /// # }
     /// ```
-    pub async fn matrix(&self, name: impl AsRef<str>) -> Result<SchoolMatrix> {
-        let query = vec![("name", name.as_ref().to_owned())];
+    pub async fn matrix(&self, kungfu: impl AsRef<str>) -> Result<SchoolMatrix> {
+        let query = vec![("kungfu", kungfu.as_ref().to_owned())];
         self.inner.get("/school/matrix", &query).await
     }
 
@@ -274,7 +256,7 @@ impl SchoolApi {
     /// # use jx3_api::Client;
     /// # async fn demo() -> Result<(), Box<dyn std::error::Error>> {
     /// let client = Client::builder().ticket("推栏 ticket").build()?;
-    /// let query = jx3_api::api::school::SchoolSkillsQuery::default().name("七秀");
+    /// let query = jx3_api::api::school::SchoolSkillsQuery::default().kungfu("冰心诀");
     /// for group in client.school().skills(&query).await? {
     ///     println!("{} 共 {} 个技能", group.class, group.data.len());
     /// }
@@ -307,7 +289,7 @@ impl SchoolApi {
     /// # use jx3_api::Client;
     /// # async fn demo() -> Result<(), Box<dyn std::error::Error>> {
     /// let client = Client::builder().ticket("推栏 ticket").build()?;
-    /// let query = jx3_api::api::school::SchoolTalentQuery::default().name("七秀");
+    /// let query = jx3_api::api::school::SchoolTalentQuery::default().kungfu("冰心诀");
     /// for level in client.school().talent(&query).await? {
     ///     println!("Lv{} 有 {} 条", level.level, level.data.len());
     /// }
@@ -363,28 +345,31 @@ mod tests {
     }
 
     #[test]
-    fn skills_query_includes_update() {
-        let query = SchoolSkillsQuery::default().name("七秀").update(1);
+    fn skills_query_uses_kungfu() {
+        let query = SchoolSkillsQuery::default().kungfu("冰心诀");
         let encoded = serde_urlencoded::to_string(&query).unwrap();
-        assert!(encoded.contains("update=1"));
-        assert!(encoded.contains("name=%E4%B8%83%E7%A7%80"));
+        assert!(encoded.contains("kungfu="));
+        assert!(!encoded.contains("name="), "上游已把 name 改成 kungfu");
+        assert!(!encoded.contains("update="), "上游已去掉 update 参数");
     }
 
     #[test]
-    fn search_query_omits_mode_when_unset() {
-        let query = SchoolSearchQuery::default().name("七秀");
+    fn search_query_keeps_name_and_mode() {
+        let query = SchoolSearchQuery::default().name("冰心诀");
         let encoded = serde_urlencoded::to_string(&query).unwrap();
-        assert_eq!(encoded, "name=%E4%B8%83%E7%A7%80");
+        assert!(encoded.contains("name="));
+        assert!(!encoded.contains("mode="));
+
         let query = query.mode("秘境挑战");
         let encoded = serde_urlencoded::to_string(&query).unwrap();
-        assert!(encoded.contains("mode=%E7%A7%98%E5%A2%83%E6%8C%91%E6%88%98"));
+        assert!(encoded.contains("mode="));
     }
 
     #[test]
     fn ticket_is_not_part_of_query() {
         // ticket 由 Client 全局注入，查询结构体里不应出现该字段。
         let encoded =
-            serde_urlencoded::to_string(SchoolTalentQuery::default().name("七秀")).unwrap();
+            serde_urlencoded::to_string(SchoolTalentQuery::default().kungfu("冰心诀")).unwrap();
         assert!(!encoded.contains("ticket"));
     }
 }

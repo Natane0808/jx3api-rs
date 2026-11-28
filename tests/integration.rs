@@ -148,14 +148,14 @@ fn fixtures_cover_success_and_error_envelopes() {
     );
 }
 
-/// `Endpoint` 元数据应与 OpenAPI 的 82 条路径一一对应（不联网）。
+/// `Endpoint` 元数据应与 OpenAPI 的 85 条路径一一对应（不联网）。
 #[test]
 fn endpoint_metadata_covers_all_paths() {
     use std::collections::HashSet;
 
     use jx3_api::Endpoint;
 
-    assert_eq!(Endpoint::ALL.len(), 82, "接口总数应为 82");
+    assert_eq!(Endpoint::ALL.len(), 85, "接口总数应为 85");
 
     let unique: HashSet<&str> = Endpoint::ALL
         .iter()

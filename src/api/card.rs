@@ -283,7 +283,7 @@ impl CardApi {
     ///
     /// 网络异常、缺少推栏 `ticket`、令牌档位不足（VIP2 及以上）或服务端返回错误码。
     pub async fn preset(&self, query: &CardPresetQuery) -> Result<serde_json::Value> {
-        self.inner.get("/card/preset", query).await
+        self.inner.get("/card/detail", query).await
     }
 
     /// 随机名片（VIP2）。

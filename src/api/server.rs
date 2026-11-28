@@ -79,6 +79,45 @@ impl ServerApi {
         }
         self.inner.get("/server/status/check", &query).await
     }
+
+    /// 服务器搜索（免费，`/server/search`，2026-11-12 新增）。
+    ///
+    /// 用主服名、玩家别名或次服名反查主服。
+    ///
+    /// # 参数
+    ///
+    /// * `server` —— 主服名 / 别名 / 次服名，**必填**。
+    ///
+    /// # Errors
+    ///
+    /// 网络异常或服务端返回错误码。
+    ///
+    /// # 示例
+    ///
+    /// ```no_run
+    /// # use jx3_api::Client;
+    /// # async fn demo() -> Result<(), Box<dyn std::error::Error>> {
+    /// let client = Client::new()?;
+    /// let found = client.server().search("破阵子").await?;
+    /// println!("{found}");
+    /// # Ok(())
+    /// # }
+    /// ```
+    pub async fn search(&self, server: impl AsRef<str>) -> Result<serde_json::Value> {
+        let query = vec![("server", server.as_ref().to_owned())];
+        self.inner.get("/server/search", &query).await
+    }
+
+    /// 客户端版本号（免费，`/server/version/check`）。
+    ///
+    /// # Errors
+    ///
+    /// 网络异常或服务端返回错误码。
+    pub async fn version_check(&self) -> Result<serde_json::Value> {
+        self.inner
+            .get("/server/version/check", &Vec::<(&str, String)>::new())
+            .await
+    }
 }
 
 impl Client {

@@ -21,9 +21,7 @@ use crate::models::trial::{TrialBosses, TrialSeason};
 /// # use jx3_api::Client;
 /// # async fn demo() -> Result<(), Box<dyn std::error::Error>> {
 /// let client = Client::new()?;
-/// let query = jx3_api::api::trial::TrialBossesQuery::default()
-///     .season("暗影千机")
-///     .floor(1);
+/// let query = jx3_api::api::trial::TrialBossesQuery::default().floor(1);
 /// let bosses = client.trial().bosses(&query).await?;
 /// println!("{} 层共 {} 个 BOSS", bosses.floor, bosses.bosses.len());
 /// # Ok(())
@@ -31,10 +29,7 @@ use crate::models::trial::{TrialBosses, TrialSeason};
 /// ```
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
 pub struct TrialBossesQuery {
-    /// 赛季名称，**必填**，取值 `暗影千机` / `山海源流` / `太极秘录` / `丝路风语`。
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub season: Option<String>,
-    /// 层数，**必填**，取值范围 `1..=120`。
+    /// 试炼层数，`1..=120`，**必填**（上游 2026-11 起不再需要 `season`）。
     #[serde(skip_serializing_if = "Option::is_none")]
     pub floor: Option<i64>,
 }
@@ -45,13 +40,7 @@ impl TrialBossesQuery {
         Self::default()
     }
 
-    /// 设置赛季名称（必填）。
-    pub fn season(mut self, season: impl Into<String>) -> Self {
-        self.season = Some(season.into());
-        self
-    }
-
-    /// 设置层数（`1..=120`）。
+    /// 设置试炼层数（`1..=120`）。
     pub fn floor(mut self, floor: i64) -> Self {
         self.floor = Some(floor);
         self
@@ -104,7 +93,6 @@ impl TrialApi {
     /// # async fn demo() -> Result<(), Box<dyn std::error::Error>> {
     /// let client = Client::new()?;
     /// let query = jx3_api::api::trial::TrialBossesQuery::default()
-    ///     .season("暗影千机")
     ///     .floor(1);
     /// for boss in client.trial().bosses(&query).await?.bosses {
     ///     println!("{} {} 血量 {}", boss.boss, boss.group, boss.hp);
@@ -156,10 +144,10 @@ mod tests {
 
     #[test]
     fn bosses_query_serializes_both_fields() {
-        let query = TrialBossesQuery::default().season("暗影千机").floor(3);
+        let query = TrialBossesQuery::default().floor(3);
         let encoded = serde_urlencoded::to_string(&query).unwrap();
         assert!(encoded.contains("floor=3"));
-        assert!(encoded.contains("season=%E6%9A%97%E5%BD%B1%E5%8D%83%E6%9C%BA"));
+        assert!(encoded.contains("floor=3"));
     }
 
     #[test]

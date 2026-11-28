@@ -77,32 +77,32 @@ pub enum Endpoint {
     CalcdAttribute,
     /// 装备详情（`/calcd/detail`）
     CalcdDetail,
-    /// 装备记录（`/calcd/records`）
+    /// 装备历史（`/calcd/records`）
     CalcdRecords,
     /// 名片缓存（`/card/cached`）
     CardCached,
-    /// 名片预设（`/card/preset`）
-    CardPreset,
+    /// 名片详情（`/card/detail`）
+    CardDetail,
     /// 随机名片（`/card/random`）
     CardRandom,
     /// 名片记录（`/card/record`）
     CardRecord,
     /// 名片历史（`/card/records`）
     CardRecords,
-    /// 关隘首领（`/castle/status`）
-    CastleStatus,
     /// 角色聊天（`/chat/records`）
     ChatRecords,
     /// 今日赤兔（`/chitu/records`）
     ChituRecords,
     /// 本周赤兔（`/chitu/week/records`）
     ChituWeekRecords,
-    /// 统战歪歪（`/duowan/statistics`）
-    DuowanStatistics,
+    /// 答案之书（`/choice/answer`）
+    ChoiceAnswer,
+    /// 喝什么（`/choice/drink`）
+    ChoiceDrink,
+    /// 吃什么（`/choice/food`）
+    ChoiceFood,
     /// 奇遇汇总（`/event/collect`）
     EventCollect,
-    /// 未触发的（`/event/missing`）
-    EventMissing,
     /// 近期奇遇（`/event/recent`）
     EventRecent,
     /// 奇遇记录（`/event/records`）
@@ -121,10 +121,6 @@ pub enum Endpoint {
     FraudDetail,
     /// 家园鲜花（`/home/flower`）
     HomeFlower,
-    /// 家园装饰（`/home/furniture`）
-    HomeFurniture,
-    /// 器物图谱（`/home/travel`）
-    HomeTravel,
     /// 秘境方位（`/mech/decrypt`）
     MechDecrypt,
     /// 师徒列表（`/mentor/search`）
@@ -141,16 +137,20 @@ pub enum Endpoint {
     RanchChat,
     /// 马场事件（`/ranch/records`）
     RanchRecords,
-    /// 跨服名剑（`/rank/arena`）
-    RankArena,
-    /// 武林争霸（`/rank/championship`）
-    RankChampionship,
-    /// 捕快荣誉（`/rank/constable`）
-    RankConstable,
-    /// 江湖浪客（`/rank/outlaw`）
-    RankOutlaw,
-    /// 排行统计（`/rank/statistics`）
-    RankStatistics,
+    /// 绝境战场（`/rank/battle`）
+    RankBattle,
+    /// 据点贡献（`/rank/castle`）
+    RankCastle,
+    /// 武林争霸（`/rank/contest`）
+    RankContest,
+    /// 帮会排行（`/rank/guild`）
+    RankGuild,
+    /// 江湖排行（`/rank/jianghu`）
+    RankJianghu,
+    /// 跨服名剑（`/rank/ladder`）
+    RankLadder,
+    /// 个人排行（`/rank/records`）
+    RankRecords,
     /// 试炼之地（`/rank/trials`）
     RankTrials,
     /// 决斗挑战（`/rank/wanted`）
@@ -159,38 +159,40 @@ pub enum Endpoint {
     RecruitSearch,
     /// 掉落统计（`/reward/statistics`）
     RewardStatistics,
-    /// 成就查询（`/role/achievement`）
+    /// 资历分布（`/role/achievement`）
     RoleAchievement,
     /// 角色详情（`/role/detail`）
     RoleDetail,
+    /// 角色在线状态（`/role/online/status`）
+    RoleOnlineStatus,
     /// 沙盘据点（`/sand/records`）
     SandRecords,
-    /// 答案之书（`/saohua/answer`）
-    SaohuaAnswer,
     /// 舔狗日志（`/saohua/content`）
     SaohuaContent,
     /// 分类语录（`/saohua/context`）
     SaohuaContext,
-    /// 喝什么（`/saohua/drink`）
-    SaohuaDrink,
-    /// 吃什么（`/saohua/eat`）
-    SaohuaEat,
     /// 随机骚话（`/saohua/random`）
     SaohuaRandom,
     /// 渣男语录（`/saohua/zhanan`）
     SaohuaZhanan,
-    /// 阵眼效果（`/school/matrix`）
+    /// 阵法列表（`/school/matrix`）
     SchoolMatrix,
     /// 配装搜索（`/school/search`）
     SchoolSearch,
     /// 资历榜单（`/school/seniority`）
     SchoolSeniority,
-    /// 技能信息（`/school/skills`）
+    /// 技能列表（`/school/skills`）
     SchoolSkills,
-    /// 奇穴信息（`/school/talent`）
+    /// 奇穴列表（`/school/talent`）
     SchoolTalent,
+    /// 服务器搜索（`/server/search`）
+    ServerSearch,
     /// 大区状态（`/server/status/check`）
     ServerStatusCheck,
+    /// 版本号（`/server/version/check`）
+    ServerVersionCheck,
+    /// 蹲宠查询（`/share/stay`）
+    ShareStay,
     /// 急速计算（`/skill/calculate`）
     SkillCalculate,
     /// 技改记录（`/skill/rework`）
@@ -201,7 +203,9 @@ pub enum Endpoint {
     SteedRecords,
     /// 外观记录（`/tieba/item/records`）
     TiebaItemRecords,
-    /// 百度贴吧（`/tieba/random`）
+    /// 贴吧物价（`/tieba/item/sales`）
+    TiebaItemSales,
+    /// 随机帖子（`/tieba/random`）
     TiebaRandom,
     /// 金价行情（`/trade/demon`）
     TradeDemon,
@@ -219,8 +223,10 @@ pub enum Endpoint {
     TrialBosses,
     /// 赛季列表（`/trial/seasons`）
     TrialSeasons,
-    /// 资历分布（`/tuilan/achievement`）
-    TuilanAchievement,
+    /// 统战语音（`/voice/channels`）
+    VoiceChannels,
+    /// 微博动态（`/weibo/records`）
+    WeiboRecords,
     /// 诛恶事件（`/wicked/records`）
     WickedRecords,
 }
@@ -239,17 +245,17 @@ impl Endpoint {
         Endpoint::CalcdDetail,
         Endpoint::CalcdRecords,
         Endpoint::CardCached,
-        Endpoint::CardPreset,
+        Endpoint::CardDetail,
         Endpoint::CardRandom,
         Endpoint::CardRecord,
         Endpoint::CardRecords,
-        Endpoint::CastleStatus,
         Endpoint::ChatRecords,
         Endpoint::ChituRecords,
         Endpoint::ChituWeekRecords,
-        Endpoint::DuowanStatistics,
+        Endpoint::ChoiceAnswer,
+        Endpoint::ChoiceDrink,
+        Endpoint::ChoiceFood,
         Endpoint::EventCollect,
-        Endpoint::EventMissing,
         Endpoint::EventRecent,
         Endpoint::EventRecords,
         Endpoint::EventStatistics,
@@ -259,8 +265,6 @@ impl Endpoint {
         Endpoint::FoodList,
         Endpoint::FraudDetail,
         Endpoint::HomeFlower,
-        Endpoint::HomeFurniture,
-        Endpoint::HomeTravel,
         Endpoint::MechDecrypt,
         Endpoint::MentorSearch,
         Endpoint::MonsterRecords,
@@ -269,23 +273,23 @@ impl Endpoint {
         Endpoint::NewsRecords,
         Endpoint::RanchChat,
         Endpoint::RanchRecords,
-        Endpoint::RankArena,
-        Endpoint::RankChampionship,
-        Endpoint::RankConstable,
-        Endpoint::RankOutlaw,
-        Endpoint::RankStatistics,
+        Endpoint::RankBattle,
+        Endpoint::RankCastle,
+        Endpoint::RankContest,
+        Endpoint::RankGuild,
+        Endpoint::RankJianghu,
+        Endpoint::RankLadder,
+        Endpoint::RankRecords,
         Endpoint::RankTrials,
         Endpoint::RankWanted,
         Endpoint::RecruitSearch,
         Endpoint::RewardStatistics,
         Endpoint::RoleAchievement,
         Endpoint::RoleDetail,
+        Endpoint::RoleOnlineStatus,
         Endpoint::SandRecords,
-        Endpoint::SaohuaAnswer,
         Endpoint::SaohuaContent,
         Endpoint::SaohuaContext,
-        Endpoint::SaohuaDrink,
-        Endpoint::SaohuaEat,
         Endpoint::SaohuaRandom,
         Endpoint::SaohuaZhanan,
         Endpoint::SchoolMatrix,
@@ -293,12 +297,16 @@ impl Endpoint {
         Endpoint::SchoolSeniority,
         Endpoint::SchoolSkills,
         Endpoint::SchoolTalent,
+        Endpoint::ServerSearch,
         Endpoint::ServerStatusCheck,
+        Endpoint::ServerVersionCheck,
+        Endpoint::ShareStay,
         Endpoint::SkillCalculate,
         Endpoint::SkillRework,
         Endpoint::SoundConverter,
         Endpoint::SteedRecords,
         Endpoint::TiebaItemRecords,
+        Endpoint::TiebaItemSales,
         Endpoint::TiebaRandom,
         Endpoint::TradeDemon,
         Endpoint::TradeItemRecords,
@@ -308,7 +316,8 @@ impl Endpoint {
         Endpoint::TradeWanbaolou,
         Endpoint::TrialBosses,
         Endpoint::TrialSeasons,
-        Endpoint::TuilanAchievement,
+        Endpoint::VoiceChannels,
+        Endpoint::WeiboRecords,
         Endpoint::WickedRecords,
     ];
 
@@ -326,17 +335,17 @@ impl Endpoint {
             Endpoint::CalcdDetail => "/calcd/detail",
             Endpoint::CalcdRecords => "/calcd/records",
             Endpoint::CardCached => "/card/cached",
-            Endpoint::CardPreset => "/card/preset",
+            Endpoint::CardDetail => "/card/detail",
             Endpoint::CardRandom => "/card/random",
             Endpoint::CardRecord => "/card/record",
             Endpoint::CardRecords => "/card/records",
-            Endpoint::CastleStatus => "/castle/status",
             Endpoint::ChatRecords => "/chat/records",
             Endpoint::ChituRecords => "/chitu/records",
             Endpoint::ChituWeekRecords => "/chitu/week/records",
-            Endpoint::DuowanStatistics => "/duowan/statistics",
+            Endpoint::ChoiceAnswer => "/choice/answer",
+            Endpoint::ChoiceDrink => "/choice/drink",
+            Endpoint::ChoiceFood => "/choice/food",
             Endpoint::EventCollect => "/event/collect",
-            Endpoint::EventMissing => "/event/missing",
             Endpoint::EventRecent => "/event/recent",
             Endpoint::EventRecords => "/event/records",
             Endpoint::EventStatistics => "/event/statistics",
@@ -346,8 +355,6 @@ impl Endpoint {
             Endpoint::FoodList => "/food/list",
             Endpoint::FraudDetail => "/fraud/detail",
             Endpoint::HomeFlower => "/home/flower",
-            Endpoint::HomeFurniture => "/home/furniture",
-            Endpoint::HomeTravel => "/home/travel",
             Endpoint::MechDecrypt => "/mech/decrypt",
             Endpoint::MentorSearch => "/mentor/search",
             Endpoint::MonsterRecords => "/monster/records",
@@ -356,23 +363,23 @@ impl Endpoint {
             Endpoint::NewsRecords => "/news/records",
             Endpoint::RanchChat => "/ranch/chat",
             Endpoint::RanchRecords => "/ranch/records",
-            Endpoint::RankArena => "/rank/arena",
-            Endpoint::RankChampionship => "/rank/championship",
-            Endpoint::RankConstable => "/rank/constable",
-            Endpoint::RankOutlaw => "/rank/outlaw",
-            Endpoint::RankStatistics => "/rank/statistics",
+            Endpoint::RankBattle => "/rank/battle",
+            Endpoint::RankCastle => "/rank/castle",
+            Endpoint::RankContest => "/rank/contest",
+            Endpoint::RankGuild => "/rank/guild",
+            Endpoint::RankJianghu => "/rank/jianghu",
+            Endpoint::RankLadder => "/rank/ladder",
+            Endpoint::RankRecords => "/rank/records",
             Endpoint::RankTrials => "/rank/trials",
             Endpoint::RankWanted => "/rank/wanted",
             Endpoint::RecruitSearch => "/recruit/search",
             Endpoint::RewardStatistics => "/reward/statistics",
             Endpoint::RoleAchievement => "/role/achievement",
             Endpoint::RoleDetail => "/role/detail",
+            Endpoint::RoleOnlineStatus => "/role/online/status",
             Endpoint::SandRecords => "/sand/records",
-            Endpoint::SaohuaAnswer => "/saohua/answer",
             Endpoint::SaohuaContent => "/saohua/content",
             Endpoint::SaohuaContext => "/saohua/context",
-            Endpoint::SaohuaDrink => "/saohua/drink",
-            Endpoint::SaohuaEat => "/saohua/eat",
             Endpoint::SaohuaRandom => "/saohua/random",
             Endpoint::SaohuaZhanan => "/saohua/zhanan",
             Endpoint::SchoolMatrix => "/school/matrix",
@@ -380,12 +387,16 @@ impl Endpoint {
             Endpoint::SchoolSeniority => "/school/seniority",
             Endpoint::SchoolSkills => "/school/skills",
             Endpoint::SchoolTalent => "/school/talent",
+            Endpoint::ServerSearch => "/server/search",
             Endpoint::ServerStatusCheck => "/server/status/check",
+            Endpoint::ServerVersionCheck => "/server/version/check",
+            Endpoint::ShareStay => "/share/stay",
             Endpoint::SkillCalculate => "/skill/calculate",
             Endpoint::SkillRework => "/skill/rework",
             Endpoint::SoundConverter => "/sound/converter",
             Endpoint::SteedRecords => "/steed/records",
             Endpoint::TiebaItemRecords => "/tieba/item/records",
+            Endpoint::TiebaItemSales => "/tieba/item/sales",
             Endpoint::TiebaRandom => "/tieba/random",
             Endpoint::TradeDemon => "/trade/demon",
             Endpoint::TradeItemRecords => "/trade/item/records",
@@ -395,7 +406,8 @@ impl Endpoint {
             Endpoint::TradeWanbaolou => "/trade/wanbaolou",
             Endpoint::TrialBosses => "/trial/bosses",
             Endpoint::TrialSeasons => "/trial/seasons",
-            Endpoint::TuilanAchievement => "/tuilan/achievement",
+            Endpoint::VoiceChannels => "/voice/channels",
+            Endpoint::WeiboRecords => "/weibo/records",
             Endpoint::WickedRecords => "/wicked/records",
         }
     }
@@ -414,17 +426,17 @@ impl Endpoint {
             Endpoint::CalcdDetail => Level::Vip2,
             Endpoint::CalcdRecords => Level::Vip2,
             Endpoint::CardCached => Level::Vip2,
-            Endpoint::CardPreset => Level::Vip2,
+            Endpoint::CardDetail => Level::Vip2,
             Endpoint::CardRandom => Level::Vip2,
             Endpoint::CardRecord => Level::Vip2,
             Endpoint::CardRecords => Level::Vip2,
-            Endpoint::CastleStatus => Level::Vip2,
             Endpoint::ChatRecords => Level::Vip2,
             Endpoint::ChituRecords => Level::Vip2,
             Endpoint::ChituWeekRecords => Level::Vip2,
-            Endpoint::DuowanStatistics => Level::Free,
+            Endpoint::ChoiceAnswer => Level::Free,
+            Endpoint::ChoiceDrink => Level::Free,
+            Endpoint::ChoiceFood => Level::Free,
             Endpoint::EventCollect => Level::Vip1,
-            Endpoint::EventMissing => Level::Vip1,
             Endpoint::EventRecent => Level::Vip1,
             Endpoint::EventRecords => Level::Vip1,
             Endpoint::EventStatistics => Level::Vip1,
@@ -434,8 +446,6 @@ impl Endpoint {
             Endpoint::FoodList => Level::Free,
             Endpoint::FraudDetail => Level::Vip1,
             Endpoint::HomeFlower => Level::Free,
-            Endpoint::HomeFurniture => Level::Free,
-            Endpoint::HomeTravel => Level::Free,
             Endpoint::MechDecrypt => Level::Vip1,
             Endpoint::MentorSearch => Level::Vip1,
             Endpoint::MonsterRecords => Level::Vip2,
@@ -444,23 +454,23 @@ impl Endpoint {
             Endpoint::NewsRecords => Level::Free,
             Endpoint::RanchChat => Level::Vip2,
             Endpoint::RanchRecords => Level::Vip1,
-            Endpoint::RankArena => Level::Vip2,
-            Endpoint::RankChampionship => Level::Vip2,
-            Endpoint::RankConstable => Level::Vip2,
-            Endpoint::RankOutlaw => Level::Vip2,
-            Endpoint::RankStatistics => Level::Vip1,
+            Endpoint::RankBattle => Level::Vip1,
+            Endpoint::RankCastle => Level::Vip1,
+            Endpoint::RankContest => Level::Vip2,
+            Endpoint::RankGuild => Level::Vip1,
+            Endpoint::RankJianghu => Level::Vip2,
+            Endpoint::RankLadder => Level::Vip2,
+            Endpoint::RankRecords => Level::Vip1,
             Endpoint::RankTrials => Level::Vip1,
             Endpoint::RankWanted => Level::Vip2,
             Endpoint::RecruitSearch => Level::Vip1,
             Endpoint::RewardStatistics => Level::Vip1,
             Endpoint::RoleAchievement => Level::Vip2,
             Endpoint::RoleDetail => Level::Vip1,
+            Endpoint::RoleOnlineStatus => Level::Vip1,
             Endpoint::SandRecords => Level::Vip1,
-            Endpoint::SaohuaAnswer => Level::Free,
             Endpoint::SaohuaContent => Level::Free,
             Endpoint::SaohuaContext => Level::Vip2,
-            Endpoint::SaohuaDrink => Level::Free,
-            Endpoint::SaohuaEat => Level::Free,
             Endpoint::SaohuaRandom => Level::Free,
             Endpoint::SaohuaZhanan => Level::Free,
             Endpoint::SchoolMatrix => Level::Vip1,
@@ -468,12 +478,16 @@ impl Endpoint {
             Endpoint::SchoolSeniority => Level::Vip1,
             Endpoint::SchoolSkills => Level::Vip1,
             Endpoint::SchoolTalent => Level::Vip1,
+            Endpoint::ServerSearch => Level::Free,
             Endpoint::ServerStatusCheck => Level::Free,
+            Endpoint::ServerVersionCheck => Level::Free,
+            Endpoint::ShareStay => Level::Vip2,
             Endpoint::SkillCalculate => Level::Vip2,
             Endpoint::SkillRework => Level::Free,
             Endpoint::SoundConverter => Level::Free,
             Endpoint::SteedRecords => Level::Vip2,
             Endpoint::TiebaItemRecords => Level::Vip1,
+            Endpoint::TiebaItemSales => Level::Vip1,
             Endpoint::TiebaRandom => Level::Vip1,
             Endpoint::TradeDemon => Level::Vip1,
             Endpoint::TradeItemRecords => Level::Vip1,
@@ -483,7 +497,8 @@ impl Endpoint {
             Endpoint::TradeWanbaolou => Level::Vip2,
             Endpoint::TrialBosses => Level::Vip1,
             Endpoint::TrialSeasons => Level::Vip1,
-            Endpoint::TuilanAchievement => Level::Vip2,
+            Endpoint::VoiceChannels => Level::Free,
+            Endpoint::WeiboRecords => Level::Vip1,
             Endpoint::WickedRecords => Level::Vip2,
         }
     }
@@ -500,19 +515,19 @@ impl Endpoint {
             Endpoint::BattleRecords => "帮战记录",
             Endpoint::CalcdAttribute => "装备属性",
             Endpoint::CalcdDetail => "装备详情",
-            Endpoint::CalcdRecords => "装备记录",
+            Endpoint::CalcdRecords => "装备历史",
             Endpoint::CardCached => "名片缓存",
-            Endpoint::CardPreset => "名片预设",
+            Endpoint::CardDetail => "名片详情",
             Endpoint::CardRandom => "随机名片",
             Endpoint::CardRecord => "名片记录",
             Endpoint::CardRecords => "名片历史",
-            Endpoint::CastleStatus => "关隘首领",
             Endpoint::ChatRecords => "角色聊天",
             Endpoint::ChituRecords => "今日赤兔",
             Endpoint::ChituWeekRecords => "本周赤兔",
-            Endpoint::DuowanStatistics => "统战歪歪",
+            Endpoint::ChoiceAnswer => "答案之书",
+            Endpoint::ChoiceDrink => "喝什么",
+            Endpoint::ChoiceFood => "吃什么",
             Endpoint::EventCollect => "奇遇汇总",
-            Endpoint::EventMissing => "未触发的",
             Endpoint::EventRecent => "近期奇遇",
             Endpoint::EventRecords => "奇遇记录",
             Endpoint::EventStatistics => "奇遇统计",
@@ -522,8 +537,6 @@ impl Endpoint {
             Endpoint::FoodList => "小吃小药",
             Endpoint::FraudDetail => "骗子查询",
             Endpoint::HomeFlower => "家园鲜花",
-            Endpoint::HomeFurniture => "家园装饰",
-            Endpoint::HomeTravel => "器物图谱",
             Endpoint::MechDecrypt => "秘境方位",
             Endpoint::MentorSearch => "师徒列表",
             Endpoint::MonsterRecords => "角色百战",
@@ -532,37 +545,41 @@ impl Endpoint {
             Endpoint::NewsRecords => "新闻资讯",
             Endpoint::RanchChat => "马场预告",
             Endpoint::RanchRecords => "马场事件",
-            Endpoint::RankArena => "跨服名剑",
-            Endpoint::RankChampionship => "武林争霸",
-            Endpoint::RankConstable => "捕快荣誉",
-            Endpoint::RankOutlaw => "江湖浪客",
-            Endpoint::RankStatistics => "排行统计",
+            Endpoint::RankBattle => "绝境战场",
+            Endpoint::RankCastle => "据点贡献",
+            Endpoint::RankContest => "武林争霸",
+            Endpoint::RankGuild => "帮会排行",
+            Endpoint::RankJianghu => "江湖排行",
+            Endpoint::RankLadder => "跨服名剑",
+            Endpoint::RankRecords => "个人排行",
             Endpoint::RankTrials => "试炼之地",
             Endpoint::RankWanted => "决斗挑战",
             Endpoint::RecruitSearch => "团队招募",
             Endpoint::RewardStatistics => "掉落统计",
-            Endpoint::RoleAchievement => "成就查询",
+            Endpoint::RoleAchievement => "资历分布",
             Endpoint::RoleDetail => "角色详情",
+            Endpoint::RoleOnlineStatus => "角色在线状态",
             Endpoint::SandRecords => "沙盘据点",
-            Endpoint::SaohuaAnswer => "答案之书",
             Endpoint::SaohuaContent => "舔狗日志",
             Endpoint::SaohuaContext => "分类语录",
-            Endpoint::SaohuaDrink => "喝什么",
-            Endpoint::SaohuaEat => "吃什么",
             Endpoint::SaohuaRandom => "随机骚话",
             Endpoint::SaohuaZhanan => "渣男语录",
-            Endpoint::SchoolMatrix => "阵眼效果",
+            Endpoint::SchoolMatrix => "阵法列表",
             Endpoint::SchoolSearch => "配装搜索",
             Endpoint::SchoolSeniority => "资历榜单",
-            Endpoint::SchoolSkills => "技能信息",
-            Endpoint::SchoolTalent => "奇穴信息",
+            Endpoint::SchoolSkills => "技能列表",
+            Endpoint::SchoolTalent => "奇穴列表",
+            Endpoint::ServerSearch => "服务器搜索",
             Endpoint::ServerStatusCheck => "大区状态",
+            Endpoint::ServerVersionCheck => "版本号",
+            Endpoint::ShareStay => "蹲宠查询",
             Endpoint::SkillCalculate => "急速计算",
             Endpoint::SkillRework => "技改记录",
             Endpoint::SoundConverter => "语音合成",
             Endpoint::SteedRecords => "的卢拍卖",
             Endpoint::TiebaItemRecords => "外观记录",
-            Endpoint::TiebaRandom => "百度贴吧",
+            Endpoint::TiebaItemSales => "贴吧物价",
+            Endpoint::TiebaRandom => "随机帖子",
             Endpoint::TradeDemon => "金价行情",
             Endpoint::TradeItemRecords => "外观价格",
             Endpoint::TradeItemSearch => "外观搜索",
@@ -571,7 +588,8 @@ impl Endpoint {
             Endpoint::TradeWanbaolou => "编号搜索",
             Endpoint::TrialBosses => "秒伤计算",
             Endpoint::TrialSeasons => "赛季列表",
-            Endpoint::TuilanAchievement => "资历分布",
+            Endpoint::VoiceChannels => "统战语音",
+            Endpoint::WeiboRecords => "微博动态",
             Endpoint::WickedRecords => "诛恶事件",
         }
     }

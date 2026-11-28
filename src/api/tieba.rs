@@ -199,6 +199,34 @@ impl TiebaApi {
     pub async fn random(&self, query: &TiebaRandomQuery) -> Result<Vec<TiebaRandom>> {
         self.inner.get("/tieba/random", query).await
     }
+
+    /// 贴吧物价（VIP1，`/tieba/item/sales`，2026-11-13 新增）。
+    ///
+    /// 查询物品在贴吧及其他渠道的最近价格记录（原「物品价格记录」更名而来）。
+    ///
+    /// # 参数
+    ///
+    /// * `name` —— 物品完整名称，**必填**。
+    ///
+    /// # Errors
+    ///
+    /// 网络异常、缺少令牌，或服务端返回错误码。
+    ///
+    /// # 示例
+    ///
+    /// ```no_run
+    /// # use jx3_api::Client;
+    /// # async fn demo() -> Result<(), Box<dyn std::error::Error>> {
+    /// let client = Client::builder().token("jx3api::xxxx").build()?;
+    /// let sales = client.tieba().item_sales("不染").await?;
+    /// println!("{sales}");
+    /// # Ok(())
+    /// # }
+    /// ```
+    pub async fn item_sales(&self, name: impl AsRef<str>) -> Result<serde_json::Value> {
+        let query = vec![("name", name.as_ref().to_owned())];
+        self.inner.get("/tieba/item/sales", &query).await
+    }
 }
 
 impl Client {

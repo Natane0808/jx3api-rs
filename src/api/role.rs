@@ -8,7 +8,7 @@ use serde::Serialize;
 
 use crate::client::{Client, Inner};
 use crate::error::Result;
-use crate::models::role::{RoleAchievement, RoleDetailed};
+use crate::models::role::RoleDetailed;
 
 /// 角色详情查询参数。
 ///
@@ -74,15 +74,21 @@ impl RoleDetailQuery {
 /// 注意参数名：角色名对应的字段是 `role`（不是 `name`），`name` 是成就名称。
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
 pub struct RoleAchievementQuery {
-    /// 服务器名称，**必填**，例如 `长安城`。
+    /// 主服名 / 别名 / 次服名，**必填**。
     #[serde(skip_serializing_if = "Option::is_none")]
     pub server: Option<String>,
-    /// 角色名称，**必填**。
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub role: Option<String>,
-    /// 成就名称（支持模糊匹配），**必填**。
+    /// 角色名，**必填**。
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    /// 分类（上游 `class` 参数）。
+    #[serde(rename = "class", skip_serializing_if = "Option::is_none")]
+    pub class: Option<i64>,
+    /// 子分类编号，默认 `1`。
+    #[serde(rename = "class_", skip_serializing_if = "Option::is_none")]
+    pub class_: Option<i64>,
+    /// 子分类名称。
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub subclass: Option<String>,
 }
 
 impl RoleAchievementQuery {
@@ -91,21 +97,33 @@ impl RoleAchievementQuery {
         Self::default()
     }
 
-    /// 设置服务器名称（必填）。
+    /// 设置区服（必填）。
     pub fn server(mut self, server: impl Into<String>) -> Self {
         self.server = Some(server.into());
         self
     }
 
-    /// 设置角色名称（必填）。
-    pub fn role(mut self, role: impl Into<String>) -> Self {
-        self.role = Some(role.into());
+    /// 设置角色名（必填）。
+    pub fn name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
         self
     }
 
-    /// 设置成就名称（必填）。
-    pub fn name(mut self, name: impl Into<String>) -> Self {
-        self.name = Some(name.into());
+    /// 设置分类。
+    pub fn class(mut self, class: i64) -> Self {
+        self.class = Some(class);
+        self
+    }
+
+    /// 设置子分类编号（默认 `1`）。
+    pub fn class_(mut self, class_: i64) -> Self {
+        self.class_ = Some(class_);
+        self
+    }
+
+    /// 设置子分类名称。
+    pub fn subclass(mut self, subclass: impl Into<String>) -> Self {
+        self.subclass = Some(subclass.into());
         self
     }
 }
@@ -174,7 +192,7 @@ impl RoleApi {
     ///
     /// 在成就库中按 名称 / 分类 / 子类 / 详情 模糊匹配，并标记该角色是否已完成。
     /// 返回结构是 `total=False` 的超宽字典：核心字段为强类型，未知字段保留在
-    /// [`RoleAchievement::extra`] 中。
+    /// 原始 JSON 中。
     ///
     /// # 参数
     ///
@@ -192,16 +210,42 @@ impl RoleApi {
     /// let client = Client::new()?;
     /// let query = jx3_api::api::role::RoleAchievementQuery::default()
     ///     .server("长安城")
-    ///     .role("漓心")
-    ///     .name("江湖");
-    /// for item in client.role().achievement(&query).await?.data {
-    ///     println!("{} 已完成：{}", item.name, item.is_finished);
-    /// }
+    ///     .name("漓心");
+    /// let achievement = client.role().achievement(&query).await?;
+    /// println!("{achievement}");
     /// # Ok(())
     /// # }
     /// ```
-    pub async fn achievement(&self, query: &RoleAchievementQuery) -> Result<RoleAchievement> {
+    pub async fn achievement(&self, query: &RoleAchievementQuery) -> Result<serde_json::Value> {
         self.inner.get("/role/achievement", query).await
+    }
+
+    /// 角色在线状态（VIP1，`POST /role/online/status`，2026-11-18 新增）。
+    ///
+    /// 上游只提供 `POST` + JSON 请求体：`ticket` 必填，`query` 是
+    /// `[{ "server": "长安城", "name": "某角色" }]` 形式的角色数组。
+    ///
+    /// # Errors
+    ///
+    /// 网络异常、缺少令牌 / ticket，或服务端返回错误码。
+    ///
+    /// # 示例
+    ///
+    /// ```no_run
+    /// # use jx3_api::Client;
+    /// # async fn demo() -> Result<(), Box<dyn std::error::Error>> {
+    /// let client = Client::builder().token("jx3api::xxxx").build()?;
+    /// let body = serde_json::json!({
+    ///     "ticket": "推栏ticket",
+    ///     "query": [{ "server": "长安城", "name": "某角色" }]
+    /// });
+    /// let status = client.role().online_status(&body).await?;
+    /// println!("{status}");
+    /// # Ok(())
+    /// # }
+    /// ```
+    pub async fn online_status(&self, body: &serde_json::Value) -> Result<serde_json::Value> {
+        self.inner.post_json("/role/online/status", body).await
     }
 }
 
@@ -228,14 +272,16 @@ mod tests {
     }
 
     #[test]
-    fn achievement_query_uses_role_field() {
+    fn achievement_query_carries_server_and_name() {
         let query = RoleAchievementQuery::default()
             .server("长安城")
-            .role("漓心")
-            .name("江湖");
+            .name("漓心")
+            .class(1)
+            .class_(1);
         let encoded = serde_urlencoded::to_string(&query).unwrap();
-        assert!(encoded.contains("role=%E6%BC%93%E5%BF%83"));
-        assert!(encoded.contains("name=%E6%B1%9F%E6%B9%96"));
+        assert!(encoded.contains("server="));
+        assert!(encoded.contains("name="));
+        assert!(encoded.contains("class=1"));
         assert!(!encoded.contains("history"));
     }
 }

@@ -60,20 +60,6 @@ pub struct EventLastRecord {
 
 /// 尚未触发的奇遇条目。
 ///
-/// 对应接口：`GET /event/missing`。接口参数 `name` 是**角色名**，
-/// 返回的 [`EventMissing::name`] 才是**奇遇名**。
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct EventMissing {
-    /// 奇遇名称。
-    pub name: String,
-    /// 奇遇类型，例如 `世界奇遇`、`绝世奇遇`。
-    #[serde(rename = "type")]
-    pub r#type: String,
-    /// 奇遇等级。
-    pub level: i64,
-}
-
 /// 奇遇攻略（白名单配置）。
 ///
 /// 对应接口：`GET /event/strategy`。接口参数 `name` 是**奇遇名**。
@@ -115,18 +101,6 @@ mod tests {
         assert!(first.count > 0);
         assert!(!first.last.name.is_empty());
         assert!(first.last.time > 0);
-    }
-
-    #[test]
-    fn parses_missing_fixture() {
-        let envelope: ApiResponse<Vec<EventMissing>> =
-            parse(include_str!("../../tests/fixtures/event_missing.json"));
-        assert!(envelope.is_success());
-        let items = envelope.data.expect("data 不应为空");
-        assert!(!items.is_empty());
-        assert!(!items[0].name.is_empty());
-        assert!(!items[0].r#type.is_empty());
-        assert!(items[0].level > 0);
     }
 
     #[test]

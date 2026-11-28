@@ -221,7 +221,7 @@ mod tests {
     fn parses_preset_fixture() {
         // `/card/preset` 返回裸字典，夹具同样是错误响应。
         let envelope: ApiResponse<serde_json::Value> =
-            parse(include_str!("../../tests/fixtures/card_preset.json"));
+            parse(include_str!("../../tests/fixtures/card_detail.json"));
         assert_eq!(envelope.code, 400);
     }
 

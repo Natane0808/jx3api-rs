@@ -6,9 +6,7 @@ use std::sync::Arc;
 
 use crate::client::{Client, Inner};
 use crate::error::Result;
-use crate::models::saohua::{
-    SaohuaAnswer, SaohuaContent, SaohuaContext, SaohuaRandom, SaohuaZhanan,
-};
+use crate::models::saohua::{SaohuaContent, SaohuaContext, SaohuaRandom, SaohuaZhanan};
 
 /// 骚话接口。
 ///
@@ -20,8 +18,8 @@ use crate::models::saohua::{
 /// # use jx3_api::Client;
 /// # async fn demo() -> Result<(), Box<dyn std::error::Error>> {
 /// let client = Client::new()?;
-/// let answer = client.saohua().answer().await?;
-/// println!("{} {}", answer.answer, answer.hearten);
+/// let random = client.saohua().random().await?;
+/// println!("{}", random.text);
 /// # Ok(())
 /// # }
 /// ```
@@ -33,31 +31,6 @@ pub struct SaohuaApi {
 impl SaohuaApi {
     pub(crate) fn new(inner: Arc<Inner>) -> Self {
         Self { inner }
-    }
-
-    /// 答案之书（免费）。
-    ///
-    /// 随机返回一条答案，外加一条鼓励语。
-    ///
-    /// # Errors
-    ///
-    /// 网络异常或服务端返回错误码。
-    ///
-    /// # 示例
-    ///
-    /// ```no_run
-    /// # use jx3_api::Client;
-    /// # async fn demo() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Client::new()?;
-    /// let answer = client.saohua().answer().await?;
-    /// println!("答案：{}，鼓励：{}", answer.answer, answer.hearten);
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub async fn answer(&self) -> Result<SaohuaAnswer> {
-        self.inner
-            .get("/saohua/answer", &Vec::<(&str, String)>::new())
-            .await
     }
 
     /// 舔狗日志（免费）。
@@ -109,57 +82,6 @@ impl SaohuaApi {
     pub async fn context(&self, name: impl AsRef<str>) -> Result<SaohuaContext> {
         let query = vec![("name", name.as_ref().to_owned())];
         self.inner.get("/saohua/context", &query).await
-    }
-
-    /// 喝什么（免费）。
-    ///
-    /// 从饮品库随机返回 2～4 条推荐。
-    ///
-    /// # Errors
-    ///
-    /// 网络异常或服务端返回错误码。
-    ///
-    /// # 示例
-    ///
-    /// ```no_run
-    /// # use jx3_api::Client;
-    /// # async fn demo() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Client::new()?;
-    /// for drink in client.saohua().drink().await? {
-    ///     println!("{drink}");
-    /// }
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub async fn drink(&self) -> Result<Vec<String>> {
-        self.inner
-            .get("/saohua/drink", &Vec::<(&str, String)>::new())
-            .await
-    }
-
-    /// 吃什么（免费）。
-    ///
-    /// 从食物库随机返回 2～4 条推荐。
-    ///
-    /// # Errors
-    ///
-    /// 网络异常或服务端返回错误码。
-    ///
-    /// # 示例
-    ///
-    /// ```no_run
-    /// # use jx3_api::Client;
-    /// # async fn demo() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Client::new()?;
-    /// let foods = client.saohua().eat().await?;
-    /// println!("今天吃：{}", foods.join(" / "));
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub async fn eat(&self) -> Result<Vec<String>> {
-        self.inner
-            .get("/saohua/eat", &Vec::<(&str, String)>::new())
-            .await
     }
 
     /// 随机骚话（免费）。

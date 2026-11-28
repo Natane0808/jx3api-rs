@@ -68,7 +68,7 @@ def collect_endpoints(spec: dict) -> list[dict]:
     """展开规范中的全部 GET 接口，按路径排序。"""
     endpoints: list[dict] = []
     for path in sorted(spec.get("paths") or {}):
-        operation = (spec["paths"][path] or {}).get("get")
+        operation = (spec["paths"][path] or {}).get("get") or (spec["paths"][path] or {}).get("post")
         if not operation:
             continue
         tags = operation.get("tags") or [""]

@@ -1,0 +1,4 @@
+{
+  "status": 400,
+  "detail": "参数 ticket 为必填项"
+}

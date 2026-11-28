@@ -4,7 +4,7 @@
 //!
 //! 注意不同接口的 `name` 参数语义不同：
 //!
-//! * [`EventApi::records`]、[`EventApi::missing`] 的 `name` 是**角色名**；
+//! * [`EventApi::records`] 的 `name` 是**角色名**；
 //! * [`EventApi::statistics`]、[`EventApi::strategy`] 的 `name` 是**奇遇名**。
 
 use std::sync::Arc;
@@ -13,7 +13,7 @@ use serde::Serialize;
 
 use crate::client::{Client, Inner};
 use crate::error::Result;
-use crate::models::event::{EventCollect, EventMissing, EventRecord, EventStrategy};
+use crate::models::event::{EventCollect, EventRecord, EventStrategy};
 
 /// 奇遇汇总查询参数。
 ///
@@ -60,39 +60,6 @@ impl EventCollectQuery {
 ///
 /// # 示例
 ///
-/// ```no_run
-/// # use jx3_api::api::event::EventMissingQuery;
-/// let query = EventMissingQuery::new().server("长安城").name("漓心");
-/// ```
-#[derive(Debug, Clone, Default, Serialize)]
-pub struct EventMissingQuery {
-    /// 服务器名称（必填）。
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub server: Option<String>,
-    /// 角色名称（必填）。
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-}
-
-impl EventMissingQuery {
-    /// 创建查询参数。
-    pub fn new() -> Self {
-        Self::default()
-    }
-
-    /// 设置服务器名称。
-    pub fn server(mut self, server: impl Into<String>) -> Self {
-        self.server = Some(server.into());
-        self
-    }
-
-    /// 设置角色名称。
-    pub fn name(mut self, name: impl Into<String>) -> Self {
-        self.name = Some(name.into());
-        self
-    }
-}
-
 /// 近期奇遇查询参数。
 ///
 /// 对应接口：`GET /event/recent`。
@@ -293,7 +260,7 @@ impl EventApi {
     ///
     /// # 参数
     ///
-    /// * `query` —— 查询参数，见 [`EventMissingQuery`]。
+    /// * `query` —— 查询参数，见 [`EventRecordsQuery`]。
     ///   `server` 与 `name` 必填，且 **`name` 是角色名**。
     ///
     /// # Errors
@@ -302,22 +269,6 @@ impl EventApi {
     ///
     /// # 示例
     ///
-    /// ```no_run
-    /// # use jx3_api::Client;
-    /// # use jx3_api::api::event::EventMissingQuery;
-    /// # async fn demo() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Client::with_token("jx3api::xxxx")?;
-    /// let query = EventMissingQuery::new().server("长安城").name("漓心");
-    /// for item in client.event().missing(&query).await? {
-    ///     println!("未触发：{}（{}）", item.name, item.r#type);
-    /// }
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub async fn missing(&self, query: &EventMissingQuery) -> Result<Vec<EventMissing>> {
-        self.inner.get("/event/missing", query).await
-    }
-
     /// 近期奇遇（VIP1）。
     ///
     /// 返回指定服务器最近触发的奇遇事件，按时间倒序排列。
@@ -391,7 +342,7 @@ impl EventApi {
     ///
     /// # 注意
     ///
-    /// 与 [`EventApi::records`] / [`EventApi::missing`] 不同，本接口的 `name`
+    /// 与 [`EventApi::records`] 不同，本接口的 `name`
     /// 表示**奇遇名称**。
     ///
     /// # Errors
