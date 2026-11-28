@@ -62,6 +62,7 @@ pub mod client;
 pub mod endpoint;
 pub mod error;
 pub mod models;
+pub mod redact;
 pub mod response;
 pub mod serde_util;
 

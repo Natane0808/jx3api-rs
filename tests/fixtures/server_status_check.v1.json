@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "detail": [
+    {
+      "lasttime": 1795661528,
+      "server": "长安城",
+      "shuttime": 1795646228,
+      "status": 1,
+      "zone": "电信区"
+    }
+  ]
+}

@@ -38,21 +38,28 @@
 新增此类「规范外接口」时请一并更新：README 的「令牌配额」小节、`TokenStats` 夹具、
 `tests/live.rs` 的线上用例。
 
-### 0.2 响应包络的两代格式
+### 0.2 响应包络的两代格式（v1 / v2）
 
-服务端在 **2026-11-20** 前后把全局包络从 `code / msg / data / time` 换成
-`status / detail`（失败时 `detail` 是错误描述字符串，成功时是业务数据），
-`time` 不再返回。SDK 在 [`client.rs`](../src/client.rs) 的 `parse_body` 里统一归一化：
+上游有两代包络，SDK 在 [`response.rs`](../src/response.rs) 的 `Envelope::from_value`
+里统一归一化，HTTP 层与 `ApiResponse` 的反序列化**共用**这一处逻辑：
 
-| 概念 | 旧包络 | 新包络 |
+| 概念 | **v1**（`www.jx3api.com` 当前线上） | **v2**（历史格式，旧夹具仍在使用） |
 | --- | --- | --- |
-| 状态码 | `code` | `status` |
-| 错误描述 | `msg` | `detail`（为字符串时） |
-| 业务数据 | `data` | `detail`（为对象 / 数组时） |
-| 服务端时间 | `time` | 无（`ApiResponse::time` 为 `0`） |
+| 形态 | `{"status":200,"detail":…}` | `{"code":200,"msg":"success","data":…,"time":…}` |
+| 状态码 | `status` | `code` |
+| 错误描述 | `detail`（为字符串时，如 `"Not Found"`） | `msg` |
+| 业务数据 | `detail`（为对象 / 数组时） | `data` |
+| 服务端时间 | 无（`ApiResponse::time` 为 `0`） | `time` |
 
-判定方式是「有 `status` 且没有 `code`」。**不要**把它改成二选一：仓库里 85 份夹具
-绝大多数是旧包络，两种形态必须长期共存。
+判定规则：**有 `status` 且无 `code` → v1；有 `code` → v2；两者都没有 → 未知包络**
+（`Error::UnexpectedEnvelope`，带脱敏片段，不猜成「业务码 0」）。
+
+**不要**把它改成二选一：仓库里 89 份夹具绝大多数是 v2，两种形态必须长期共存。
+等价性由 [`tests/envelope_equivalence.rs`](../tests/envelope_equivalence.rs) 保证——
+同一份语义数据的 `.v1.json` / `.v2.json` 必须解析出**相等**的模型。
+
+**区分「下线」与「业务错误」**：业务错误返回中文描述（`未收录`、`心法名称不正确`），
+路由级 404 固定返回英文 `Not Found`。覆盖矩阵 [`coverage.md`](coverage.md) 就是按这个规则标注的。
 
 夹具与测试的两条纪律：
 
@@ -280,6 +287,7 @@ assert_eq!(Endpoint::from_path("/role/detail"), Some(Endpoint::RoleDetail));
 | `scripts/gen_readme_table.py` | 从 `openapi/openapi.json` 生成 README 接口表；`--check README.md` 校验是否过期 |
 | `scripts/gen_endpoints.py` | 重新生成 `src/endpoint.rs` |
 | `scripts/probe_api.py` | 探测线上接口并刷新 `tests/fixtures/`（**消耗额度**，需 `JX3API_TOKEN`） |
+| `scripts/gen_coverage.py` | 消费 `cargo run --example probe -- --markdown` 的输出，生成 `docs/coverage.md` |
 | `scripts/verify_coverage.py` | 覆盖率自检：82 条路径 / 38 个域 / 夹具测试 / 残留桩 / Endpoint 表一致性；新增「每域成功夹具」与「字段级断言」启发式检查（默认 WARN，`--strict` 计入失败） |
 
 提交前跑一遍：

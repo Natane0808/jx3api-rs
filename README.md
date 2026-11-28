@@ -144,7 +144,11 @@ async fn main() -> jx3_api::Result<()> {
 
 ## 客户端配置
 
-`Client::new()` / `Client::with_token(..)` 是常用便捷入口；需要更多控制时使用 `ClientBuilder`：
+`Client::new()` / `Client::with_token(..)` 是常用便捷入口；需要更多控制时使用 `ClientBuilder`。
+
+> **基址**：默认 `https://www.jx3api.com`。历史上的 `api.jx3api.com` 已**移除 DNS 记录**，
+> 不要把它写进 `base_url`，否则会得到「域名解析失败」。令牌以 query 参数 `token` 传递
+> （`ticket` 同理），由 SDK 自动注入；`POST /token/stats` 例外——令牌放在 JSON 请求体里。
 
 ```rust
 use std::time::Duration;
@@ -728,19 +732,22 @@ cargo run --example websocket --features websocket
 ## 错误处理
 
 所有接口方法返回 [`Result<T>`](https://docs.rs/jx3-api/latest/jx3_api/type.Result.html)，
-错误类型为 [`Error`](https://docs.rs/jx3-api/latest/jx3_api/enum.Error.html)：
+错误类型为 [`Error`](https://docs.rs/jx3-api/latest/jx3_api/enum.Error.html)。
+用 [`Error::kind()`] 可以粗分类，不用穷举变体：
 
-| `Error` 变体 | 触发场景 | `code()` | `message()` |
+| `ErrorKind` | 对应变体 | 典型场景 | `message()` |
 | --- | --- | --- | --- |
-| `Error::Http(reqwest::Error)` | 连接失败、超时、TLS 等网络层错误 | `None` | 错误描述 |
-| `Error::HttpStatus { status, body }` | HTTP 状态码非 2xx，且响应体不是标准包络 | `Some(status)` | 原始响应体 |
-| `Error::Decode(serde_json::Error)` | 响应不是合法 JSON，或 `data` 与模型不匹配 | `None` | 错误描述 |
-| `Error::Encode(String)` | 查询参数序列化失败 | `None` | 错误描述 |
-| `Error::Api { code, msg, path }` | 服务端返回业务错误码（如未收录、参数错误、档位不足） | `Some(code)` | 服务端 `msg` |
-| `Error::EmptyData { path }` | 期望非空数据但 `data` 为 `null` | `None` | 错误描述 |
-| `Error::MissingToken { path }` | 该接口必须提供令牌，但客户端未配置（发请求前就返回） | `None` | 错误描述 |
+| `Network` | `Error::Network` | **域名解析失败**、连接被拒、请求超时 —— 形如「域名解析失败：api.jx3api.com」 | 中文描述 + 主机 |
+| `Network` | `Error::Http(reqwest::Error)` | 其它传输层错误（保留原始 source 链） | 错误描述 |
+| `Http` | `Error::HttpStatus` | HTTP 状态码非 2xx 且响应体不是业务包络（body 已脱敏、截断到 200 字） | 响应体片段 |
+| `Business` | `Error::Api { code, msg, path }` | 上游返回非 200 业务码（如 `404 Not Found`、`400 参数不正确`） | **上游原话，可直接上屏** |
+| `Decode` | `Error::Decode` | 响应不是合法 JSON，或字段类型与模型不符 | 错误描述 |
+| `Decode` | `Error::UnexpectedEnvelope` | 响应是 JSON 但既无 `status` 也无 `code`（带原文片段） | 片段 |
+| `Local` | `Error::MissingToken` / `EmptyData` / `Encode` | 未配置令牌、`data` 为 `null`、查询参数序列化失败 | 说明 |
 
-按业务错误与网络错误分别处理：
+辅助方法：`kind()`、`code()`、`message()`、`is_business()`、`is_dns_failure()`。
+
+业务错误与网络错误分别处理：
 
 ```rust
 use jx3_api::{Client, Error};
@@ -751,19 +758,19 @@ async fn main() -> jx3_api::Result<()> {
 
     match client.active().calendar(None).await {
         Ok(calendar) => println!("{} 大战：{}", calendar.date, calendar.war),
-        Err(Error::Api { code, msg, path }) => {
-            // 服务端明确返回的业务错误，例如参数越界、档位不足
-            eprintln!("业务错误 {code} @ {path}: {msg}");
-        }
-        Err(err) => {
-            // 网络 / 解析错误
-            eprintln!("请求失败：{err}");
-        }
+        // 上游明确拒绝：message() 是原话，可以直接展示给用户
+        Err(err) if err.is_business() => eprintln!("上游提示：{}", err.message()),
+        // 域名解析失败 / 连接失败 / 超时
+        Err(err) if err.is_dns_failure() => eprintln!("网络不通：{}", err.message()),
+        Err(err) => eprintln!("请求失败：{err}"),
     }
 
     Ok(())
 }
 ```
+
+> 令牌永远不会出现在错误信息里：响应体片段与原文片段都过
+> [`redact`](https://docs.rs/jx3-api/latest/jx3_api/redact/fn.redact.html) 掩码。
 
 服务端响应包络**有两种形态**，SDK 会自动识别，调用方不需要关心：
 
@@ -884,23 +891,29 @@ jx3-api/
 ├── scripts/                    # 维护脚本（生成文档、刷新夹具、覆盖率校验）
 │   ├── gen_readme_table.py     # 生成本 README 的接口表
 │   ├── gen_endpoints.py        # 生成 src/endpoint.rs
+│   ├── gen_coverage.py         # 生成 docs/coverage.md（消费 probe 输出）
 │   ├── probe_api.py            # 探测线上接口并刷新夹具
 │   └── verify_coverage.py      # 校验接口 / 模型覆盖率
 ├── examples/
 │   ├── basic.rs                # 免费接口
+│   ├── probe.rs                # 接口巡检：打印信封类型 + 关键字段
 │   ├── role.rs                 # 需要令牌的角色查询
 │   └── websocket.rs            # 实时事件（feature = "websocket"）
 ├── tests/
 │   ├── integration.rs          # 离线夹具校验 + #[ignore] 线上冒烟
-│   └── fixtures/               # 真实响应快照
+│   ├── envelope_equivalence.rs # v1 / v2 双信封解析等价断言
+│   ├── live.rs                 # 需凭据的真实响应测试（默认 #[ignore]）
+│   └── fixtures/               # 真实响应快照（含 <endpoint>.v1.json / .v2.json）
 ├── docs/
-│   └── CONTRIBUTIONS.md        # 模块实现约定（新增业务域必读）
+│   ├── CONTRIBUTIONS.md        # 模块实现约定（新增业务域必读）
+│   └── coverage.md             # 82 条上游路径的实测覆盖矩阵
 └── src/
     ├── lib.rs                  # crate 文档、re-export、prelude
     ├── client.rs               # Client / ClientBuilder
     ├── endpoint.rs             # Endpoint / Level 接口元数据
     ├── error.rs                # Error 枚举
-    ├── response.rs             # ApiResponse<T> 包络
+    ├── response.rs             # ApiResponse<T> 包络 / Envelope 归一化
+    ├── redact.rs               # 令牌与响应体脱敏
     ├── serde_util.rs           # 宽松反序列化工具
     ├── api/                    # 38 个业务域，每个域一个文件
     ├── models/                 # 与 api/ 一一对应的数据模型
@@ -909,15 +922,21 @@ jx3-api/
 
 ## 已知问题
 
-- **响应包络改版**：服务端在 2026-11-20 前后把包络从 `code / msg / data / time` 换成
-  `status / detail`。本版本已同时兼容两种形态（见上文「错误处理」），但仓库内的
-  OpenAPI 快照仍是旧版，接口表按该快照生成。
-- **部分路由下线**：截至 2026-11-20 实测，下列路由返回**路由级** `404 Not Found`
-  （与业务错误不同，业务错误会返回中文描述）：
-  `/home/furniture`、`/home/travel`、`/duowan/statistics`、`/tuilan/achievement`。
+接口的实测覆盖情况见 **[`docs/coverage.md`](docs/coverage.md)**（82 条路径逐条状态，
+2026-11-29 实测，可用 `cargo run --example probe` 刷新）。
+
+- **基址变迁**：`api.jx3api.com` 的 DNS 记录已**移除**（NXDOMAIN），服务只在
+  `www.jx3api.com` / `jx3api.com` 上。若你的项目把 `base_url` 写死成 `api.jx3api.com`，
+  会得到 `Error::Network { message: "域名解析失败" }` —— 去掉该配置即可（默认值就是 www）。
+- **响应包络**：线上当前是 v1 `{ "status": 200, "detail": … }`；SDK 同时兼容历史 v2
+  `{ "code", "msg", "data", "time" }`，两种形态解析结果一致（见 `tests/envelope_equivalence.rs`）。
+- **部分路由下线**（路由级 `404 Not Found`，注意业务错误会返回中文描述）：
+  `/duowan/statistics`、`/home/furniture`、`/home/travel`、
+  `/saohua/answer`、`/saohua/drink`、`/saohua/eat`。
   SDK 暂时保留这些方法，以便服务端恢复后可直接使用；若确认永久下线，可移除对应
   `src/api/*.rs` 方法、模型与 `src/endpoint.rs` 条目。
 - `/arena/*`、`/school/*` 需要推栏 ticket，`/sound/converter` 需要语音合成凭据。
+- `openapi/openapi.json` 仍是旧版快照，接口表按该快照生成。
 
 ## 更新日志
 

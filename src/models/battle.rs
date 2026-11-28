@@ -14,8 +14,10 @@ pub struct BattleRecord {
     pub accepting_name: String,
     /// 开始时间戳。
     pub start_time: i64,
-    /// 持续秒数。
+    /// 持续时间（秒）。
     pub duration_seconds: i64,
+    /// 帮战类型，例如 `野外`（上游 2026-11 起提供）。
+    pub r#type: String,
     /// 结束时间戳，进行中的帮战为 `None`。
     pub end_time: Option<i64>,
     /// 获胜帮会名称（结束后才有）。

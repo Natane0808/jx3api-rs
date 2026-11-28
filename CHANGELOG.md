@@ -5,6 +5,52 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.4.0] - 2026-11-29
+
+以「对着当前真实接口整体梳理一遍」为目标的版本。上游在这个周期里换了包络、停了子域、
+下线了若干路由，本次把解析、错误、文档与巡检工具一并补齐。
+
+### Added
+
+- **统一包络抽象** `response::Envelope`：v1（`{status, detail}`）与 v2（`{code, msg, data, time}`）
+  共用同一套归一化逻辑，HTTP 层与 [`ApiResponse`] 的反序列化都走它。
+  判定规则：有 `status` 且无 `code` → v1；有 `code` → v2；都没有 → 未知包络。
+- **`ApiResponse` 现在两种包络都能反序列化**（此前只认 v2，导致直接用 `serde_json`
+  解析 v1 夹具会失败）。
+- **错误分级**：新增 `ErrorKind`（`Network` / `Http` / `Business` / `Decode` / `Local`）
+  与 `Error::kind()`，并新增 `Error::Network { host, message }`、
+  `Error::UnexpectedEnvelope { path, snippet }`。
+  - `Error::Network` 的 `Display` / `message()` 是可直接展示的中文，
+    例如「域名解析失败：api.jx3api.com」；新增 `is_dns_failure()`。
+- **脱敏工具** `jx3_api::redact::redact`：掩码 `token=` / `ticket=` / JSON 字段 / 裸
+  `jx3api::xxxx`。响应体片段进入错误前都会先脱敏。
+- `examples/probe.rs`：一条命令巡检官网全部接口，打印信封类型、档位、状态与字段概况；
+  支持 `--all`（含 VIP）、`--markdown`（生成覆盖矩阵）、`--server` / `--name`。
+- `scripts/gen_coverage.py` + **`docs/coverage.md`**：82 条上游路径的覆盖矩阵（实测）。
+- `tests/envelope_equivalence.rs` 与 `<endpoint>.v1.json` / `.v2.json` 双信封夹具，
+  断言同一语义数据在两种信封下解析出的模型**相等**。
+
+### Changed
+
+- 未知包络（合法 JSON 但既无 `status` 也无 `code`）不再被猜成「业务码 0」，
+  改为 `Error::UnexpectedEnvelope` 并附带脱敏后的原文片段（截断 200 字）。
+- `Error::HttpStatus` 的 `body` 现在已脱敏并截断。
+- 传输层错误（连接 / DNS / 超时）从 `Error::Http(reqwest::Error)` 细化为 `Error::Network`，
+  保留原始 error 仅用于无法归类的场景。
+
+### Fixed
+
+- `CelebClub` 补充上游新增的 `穹野卫`（`CelebClub::Qyw`）——此前该参数值会被拒绝。
+- `BattleRecord` 补充上游新增的 `type` 字段（如「野外」）。
+
+### Notes / 已知问题
+
+- `api.jx3api.com` 已无 DNS 记录（NXDOMAIN），服务只在 `www.jx3api.com`；
+  默认 `base_url` 一直是 www，若项目里写死过 `api.` 子域请去掉。
+- 以下路由返回路由级 `404 Not Found`（业务错误会返回中文描述）：`/duowan/statistics`、
+  `/home/furniture`、`/home/travel`、`/saohua/answer`、`/saohua/drink`、`/saohua/eat`。
+- `/home/furniture`、`/home/travel` 这类「已下线」路径**尚未删除**，以便上游恢复后可用。
+
 ## [0.3.0] - 2026-11-20
 
 ### Fixed
@@ -117,6 +163,7 @@
 
 - 初始版本：基于旧版 `/data` 前缀 + `POST` 请求的接口封装。
 
+[0.4.0]: https://github.com/Natane0808/jx3api-rs/releases/tag/v0.4.0
 [0.3.0]: https://github.com/Natane0808/jx3api-rs/releases/tag/v0.3.0
 [0.2.1]: https://github.com/Natane0808/jx3api-rs/releases/tag/v0.2.1
 [0.2.0]: https://github.com/Natane0808/jx3api-rs/releases/tag/v0.2.0

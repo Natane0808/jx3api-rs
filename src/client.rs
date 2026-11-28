@@ -9,7 +9,8 @@ use serde::de::DeserializeOwned;
 use serde_json::Value;
 
 use crate::error::{Error, Result};
-use crate::response::ApiResponse;
+use crate::redact::redact;
+use crate::response::{ApiResponse, Envelope, snippet};
 
 /// 默认的 API 根地址。
 pub const DEFAULT_BASE_URL: &str = "https://www.jx3api.com";
@@ -186,9 +187,14 @@ impl Inner {
         &self,
         path: &str,
         query: &impl Serialize,
-    ) -> Result<Parsed> {
+    ) -> Result<Envelope> {
         let url = self.build_url(path, query)?;
-        let response = self.http.get(&url).send().await?;
+        let response = self
+            .http
+            .get(&url)
+            .send()
+            .await
+            .map_err(|err| network_error(err, &url))?;
         read_parsed(path, response).await
     }
 
@@ -201,12 +207,14 @@ impl Inner {
         path: &str,
         body: &impl Serialize,
     ) -> Result<T> {
+        let url = self.build_url_plain(path);
         let response = self
             .http
-            .post(self.build_url_plain(path))
+            .post(&url)
             .json(body)
             .send()
-            .await?;
+            .await
+            .map_err(|err| network_error(err, &url))?;
         let parsed = read_parsed(path, response).await?;
         serde_json::from_value(parsed.data).map_err(Error::from)
     }
@@ -242,38 +250,23 @@ impl Inner {
     }
 }
 
-/// 已解析的业务包络。
-///
-/// 服务端在 2026-11-20 把响应包络从 `code` / `msg` / `data` / `time` 换成了
-/// `status` / `detail`，这里把两种形态归一化后交给上层。
-#[derive(Debug, Clone)]
-pub(crate) struct Parsed {
-    /// 业务状态码：新包络取 `status`，旧包络取 `code`；`200` 表示成功。
-    pub(crate) code: i32,
-    /// 业务描述：旧包络取 `msg`；新包络失败时 `detail` 是描述字符串，此时取它。
-    pub(crate) msg: String,
-    /// 业务数据：新包络取 `detail`（成功时是对象 / 数组），旧包络取 `data`。
-    pub(crate) data: Value,
-    /// 服务端时间戳（秒）。新包络不再返回该字段，此时为 `0`。
-    pub(crate) time: i64,
-}
-
-/// 读取响应并解析包络。
-async fn read_parsed(path: &str, response: reqwest::Response) -> Result<Parsed> {
+/// 读取响应并归一化包络。
+async fn read_parsed(path: &str, response: reqwest::Response) -> Result<Envelope> {
     let status = response.status().as_u16();
     let body = response.text().await?;
     parse_body(path, status, body)
 }
 
-/// 解析响应体，兼容新旧两种包络。
+/// 解析响应体：归一化上游的两种包络，并按 [`Error`] 的类别报错。
 ///
-/// * 旧包络（2026-11 之前）：`{ "code": 200, "msg": "success", "data": …, "time": … }`
-/// * 新包络（2026-11-20 起）：`{ "status": 200, "detail": … }`，其中失败时
-///   `detail` 是错误描述字符串，成功时是业务数据。
+/// * v1（`www.jx3api.com` 当前）：`{ "status": 200, "detail": … }`
+/// * v2（历史格式）：`{ "code": 200, "msg": "success", "data": …, "time": … }`
 ///
-/// 判定方式是「有 `status` 且没有 `code`」，因此两种形态可以共存，
-/// 仓库里 84 份旧包络夹具也仍然可以解析。
-pub(crate) fn parse_body(path: &str, http_status: u16, body: String) -> Result<Parsed> {
+/// 判定规则是「有 `status` 且没有 `code` 按 v1；有 `code` 按 v2；都没有 → 未知包络」。
+/// 归一化逻辑与 [`ApiResponse`] 的反序列化共用 [`Envelope::from_value`]，两条入口语义一致。
+///
+/// 错误体一律经过 [`redact`]，保证错误里不出现明文令牌。
+pub(crate) fn parse_body(path: &str, http_status: u16, body: String) -> Result<Envelope> {
     let value: Value = match serde_json::from_str(&body) {
         Ok(value) => value,
         Err(err) => {
@@ -282,51 +275,90 @@ pub(crate) fn parse_body(path: &str, http_status: u16, body: String) -> Result<P
             }
             return Err(Error::HttpStatus {
                 status: http_status,
-                body,
+                body: redact(&snippet(&body)),
             });
         }
     };
 
-    let is_new = value.get("status").is_some() && value.get("code").is_none();
-    let code = value
-        .get(if is_new { "status" } else { "code" })
-        .and_then(Value::as_i64)
-        .unwrap_or_default() as i32;
-
-    let (msg, data, time) = if is_new {
-        let detail = value.get("detail").cloned().unwrap_or(Value::Null);
-        // 失败时 detail 是描述字符串；成功时 detail 是业务数据。
-        let msg = detail.as_str().unwrap_or_default().to_owned();
-        let data = if code == 200 { detail } else { Value::Null };
-        (msg, data, 0)
-    } else {
-        let msg = value
-            .get("msg")
-            .and_then(Value::as_str)
-            .unwrap_or_default()
-            .to_owned();
-        let data = value.get("data").cloned().unwrap_or(Value::Null);
-        let time = value
-            .get("time")
-            .and_then(Value::as_i64)
-            .unwrap_or_default();
-        (msg, data, time)
+    // json 合法但不是任何已知包络：带原文片段报错，而不是猜成「业务码 0」。
+    let Some(envelope) = Envelope::from_value(&value) else {
+        return Err(Error::UnexpectedEnvelope {
+            path: path.to_owned(),
+            snippet: redact(&snippet(&body)),
+        });
     };
 
-    if code != 200 {
+    if envelope.code != 200 {
         return Err(Error::Api {
-            code,
-            msg,
+            code: envelope.code,
+            msg: envelope.msg,
             path: path.to_owned(),
         });
     }
 
-    Ok(Parsed {
-        code,
-        msg,
-        data,
-        time,
-    })
+    Ok(envelope)
+}
+
+/// 把 reqwest 的传输层错误翻译成可读的中文 [`Error::Network`]。
+///
+/// `Display` 形如「域名解析失败：api.jx3api.com」，可直接展示给终端用户；
+/// 无法归类时退回 [`Error::Http`] 以保留原始 `source` 链。
+fn network_error(err: reqwest::Error, url: &str) -> Error {
+    let host = host_of(url);
+
+    if err.is_timeout() {
+        return Error::Network {
+            host,
+            message: "请求超时".to_owned(),
+        };
+    }
+
+    if err.is_connect() {
+        let chain = source_chain(&err);
+        let message = if chain.contains("dns")
+            || chain.contains("lookup address")
+            || chain.contains("name or service not known")
+            || chain.contains("nodename nor servname")
+        {
+            "域名解析失败"
+        } else {
+            "连接失败"
+        };
+        return Error::Network {
+            host,
+            message: message.to_owned(),
+        };
+    }
+
+    if err.is_request() {
+        return Error::Network {
+            host,
+            message: "请求发送失败".to_owned(),
+        };
+    }
+
+    Error::Http(err)
+}
+
+/// 把错误及其 `source` 链拼成小写文本，便于做关键字判断。
+fn source_chain(err: &reqwest::Error) -> String {
+    let mut text = String::new();
+    let mut current: Option<&(dyn std::error::Error + 'static)> = Some(err);
+    while let Some(item) = current {
+        text.push_str(&item.to_string());
+        text.push(' ');
+        current = item.source();
+    }
+    text.to_ascii_lowercase()
+}
+
+/// 从 URL 里取出主机（含端口），用于错误信息。
+fn host_of(url: &str) -> String {
+    let rest = url.split_once("://").map_or(url, |(_, rest)| rest);
+    rest.split(['/', '?', '#'])
+        .next()
+        .unwrap_or_default()
+        .to_owned()
 }
 
 fn push_pair(query: &mut String, key: &str, value: &str) {
@@ -576,5 +608,53 @@ mod tests {
         let body = r#"{"status":200,"detail":null}"#;
         let parsed = parse_body("/x", 200, body.to_owned()).expect("应解析成功");
         assert_eq!(parsed.data, Value::Null);
+    }
+
+    #[test]
+    fn unknown_envelope_maps_to_unexpected_envelope() {
+        // 合法 JSON，但没有 status 也没有 code：不能猜成「业务码 0」。
+        match parse_body("/x", 200, r#"{"hello":"world"}"#.to_owned()) {
+            Err(err @ Error::UnexpectedEnvelope { .. }) => {
+                assert_eq!(err.kind(), crate::error::ErrorKind::Decode);
+                assert!(err.to_string().contains("hello"), "{err}");
+            }
+            other => panic!("应映射为 UnexpectedEnvelope，实际 {other:?}"),
+        }
+    }
+
+    #[test]
+    fn http_status_body_is_redacted_and_truncated() {
+        let long = "x".repeat(400);
+        let body = format!(r#"<html>token=jx3api::secret123 {long}</html>"#);
+        match parse_body("/x", 502, body) {
+            Err(Error::HttpStatus { status, body }) => {
+                assert_eq!(status, 502);
+                assert!(!body.contains("secret123"), "响应体应脱敏：{body}");
+                assert!(body.chars().count() <= 201, "响应体应截断：{body}");
+            }
+            other => panic!("应映射为 HttpStatus，实际 {other:?}"),
+        }
+    }
+
+    #[test]
+    fn host_of_extracts_host_and_port() {
+        assert_eq!(host_of("https://www.jx3api.com/a/b?c=1"), "www.jx3api.com");
+        assert_eq!(host_of("http://127.0.0.1:8080/x"), "127.0.0.1:8080");
+        assert_eq!(host_of("https://api.jx3api.com"), "api.jx3api.com");
+        assert_eq!(host_of("not-a-url"), "not-a-url");
+    }
+
+    #[test]
+    fn error_display_never_leaks_token() {
+        // 业务错误 / 未知包络 / HTTP 错误路径里的文本都应已脱敏。
+        let err = Error::Api {
+            code: 404,
+            msg: "Not Found".into(),
+            path: "/server/status".into(),
+        };
+        assert!(!err.to_string().contains("jx3api::"));
+
+        let masked = crate::redact::redact("https://h/p?token=jx3api::abcdef123456&a=1");
+        assert!(!masked.contains("abcdef123456"), "{masked}");
     }
 }

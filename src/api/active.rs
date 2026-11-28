@@ -121,11 +121,11 @@ impl ActiveApi {
 
     /// 地图活动（行侠事件）。
     ///
-    /// 返回楚天社 / 云从社 / 披风会接下来 10 条排期。
+    /// 返回楚天社 / 云从社 / 披风会 / 穹野卫接下来 10 条排期。
     ///
     /// # 参数
     ///
-    /// * `name` —— 事件名称，可取 [`CelebClub`] 中的三种社团。
+    /// * `name` —— 事件名称，可取 [`CelebClub`] 中的四种社团（上游 2026-11 起新增 `穹野卫`）。
     ///
     /// # Errors
     ///
@@ -162,6 +162,8 @@ pub enum CelebClub {
     Ycs,
     /// 披风会。
     Pfh,
+    /// 穹野卫。
+    Qyw,
 }
 
 impl CelebClub {
@@ -171,6 +173,7 @@ impl CelebClub {
             CelebClub::Cts => "楚天社",
             CelebClub::Ycs => "云从社",
             CelebClub::Pfh => "披风会",
+            CelebClub::Qyw => "穹野卫",
         }
     }
 
@@ -181,12 +184,18 @@ impl CelebClub {
             "楚天社" => Some(CelebClub::Cts),
             "云从社" => Some(CelebClub::Ycs),
             "披风会" => Some(CelebClub::Pfh),
+            "穹野卫" => Some(CelebClub::Qyw),
             _ => None,
         }
     }
 
     /// 全部社团。
-    pub const ALL: &'static [CelebClub] = &[CelebClub::Cts, CelebClub::Ycs, CelebClub::Pfh];
+    pub const ALL: &'static [CelebClub] = &[
+        CelebClub::Cts,
+        CelebClub::Ycs,
+        CelebClub::Pfh,
+        CelebClub::Qyw,
+    ];
 }
 
 impl std::fmt::Display for CelebClub {

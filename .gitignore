@@ -24,3 +24,6 @@ target
 # Python 缓存
 __pycache__/
 *.pyc
+
+# 本地 Agent 记忆目录（不属于 crate）
+.mnemon/

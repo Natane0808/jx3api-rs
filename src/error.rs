@@ -3,17 +3,48 @@
 /// 本 crate 统一使用的 `Result` 别名。
 pub type Result<T, E = Error> = std::result::Result<T, E>;
 
+/// 错误的粗分类，便于调用方按类处理而不必穷举变体。
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum ErrorKind {
+    /// 网络层失败：连接被拒、域名解析失败、超时。
+    Network,
+    /// HTTP 状态码异常（非 2xx，且响应体不是业务包络）。
+    Http,
+    /// 上游业务错误：`status` / `code` 不为 `200`；`message()` 可直接展示给用户。
+    Business,
+    /// 解析失败：非法 JSON、未知包络、字段类型与模型不符。
+    Decode,
+    /// 本地校验失败：缺少令牌、空数据、查询参数序列化失败。
+    Local,
+}
+
 /// SDK 返回的错误。
 ///
-/// 分为三类：
+/// 按 [`ErrorKind`] 分为五类：
 ///
-/// * [`Error::Http`] / [`Error::HttpStatus`] —— 网络层或 HTTP 状态码异常；
-/// * [`Error::Decode`] / [`Error::Encode`] —— 序列化、反序列化失败；
-/// * [`Error::Api`] —— 服务端正常返回但业务码不为 `200`（例如「未收录」「参数不正确」）。
+/// * [`ErrorKind::Network`] —— [`Error::Network`] / [`Error::Http`]；
+/// * [`ErrorKind::Http`] —— [`Error::HttpStatus`]；
+/// * [`ErrorKind::Business`] —— [`Error::Api`]（`message()` 是上游原话，可直接上屏）；
+/// * [`ErrorKind::Decode`] —— [`Error::Decode`] / [`Error::UnexpectedEnvelope`]；
+/// * [`ErrorKind::Local`] —— [`Error::MissingToken`] / [`Error::EmptyData`] / [`Error::Encode`]。
+///
+/// 所有 `Display` 都保证**不含明文令牌**（构造时已用
+/// [`redact`](crate::redact) 处理响应体片段）。
 #[derive(Debug, thiserror::Error)]
 #[non_exhaustive]
 pub enum Error {
-    /// HTTP 请求失败（连接、超时等）。
+    /// 网络层失败：连接被拒、域名解析失败、超时等。
+    ///
+    /// `message` 是可直接展示的中文描述，`host` 是目标主机。
+    #[error("{message}：{host}")]
+    Network {
+        /// 目标主机（例如 `api.jx3api.com`）。
+        host: String,
+        /// 中文描述，例如「域名解析失败」「连接被拒绝」「请求超时」。
+        message: String,
+    },
+
+    /// HTTP 请求失败（未能归类到 [`Error::Network`] 的传输层错误）。
     #[error("HTTP 请求失败: {0}")]
     Http(#[from] reqwest::Error),
 
@@ -22,13 +53,22 @@ pub enum Error {
     HttpStatus {
         /// HTTP 状态码。
         status: u16,
-        /// 原始响应体。
+        /// 原始响应体（已脱敏、已截断）。
         body: String,
     },
 
-    /// 响应体不是合法 JSON，或 `data` 字段与期望的类型不匹配。
+    /// 响应体不是合法 JSON，或字段与期望的类型不匹配。
     #[error("响应解析失败: {0}")]
     Decode(#[from] serde_json::Error),
+
+    /// 响应体是合法 JSON，但既没有 `status` 也没有 `code`，无法识别为任何包络。
+    #[error("接口 [{path}] 的响应不是已知的包络格式：{snippet}")]
+    UnexpectedEnvelope {
+        /// 接口路径。
+        path: String,
+        /// 响应体片段（已脱敏、已截断到 200 字）。
+        snippet: String,
+    },
 
     /// 查询参数序列化失败。
     #[error("查询参数序列化失败: {0}")]
@@ -39,7 +79,7 @@ pub enum Error {
     Api {
         /// 业务错误码，非 200。
         code: i32,
-        /// 服务端错误描述。
+        /// 服务端错误描述（上游原话，可直接展示）。
         msg: String,
         /// 出错的接口路径。
         path: String,
@@ -62,6 +102,19 @@ pub enum Error {
 }
 
 impl Error {
+    /// 错误的粗分类。
+    pub fn kind(&self) -> ErrorKind {
+        match self {
+            Error::Network { .. } | Error::Http(_) => ErrorKind::Network,
+            Error::HttpStatus { .. } => ErrorKind::Http,
+            Error::Api { .. } => ErrorKind::Business,
+            Error::Decode(_) | Error::UnexpectedEnvelope { .. } => ErrorKind::Decode,
+            Error::Encode(_) | Error::EmptyData { .. } | Error::MissingToken { .. } => {
+                ErrorKind::Local
+            }
+        }
+    }
+
     /// 取得业务错误码；网络层错误没有业务码时返回 `None`。
     pub fn code(&self) -> Option<i32> {
         match self {
@@ -71,13 +124,28 @@ impl Error {
         }
     }
 
-    /// 取得服务端返回的错误描述；非服务端错误时返回错误自身的描述。
+    /// 取得可直接展示给用户的中文描述。
+    ///
+    /// * 业务错误 → 上游原话（例如 `Not Found` / `令牌不存在`）；
+    /// * 网络错误 → 「域名解析失败 / 连接被拒绝 / 请求超时」等；
+    /// * 其余 → 错误自身的 `Display`。
     pub fn message(&self) -> String {
         match self {
             Error::Api { msg, .. } => msg.clone(),
+            Error::Network { message, host } => format!("{message}：{host}"),
             Error::HttpStatus { body, .. } => body.clone(),
             other => other.to_string(),
         }
+    }
+
+    /// 是否为「上游明确拒绝」类错误（可用于决定是否给用户看原话）。
+    pub fn is_business(&self) -> bool {
+        matches!(self, Error::Api { .. })
+    }
+
+    /// 是否为域名解析失败。
+    pub fn is_dns_failure(&self) -> bool {
+        matches!(self, Error::Network { message, .. } if message.contains("域名解析失败"))
     }
 }
 
@@ -94,7 +162,44 @@ mod tests {
         };
         assert_eq!(err.code(), Some(400));
         assert_eq!(err.message(), "参数不正确");
+        assert!(err.is_business());
+        assert_eq!(err.kind(), ErrorKind::Business);
         assert!(err.to_string().contains("/active/calendar"));
+    }
+
+    #[test]
+    fn network_error_message_is_displayable_chinese() {
+        let err = Error::Network {
+            host: "api.jx3api.com".into(),
+            message: "域名解析失败".into(),
+        };
+        assert_eq!(err.message(), "域名解析失败：api.jx3api.com");
+        assert!(err.is_dns_failure());
+        assert_eq!(err.kind(), ErrorKind::Network);
+        assert_eq!(err.code(), None);
+        // Display 与 message() 一致，可直接上屏
+        assert_eq!(err.to_string(), "域名解析失败：api.jx3api.com");
+    }
+
+    #[test]
+    fn kinds_are_graded() {
+        assert_eq!(Error::Encode("boom".into()).kind(), ErrorKind::Local);
+        assert_eq!(
+            Error::HttpStatus {
+                status: 502,
+                body: "<html/>".into()
+            }
+            .kind(),
+            ErrorKind::Http
+        );
+        assert_eq!(
+            Error::UnexpectedEnvelope {
+                path: "/x".into(),
+                snippet: "{}".into()
+            }
+            .kind(),
+            ErrorKind::Decode
+        );
     }
 
     #[test]
