@@ -27,6 +27,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let all = args.iter().any(|a| a == "--all");
     let markdown = args.iter().any(|a| a == "--markdown");
+    let only: Option<String> = args
+        .iter()
+        .position(|a| a == "--only")
+        .and_then(|i| args.get(i + 1))
+        .cloned();
     let value_of = |flag: &str| -> Option<String> {
         args.iter()
             .position(|a| a == flag)
@@ -98,6 +103,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             _ => "VIP2",
         };
 
+        if let Some(filter) = &only {
+            if !path.contains(filter.as_str()) {
+                continue;
+            }
+        }
+
         // 免费档不需要令牌；VIP 档只有 --all + 有令牌时才探测
         if level > 0 && !use_token {
             skipped += 1;
@@ -112,15 +123,22 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             continue;
         }
 
-        let query = match build_query(get, &placeholders) {
+        let mut query = match build_query(get, &placeholders) {
             Ok(query) => query,
             Err(missing) => {
-                skipped += 1;
-                emit(markdown, path, level_name, "未探测", "-", &missing);
-                continue;
+                // 预设里可能已经提供了该必填参数
+                if preset_for(path).is_empty() {
+                    skipped += 1;
+                    emit(markdown, path, level_name, "未探测", "-", &missing);
+                    continue;
+                }
+                Vec::new()
             }
         };
-
+        for (key, value) in preset_for(path) {
+            query.retain(|(k, _)| k != key);
+            query.push(((*key).to_owned(), (*value).to_owned()));
+        }
         match client.request::<Value>(path, &query).await {
             Ok(response) => {
                 ok += 1;
@@ -165,6 +183,80 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
+/// 每个接口的补充参数：让巡检拿到「成功响应」而不是「参数不正确」。
+///
+/// 值都是公开的游戏词汇（区服 / 心法 / 物品 / 榜单名），不含个人数据。
+const PRESETS: &[(&str, &[(&str, &str)])] = &[
+    ("/active/celebs", &[("name", "楚天社")]),
+    ("/exam/search", &[("subject", "古琴"), ("limit", "3")]),
+    ("/food/list", &[("name", "花间游")]),
+    ("/home/flower", &[("name", "绣球花"), ("server", "长安城")]),
+    ("/school/matrix", &[("kungfu", "花间游")]),
+    ("/school/skills", &[("kungfu", "花间游")]),
+    ("/school/talent", &[("kungfu", "花间游")]),
+    ("/trial/bosses", &[("floor", "20")]),
+    ("/rank/trials", &[("kungfu", "花间游")]),
+    (
+        "/rank/records",
+        &[("name", "老江湖五十强"), ("server", "长安城")],
+    ),
+    (
+        "/rank/guild",
+        &[("name", "本周浩气五十强"), ("server", "长安城")],
+    ),
+    ("/rank/castle", &[("name", "不空关"), ("server", "长安城")]),
+    (
+        "/rank/battle",
+        &[("name", "绝境名士录"), ("server", "长安城")],
+    ),
+    (
+        "/rank/jianghu",
+        &[("name", "江湖浪客榜"), ("server", "长安城")],
+    ),
+    (
+        "/trade/item/records",
+        &[("name", "金发·溶金卷波"), ("server", "长安城")],
+    ),
+    ("/trade/item/search", &[("name", "蝶金")]),
+    ("/trade/records", &[("name", "蝶金"), ("server", "长安城")]),
+    (
+        "/trade/manufacture",
+        &[("name", "蝶金"), ("server", "长安城")],
+    ),
+    ("/trade/wanbaolou", &[("id", "10001")]),
+    ("/tieba/random", &[("tags", "818"), ("limit", "3")]),
+    (
+        "/tieba/item/records",
+        &[("name", "金发·溶金卷波"), ("server", "长安城")],
+    ),
+    ("/tieba/item/sales", &[("name", "金发·溶金卷波")]),
+    ("/event/statistics", &[("name", "黑白路")]),
+    ("/event/strategy", &[("name", "黑白路")]),
+    ("/fraud/detail", &[("uid", "1000001")]),
+    (
+        "/calcd/detail",
+        &[
+            ("server", "长安城"),
+            ("kungfu", "花间游"),
+            ("type", "秘境挑战"),
+            ("name", "漓心"),
+        ],
+    ),
+    (
+        "/calcd/records",
+        &[("server", "长安城"), ("kungfu", "花间游"), ("name", "漓心")],
+    ),
+    ("/role/achievement", &[("class", "1"), ("class_", "1")]),
+];
+
+/// 取某路径的预设参数。
+fn preset_for(path: &str) -> &'static [(&'static str, &'static str)] {
+    PRESETS
+        .iter()
+        .find(|(p, _)| *p == path)
+        .map(|(_, params)| *params)
+        .unwrap_or(&[])
+}
 /// 按需打印一行（文本或 Markdown）。
 fn emit(markdown: bool, path: &str, level: &str, status: &str, envelope: &str, note: &str) {
     if markdown {
