@@ -123,6 +123,9 @@ impl ActiveApi {
     ///
     /// 返回楚天社 / 云从社 / 披风会 / 穹野卫接下来 10 条排期。
     ///
+    /// 上游在「当前没有排期」时返回 `detail: null`，此时得到**空 `Vec`**
+    /// （不是错误），调用方可直接按「暂无排期」渲染。
+    ///
     /// # 参数
     ///
     /// * `name` —— 事件名称，可取 [`CelebClub`] 中的四种社团（上游 2026-11 起新增 `穹野卫`）。
@@ -147,7 +150,7 @@ impl ActiveApi {
     /// ```
     pub async fn celebs(&self, name: impl AsRef<str>) -> Result<Vec<ActiveCelebs>> {
         let query = vec![("name", name.as_ref().to_owned())];
-        self.inner.get("/active/celebs", &query).await
+        self.inner.get_list("/active/celebs", &query).await
     }
 }
 

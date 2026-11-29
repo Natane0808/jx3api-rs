@@ -33,15 +33,19 @@ pub enum ErrorKind {
 #[derive(Debug, thiserror::Error)]
 #[non_exhaustive]
 pub enum Error {
-    /// 网络层失败：连接被拒、域名解析失败、超时等。
+    /// 网络层失败：连接被拒、域名解析失败、超时、证书校验失败等。
     ///
-    /// `message` 是可直接展示的中文描述，`host` 是目标主机。
-    #[error("{message}：{host}")]
+    /// `message` 是可直接展示的中文分类（例如「域名解析失败」「证书校验失败」），
+    /// `host` 是目标主机，`detail` 是**已脱敏**的底层原因（来自 reqwest / TLS 的
+    /// `source` 链，便于排障；可能为 `None`）。
+    #[error("{message}：{host}{}", detail.as_deref().map(|d| format!("（{d}）")).unwrap_or_default())]
     Network {
         /// 目标主机（例如 `api.jx3api.com`）。
         host: String,
-        /// 中文描述，例如「域名解析失败」「连接被拒绝」「请求超时」。
+        /// 中文描述，例如「域名解析失败」「证书校验失败」「请求超时」。
         message: String,
+        /// 底层原因（已脱敏、已截断）。用于排障，不保证稳定格式。
+        detail: Option<String>,
     },
 
     /// HTTP 请求失败（未能归类到 [`Error::Network`] 的传输层错误）。
@@ -132,7 +136,14 @@ impl Error {
     pub fn message(&self) -> String {
         match self {
             Error::Api { msg, .. } => msg.clone(),
-            Error::Network { message, host } => format!("{message}：{host}"),
+            Error::Network {
+                message,
+                host,
+                detail,
+            } => match detail {
+                Some(detail) => format!("{message}：{host}（{detail}）"),
+                None => format!("{message}：{host}"),
+            },
             Error::HttpStatus { body, .. } => body.clone(),
             other => other.to_string(),
         }
@@ -146,6 +157,19 @@ impl Error {
     /// 是否为域名解析失败。
     pub fn is_dns_failure(&self) -> bool {
         matches!(self, Error::Network { message, .. } if message.contains("域名解析失败"))
+    }
+
+    /// 是否为 TLS / 证书问题（证书库读不到、根证书不匹配、握手失败）。
+    pub fn is_tls_failure(&self) -> bool {
+        matches!(self, Error::Network { message, .. } if message.contains("证书") || message.contains("TLS"))
+    }
+
+    /// 底层原因（已脱敏）；非 [`Error::Network`] 时返回 `None`。
+    pub fn detail(&self) -> Option<&str> {
+        match self {
+            Error::Network { detail, .. } => detail.as_deref(),
+            _ => None,
+        }
     }
 }
 
@@ -172,6 +196,7 @@ mod tests {
         let err = Error::Network {
             host: "api.jx3api.com".into(),
             message: "域名解析失败".into(),
+            detail: None,
         };
         assert_eq!(err.message(), "域名解析失败：api.jx3api.com");
         assert!(err.is_dns_failure());
@@ -179,6 +204,23 @@ mod tests {
         assert_eq!(err.code(), None);
         // Display 与 message() 一致，可直接上屏
         assert_eq!(err.to_string(), "域名解析失败：api.jx3api.com");
+        assert!(err.detail().is_none());
+    }
+
+    #[test]
+    fn network_detail_is_exposed_and_redacted_by_construction() {
+        let err = Error::Network {
+            host: "www.jx3api.com".into(),
+            message: "证书校验失败".into(),
+            detail: Some("invalid peer certificate: UnknownIssuer".into()),
+        };
+        assert!(err.is_tls_failure());
+        assert!(!err.is_dns_failure());
+        assert_eq!(
+            err.detail(),
+            Some("invalid peer certificate: UnknownIssuer")
+        );
+        assert!(err.to_string().contains("UnknownIssuer"));
     }
 
     #[test]

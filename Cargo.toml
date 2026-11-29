@@ -1,6 +1,6 @@
 [package]
 name = "jx3-api"
-version = "0.5.0"
+version = "0.6.0"
 edition = "2024"
 rust-version = "1.85"
 description = "JX3API（剑网3 官方数据接口 https://www.jx3api.com）的 Rust SDK"
@@ -51,8 +51,15 @@ default = ["rustls-tls"]
 # 系统 TLS 实现（Windows = schannel，Linux = OpenSSL，macOS = Security.framework）。
 # 若与 `rustls-tls` 同时启用，以 native-tls 为准（与 tokio-tungstenite 的优先级一致）。
 native-tls = ["reqwest/native-tls", "tokio-tungstenite?/native-tls"]
-# 纯 Rust TLS 实现（ring 作为加密后端），读取操作系统根证书。
-# 不依赖 schannel / OpenSSL，便于静态链接与无系统证书库的环境。
-rustls-tls = ["reqwest/rustls-tls-native-roots", "tokio-tungstenite?/rustls-tls-native-roots"]
+# 纯 Rust TLS 实现（ring 作为加密后端），内置 Mozilla 根证书（webpki-roots）。
+# 不读取系统证书库，因此不受「证书库读不到（os error 5）」影响，行为可预测，
+# 也不依赖 schannel / OpenSSL，便于静态链接。
+rustls-tls = ["reqwest/rustls-tls-webpki-roots", "tokio-tungstenite?/rustls-tls-webpki-roots"]
+# 可选：改用操作系统根证书（企业内网 CA / 代理中间人场景需要）。与 `rustls-tls`
+# 同时启用时由 reqwest 选择 native roots。
+rustls-tls-native-roots = [
+  "reqwest/rustls-tls-native-roots",
+  "tokio-tungstenite?/rustls-tls-native-roots",
+]
 # 启用 WebSocket 实时事件推送客户端
 websocket = ["dep:futures-util", "dep:tokio", "dep:tokio-tungstenite"]

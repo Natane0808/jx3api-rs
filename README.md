@@ -57,7 +57,7 @@ cargo add jx3-api --features websocket
 
 ```toml
 [dependencies]
-jx3-api = "0.3"
+jx3-api = "0.6"
 # 需要实时事件时启用：
 # jx3-api = { version = "0.3", features = ["websocket"] }
 ```
@@ -71,13 +71,14 @@ HTTP 与 WebSocket 使用同一个后端。
 
 ```toml
 [dependencies]
-jx3-api = { version = "0.3", default-features = false, features = ["native-tls"] }
+jx3-api = { version = "0.6", default-features = false, features = ["native-tls"] }
 ```
 
 | feature | 说明 |
 | --- | --- |
-| `rustls-tls`（默认） | 纯 Rust；无需系统 OpenSSL，便于静态链接；不经过 schannel，沙箱/受限环境更稳 |
-| `native-tls` | 系统实现；需要系统 OpenSSL 头文件（Linux 编译需 `libssl-dev`） |
+| `rustls-tls`（默认） | 纯 Rust + **内置 Mozilla 根证书**（webpki-roots）；不读系统证书库，因此不会因「证书库不可读（os error 5）」失败；便于静态链接 |
+| `rustls-tls-native-roots` | 纯 Rust + **操作系统根证书**；企业内网 CA / 代理中间人场景需要 |
+| `native-tls` | 系统实现（schannel / OpenSSL / Security.framework）；Linux 编译需 `libssl-dev` |
 
 > 两个 feature 同时启用时（例如 `--all-features`）以 `native-tls` 为准，与 `tokio-tungstenite`
 > 的优先级保持一致，避免 HTTP 与 WebSocket 分叉。
@@ -744,7 +745,7 @@ cargo run --example websocket --features websocket
 
 | `ErrorKind` | 对应变体 | 典型场景 | `message()` |
 | --- | --- | --- | --- |
-| `Network` | `Error::Network` | **域名解析失败**、连接被拒、请求超时 —— 形如「域名解析失败：api.jx3api.com」 | 中文描述 + 主机 |
+| `Network` | `Error::Network { host, message, detail }` | **域名解析失败 / 证书校验失败 / 连接被拒绝 / 请求超时**；`detail` 保留**已脱敏**的底层原因，`is_dns_failure()` / `is_tls_failure()` 可直接判断 | 中文描述 + 主机（+ 原因） |
 | `Network` | `Error::Http(reqwest::Error)` | 其它传输层错误（保留原始 source 链） | 错误描述 |
 | `Http` | `Error::HttpStatus` | HTTP 状态码非 2xx 且响应体不是业务包络（body 已脱敏、截断到 200 字） | 响应体片段 |
 | `Business` | `Error::Api { code, msg, path }` | 上游返回非 200 业务码（如 `404 Not Found`、`400 参数不正确`） | **上游原话，可直接上屏** |

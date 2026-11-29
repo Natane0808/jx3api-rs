@@ -17,7 +17,7 @@
 | 档位 | `x-level`：`0` = 免费 / `1` = VIP1 / `2` = VIP2，与 [`Level`](../src/endpoint.rs) 对应 |
 | WebSocket | `wss://socket.nicemoe.cn`，消息 `{ "action": <整数>, "status": ..., "detail": {...} }` |
 | 计费 | 每次 HTTP 请求消耗 `each` 次额度（服务端 2026-11-20 起不再下发 `each`，按 1 计）；`POST /token/stats` 本身不扣次数 |
-| TLS | 由 crate 的 `rustls-tls`（默认）/ `native-tls` feature 选择，两者同时启用时以 native-tls 为准 |
+| TLS | `rustls-tls`（默认，**webpki 内置根证书**）/ `rustls-tls-native-roots`（系统证书库）/ `native-tls`；同时启用时以 native-tls 为准 |
 
 > 历史坑：旧版本仓库用的是 `https://www.jx3api.com/data` + POST body，该路径**已全部失效**
 > （服务端返回 `404 请求的路径 [App.Data.Xxx] 不存在`）。当前实现严格按官方 OpenAPI 重写。

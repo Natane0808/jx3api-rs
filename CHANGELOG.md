@@ -5,6 +5,37 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.6.0] - 2026-11-29
+
+修复下游（`daoxiang-backend`）在 0.5.0 落地时反馈的两个问题。
+
+### Fixed
+
+- **默认 TLS 根证书改为内置 webpki-roots**：`rustls-tls` 之前用
+  `reqwest/rustls-tls-native-roots`，在部分 Windows 环境读不到系统证书库
+  （`failed to open current user certificate store: 拒绝访问 (os error 5)`，
+  加载 0 张证书），表现为所有 HTTPS 请求 `UnknownIssuer`。
+  现在默认读取**内置 Mozilla 根证书**，不依赖系统证书库，行为可预测。
+  需要在企业内网 CA / 代理中间人环境下使用系统证书库的，可显式启用新 feature
+  `rustls-tls-native-roots`。
+- **`Error::Network` 保留底层原因**：新增 `detail: Option<String>`（来自 reqwest /
+  TLS 的 `source` 链，**已脱敏、截断 200 字**），并细分 `message`：
+  「域名解析失败」/「证书校验失败」/「证书校验失败（系统证书库不可读）」/
+  「连接被拒绝」/「连接失败」/「请求超时」。新增 `Error::detail()` 与
+  `Error::is_tls_failure()`；`Display` / `message()` 都会带上原因。
+  下游不必再开 `RUST_LOG=rustls=trace` 才能定位证书问题。
+- **`/active/celebs` 的 `detail: null` 视为空列表**：上游在「当前没有排期」时返回
+  `{"status":200,"detail":null}`，此前会变成 `Error::Decode`（下游只能回 502）。
+  新增内部 `Inner::get_list`（`null` → 空 `Vec`），`celebs` 已改用它；
+  返回类型仍是 `Vec<ActiveCelebs>`，调用方无需改动。
+
+### Changed（破坏性）
+
+- `Error::Network` 增加字段 `detail`：使用结构体字面量构造或穷尽匹配该变体需要补字段
+  （`Error` 本身仍是 `#[non_exhaustive]`）。
+- 默认 feature `rustls-tls` 的根证书来源由「系统」改为「内置 webpki」。
+  下游若曾为共用 `reqwest` 手动开 `rustls-tls-webpki-roots` 作为绕法，现在可以删掉。
+
 ## [0.5.0] - 2026-11-29
 
 对齐 **2026-11 版官方规范**（`openapi/openapi.json` 已更新：82 → 85 条路径）。上游这个周期
@@ -212,6 +243,7 @@
 
 - 初始版本：基于旧版 `/data` 前缀 + `POST` 请求的接口封装。
 
+[0.6.0]: https://github.com/Natane0808/jx3api-rs/releases/tag/v0.6.0
 [0.5.0]: https://github.com/Natane0808/jx3api-rs/releases/tag/v0.5.0
 [0.4.0]: https://github.com/Natane0808/jx3api-rs/releases/tag/v0.4.0
 [0.3.0]: https://github.com/Natane0808/jx3api-rs/releases/tag/v0.3.0

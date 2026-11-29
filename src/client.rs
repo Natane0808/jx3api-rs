@@ -182,6 +182,20 @@ impl Inner {
         serde_json::from_value(parsed.data).map_err(Error::from)
     }
 
+    /// 发起 GET 请求并按**列表**解析 `data`。
+    ///
+    /// 与 [`Inner::get`] 的区别：`data` 为 `null` 时视为「空列表」而不是解析错误。
+    /// 上游在「当前没有排期 / 记录」时会返回 `{"status":200,"detail":null}`，
+    /// 这属于正常空态，不应让调用方看到 `Error::Decode`。
+    pub(crate) async fn get_list<T: DeserializeOwned>(
+        &self,
+        path: &str,
+        query: &impl Serialize,
+    ) -> Result<Vec<T>> {
+        let parsed = self.request_parsed(path, query).await?;
+        null_to_empty(parsed.data)
+    }
+
     /// 发起 GET 请求并返回已解析的业务包络。
     pub(crate) async fn request_parsed(
         &self,
@@ -320,42 +334,88 @@ pub(crate) fn parse_body(path: &str, http_status: u16, body: String) -> Result<E
 /// 无法归类时退回 [`Error::Http`] 以保留原始 `source` 链。
 fn network_error(err: reqwest::Error, url: &str) -> Error {
     let host = host_of(url);
+    let chain = source_chain(&err);
+    let detail = Some(redact(&snippet(chain.trim())));
+
+    let classify = |message: &str| Error::Network {
+        host: host.clone(),
+        message: message.to_owned(),
+        detail: detail.clone(),
+    };
 
     if err.is_timeout() {
-        return Error::Network {
-            host,
-            message: "请求超时".to_owned(),
+        return classify("请求超时");
+    }
+
+    if is_tls_failure(&chain) {
+        // 证书库读不到 / 根证书不匹配 / 握手失败 —— 下游最需要区分的场景
+        let message = if chain.contains("certificate store")
+            || chain.contains("certificate_store")
+            || chain.contains("os error 5")
+        {
+            "证书校验失败（系统证书库不可读）"
+        } else {
+            "证书校验失败"
         };
+        return classify(message);
     }
 
     if err.is_connect() {
-        let chain = source_chain(&err);
-        let message = if chain.contains("dns")
-            || chain.contains("lookup address")
-            || chain.contains("name or service not known")
-            || chain.contains("nodename nor servname")
-        {
+        let message = if is_dns_failure(&chain) {
             "域名解析失败"
+        } else if chain.contains("refused") {
+            "连接被拒绝"
         } else {
             "连接失败"
         };
-        return Error::Network {
-            host,
-            message: message.to_owned(),
-        };
+        return classify(message);
     }
 
     if err.is_request() {
-        return Error::Network {
-            host,
-            message: "请求发送失败".to_owned(),
-        };
+        return classify("请求发送失败");
     }
 
     Error::Http(err)
 }
 
-/// 把错误及其 `source` 链拼成小写文本，便于做关键字判断。
+/// 关键字判断：是否域名解析失败。
+fn is_dns_failure(chain: &str) -> bool {
+    let chain = chain.to_ascii_lowercase();
+    [
+        "dns",
+        "lookup address",
+        "name or service not known",
+        "nodename nor servname",
+        "no address found",
+    ]
+    .iter()
+    .any(|needle| chain.contains(needle))
+}
+
+/// 关键字判断：是否 TLS / 证书问题。
+fn is_tls_failure(chain: &str) -> bool {
+    let chain = chain.to_ascii_lowercase();
+    [
+        "certificate",
+        "unknownissuer",
+        "invalid peer certificate",
+        "handshake",
+        "tls alert",
+        "certificate store",
+    ]
+    .iter()
+    .any(|needle| chain.contains(needle))
+}
+
+/// 把可能为 `null` 的 JSON 数据解析成列表：`null` → 空列表。
+fn null_to_empty<T: DeserializeOwned>(data: Value) -> Result<Vec<T>> {
+    if data.is_null() {
+        return Ok(Vec::new());
+    }
+    serde_json::from_value(data).map_err(Error::from)
+}
+
+/// 把错误及其 `source` 链拼成一段文本，便于判断与展示。
 fn source_chain(err: &reqwest::Error) -> String {
     let mut text = String::new();
     let mut current: Option<&(dyn std::error::Error + 'static)> = Some(err);
@@ -364,7 +424,7 @@ fn source_chain(err: &reqwest::Error) -> String {
         text.push(' ');
         current = item.source();
     }
-    text.to_ascii_lowercase()
+    text.trim().to_owned()
 }
 
 /// 从 URL 里取出主机（含端口），用于错误信息。
@@ -671,5 +731,51 @@ mod tests {
 
         let masked = crate::redact::redact("https://h/p?token=jx3api::abcdef123456&a=1");
         assert!(!masked.contains("abcdef123456"), "{masked}");
+    }
+    #[test]
+    fn null_data_becomes_empty_list() {
+        let empty: Vec<serde_json::Value> = null_to_empty(Value::Null).expect("null 应转为空列表");
+        assert!(empty.is_empty());
+
+        let items: Vec<serde_json::Value> =
+            null_to_empty(serde_json::json!([{"a":1}])).expect("数组应正常解析");
+        assert_eq!(items.len(), 1);
+    }
+
+    #[test]
+    fn network_error_classification_keywords() {
+        assert!(is_dns_failure(
+            "dns error: failed to lookup address information"
+        ));
+        assert!(is_dns_failure("Name or service not known"));
+        assert!(!is_dns_failure("connection refused"));
+
+        assert!(is_tls_failure("invalid peer certificate: UnknownIssuer"));
+        assert!(is_tls_failure(
+            "failed to open current user certificate store: 拒绝访问。"
+        ));
+        assert!(!is_tls_failure("dns error"));
+    }
+    #[test]
+    fn network_detail_is_redacted() {
+        // reqwest 的部分错误会把 URL 带进 Display，而我们的 URL 含 token。
+        let chain = "error sending request for url (https://www.jx3api.com/role/detail?server=x&token=jx3api%3A%3Asecret123)";
+        let detail = redact(&snippet(chain));
+        assert!(
+            !detail.contains("secret123"),
+            "底层原因也必须脱敏：{detail}"
+        );
+    }
+    #[test]
+    fn celebs_null_detail_becomes_empty_list() {
+        // 下游真实场景：{"status":200,"detail":null} 应得到空列表，而不是 Decode 错误。
+        let parsed = parse_body(
+            "/active/celebs",
+            200,
+            r#"{"status":200,"detail":null}"#.to_owned(),
+        )
+        .expect("包络应解析成功");
+        let items: Vec<serde_json::Value> = null_to_empty(parsed.data).expect("null 不应报错");
+        assert!(items.is_empty());
     }
 }
